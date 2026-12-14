@@ -6,61 +6,62 @@
   <title>Admin Command Center — L&D Assessment Panel | PT Merdeka Gold Resources Tbk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,-50..200" rel="stylesheet" />
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      /* Aureus Light & Slate Executive Palette */
-      --bg-canvas: #f8f9ff;
+      /* Aureus Soft Executive Palette — Silky Porcelain & Champagne Gold */
+      --bg-canvas: #f1f4fa;
       --bg-surface: #ffffff;
-      --bg-subtle: #eff4ff;
-      --bg-muted: #e5eeff;
-      --bg-elevated: #dce9ff;
+      --bg-subtle: #eef2f9;
+      --bg-muted: #e4eaf5;
+      --bg-elevated: #dbe3f2;
 
-      --ink-primary: #13233a;
+      --ink-primary: #142238;
       --ink-secondary: #334155;
-      --ink-muted: #64748b;
-      --ink-faint: #94a3b8;
+      --ink-muted: #5b6477;
+      --ink-faint: #8e98ab;
 
-      --gold-primary: #775a11;
-      --gold-accent: #b89548;
+      --gold-primary: #856414;
+      --gold-accent: #c29c49;
       --gold-bright: #d4af37;
-      --gold-soft: #fef9ec;
-      --gold-border: rgba(184, 149, 72, 0.28);
-      --gold-gradient: linear-gradient(135deg, #775a11 0%, #b89548 55%, #d4af37 100%);
-      --slate-gradient: linear-gradient(135deg, #ffffff 0%, #f8faff 60%, #eff4ff 100%);
+      --gold-soft: #fcf7eb;
+      --gold-border: rgba(194, 156, 73, 0.22);
+      --gold-gradient: linear-gradient(135deg, #c29b45 0%, #8c6715 100%);
+      --slate-gradient: linear-gradient(135deg, #ffffff 0%, #f8fafe 60%, #f1f3f9 100%);
 
-      --emerald-bg: #ecfdf5;
-      --emerald-text: #166534;
-      --emerald-border: #a7f3d0;
+      --emerald-bg: #eafaf2;
+      --emerald-text: #047857;
+      --emerald-border: rgba(4, 120, 87, 0.16);
 
-      --crimson-bg: #fef2f2;
-      --crimson-text: #991b1b;
-      --crimson-border: #fecaca;
+      --crimson-bg: #fef0ef;
+      --crimson-text: #c52828;
+      --crimson-border: rgba(197, 40, 40, 0.16);
 
-      --blue-bg: #eff6ff;
+      --blue-bg: #eef5ff;
       --blue-text: #1e40af;
-      --blue-border: #bfdbfe;
+      --blue-border: rgba(30, 64, 175, 0.14);
 
-      --amber-bg: #fffbeb;
-      --amber-text: #92400e;
-      --amber-border: #fde68a;
+      --amber-bg: #fef7e6;
+      --amber-text: #965b10;
+      --amber-border: rgba(150, 91, 16, 0.16);
 
-      --border-soft: rgba(19, 35, 58, 0.08);
-      --border-strong: rgba(19, 35, 58, 0.14);
+      --border-soft: rgba(15, 23, 42, 0.055);
+      --border-strong: rgba(15, 23, 42, 0.095);
 
-      --shadow-xs: 0 2px 6px rgba(19, 35, 58, 0.04);
-      --shadow-sm: 0 6px 18px rgba(19, 35, 58, 0.05);
-      --shadow-md: 0 12px 32px rgba(19, 35, 58, 0.07);
-      --shadow-lg: 0 20px 48px rgba(19, 35, 58, 0.12);
-      --shadow-gold: 0 8px 24px rgba(184, 149, 72, 0.22);
+      --shadow-xs: 0 1px 3px rgba(15, 28, 48, 0.04), 0 4px 12px -2px rgba(15, 28, 48, 0.05);
+      --shadow-sm: 0 1px 2px rgba(15, 28, 48, 0.03), 0 8px 22px -5px rgba(15, 28, 48, 0.055);
+      --shadow-md: 0 4px 12px -2px rgba(15, 28, 48, 0.045), 0 16px 36px -6px rgba(15, 28, 48, 0.09);
+      --shadow-lg: 0 12px 26px -6px rgba(15, 28, 48, 0.06), 0 28px 58px -12px rgba(15, 28, 48, 0.13);
+      --shadow-gold: 0 4px 12px -2px rgba(145, 111, 35, 0.18), 0 10px 24px -4px rgba(184, 149, 72, 0.24);
 
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 22px;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
 
+      --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
       --sidebar-w: 276px;
       --header-h: 72px;
     }
@@ -72,21 +73,25 @@
     }
 
     html, body, button, input, select, textarea, table, code, pre {
-      font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     }
 
     html, body {
-      background-color: var(--bg-canvas);
+      background:
+        radial-gradient(ellipse 85% 40% at 60% -10%, rgba(194, 156, 73, 0.07) 0%, transparent 65%),
+        var(--bg-canvas);
       color: var(--ink-primary);
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+      scroll-behavior: smooth;
     }
 
     h1, h2, h3, h4, h5, h6, .font-display {
-      font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      letter-spacing: -0.015em;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      letter-spacing: -0.02em;
     }
 
     .tabular, .kpi-value, .pin-code, .mono-id, td.num {
@@ -94,7 +99,7 @@
     }
 
     .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 22;
+      font-variation-settings: 'FILL' 0, 'wght' 360, 'GRAD' 0, 'opsz' 22;
       vertical-align: middle;
       user-select: none;
     }
@@ -107,7 +112,7 @@
 
     .sidebar {
       width: var(--sidebar-w);
-      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #f9fafd 100%);
       color: var(--ink-primary);
       display: flex;
       flex-direction: column;
@@ -116,9 +121,9 @@
       left: 0;
       bottom: 0;
       z-index: 100;
-      border-right: 1px solid var(--border-strong);
-      box-shadow: 4px 0 24px rgba(19, 35, 58, 0.04);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      border-right: 1px solid var(--border-soft);
+      box-shadow: 6px 0 30px rgba(15, 28, 48, 0.035);
+      transition: transform 0.3s var(--ease-spring);
     }
 
     .sidebar-brand {
@@ -150,7 +155,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
+      border: 0;
       color: var(--gold-primary);
       font-size: 10.5px;
       font-weight: 700;
@@ -184,7 +189,7 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: var(--radius-md);
-      border: 1px solid transparent;
+      border: 0;
       background: transparent;
       color: var(--ink-secondary);
       font-family: inherit;
@@ -192,7 +197,7 @@
       font-weight: 600;
       text-align: left;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.22s var(--ease-spring);
     }
 
     .nav-btn-left {
@@ -214,7 +219,6 @@
 
     .nav-btn.active {
       background: var(--gold-soft);
-      border-color: var(--gold-border);
       color: var(--gold-primary);
       font-weight: 700;
       box-shadow: var(--shadow-xs);
@@ -231,14 +235,13 @@
       border-radius: 999px;
       background: var(--bg-subtle);
       color: var(--ink-secondary);
-      border: 1px solid var(--border-soft);
+      border: 0;
       font-variant-numeric: tabular-nums;
     }
 
     .nav-btn.active .nav-pill {
       background: var(--gold-gradient);
       color: #ffffff;
-      border-color: transparent;
     }
 
     .sidebar-footer {
@@ -254,21 +257,23 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      border-radius: 999px;
       color: var(--ink-primary);
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 600;
       background: #ffffff;
-      border: 1px solid var(--border-strong);
-      transition: all 0.18s ease;
+      border: 0;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.22s var(--ease-spring);
     }
 
     .sidebar-link:hover {
       background: var(--gold-soft);
-      border-color: var(--gold-accent);
       color: var(--gold-primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
     }
 
     /* ================= MAIN WORKSPACE ================= */
@@ -306,10 +311,10 @@
     .mobile-menu-btn {
       display: none;
       height: 38px;
-      padding: 0 12px;
+      padding: 0 14px;
       gap: 6px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      border: 0;
       background: var(--gold-soft);
       color: var(--gold-primary);
       font-family: inherit;
@@ -320,6 +325,10 @@
       justify-content: center;
       flex-shrink: 0;
       box-shadow: var(--shadow-xs);
+      transition: transform 0.2s var(--ease-spring);
+    }
+    .mobile-menu-btn:active {
+      transform: scale(0.96);
     }
 
     .mobile-top-nav-strip {
@@ -347,7 +356,7 @@
       gap: 6px;
       padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
+      border: 0;
       background: var(--bg-subtle);
       color: var(--ink-secondary);
       font-family: inherit;
@@ -366,7 +375,6 @@
     .mob-top-pill.active {
       background: var(--gold-gradient);
       color: #ffffff;
-      border-color: var(--gold-accent);
       box-shadow: 0 3px 10px rgba(184, 149, 72, 0.28);
     }
 
@@ -399,19 +407,17 @@
       font-weight: 600;
       background: var(--emerald-bg);
       color: var(--emerald-text);
-      border: 1px solid var(--emerald-border);
+      border: 0;
     }
 
     .sync-pill.syncing {
       background: var(--amber-bg);
       color: var(--amber-text);
-      border-color: var(--amber-border);
     }
 
     .sync-pill.error {
       background: var(--crimson-bg);
       color: var(--crimson-text);
-      border-color: var(--crimson-border);
     }
 
     .sync-dot {
@@ -434,16 +440,19 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
+      padding: 9px 18px;
+      border-radius: 999px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.16s ease;
+      border: 0;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s var(--ease-spring), background 0.2s ease, filter 0.2s ease;
       text-decoration: none;
       white-space: nowrap;
+    }
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn .material-symbols-outlined {
@@ -453,60 +462,67 @@
     .btn-primary {
       background: var(--gold-gradient);
       color: #ffffff;
-      box-shadow: var(--shadow-gold);
+      border: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-gold);
     }
 
     .btn-primary:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
+      filter: brightness(1.05);
+      transform: translateY(-1.5px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 8px 26px -4px rgba(184, 149, 72, 0.32);
     }
 
     .btn-slate {
       background: var(--gold-soft);
       color: var(--gold-primary);
-      border-color: var(--gold-border);
+      border: 0;
     }
 
     .btn-slate:hover {
-      background: #fef0c7;
-      border-color: var(--gold-accent);
+      background: #faeed0;
+      box-shadow: var(--shadow-xs);
+      transform: translateY(-1px);
     }
 
     .btn-outline {
       background: var(--bg-surface);
       color: var(--ink-primary);
-      border-color: var(--border-strong);
+      border: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--shadow-xs);
     }
 
     .btn-outline:hover {
       background: var(--bg-subtle);
-      border-color: var(--gold-accent);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
     }
 
     .btn-success {
       background: var(--emerald-bg);
       color: var(--emerald-text);
-      border-color: var(--emerald-border);
+      border: 0;
     }
 
     .btn-success:hover {
-      background: #d1fae5;
+      background: #d8f7e8;
+      box-shadow: var(--shadow-xs);
     }
 
     .btn-danger {
       background: var(--crimson-bg);
       color: var(--crimson-text);
-      border-color: var(--crimson-border);
+      border: 0;
     }
 
     .btn-danger:hover {
-      background: #fee2e2;
+      background: #fde2e0;
+      box-shadow: var(--shadow-xs);
     }
 
     .btn-sm {
-      padding: 6px 11px;
+      padding: 6px 14px;
       font-size: 12px;
-      border-radius: 6px;
+      border-radius: 999px;
     }
 
     .btn-sm .material-symbols-outlined {
@@ -514,10 +530,10 @@
     }
 
     .btn-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       padding: 0;
-      border-radius: 8px;
+      border-radius: 999px;
     }
 
     /* ================= CARDS & KPI GRID ================= */
@@ -531,24 +547,31 @@
     .kpi-card {
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
-      padding: 20px;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-sm);
+      padding: 20px 20px 20px 24px;
+      border: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 10px;
       position: relative;
       overflow: hidden;
+      transition: transform 0.24s var(--ease-spring), box-shadow 0.24s var(--ease-spring);
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
 
     .kpi-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
+      top: 16px;
+      bottom: 16px;
+      left: 8px;
+      width: 3.5px;
+      border-radius: 999px;
       background: var(--gold-gradient);
+      opacity: 0.88;
     }
 
     .kpi-top {
@@ -567,19 +590,19 @@
     }
 
     .kpi-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: var(--gold-soft);
       color: var(--gold-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--gold-border);
+      border: 0;
     }
 
     .kpi-value {
-      font-family: 'Roboto', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 28px;
       font-weight: 800;
       color: var(--ink-primary);
@@ -598,21 +621,21 @@
     .card {
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-sm);
+      border: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), var(--shadow-sm);
       margin-bottom: 22px;
       overflow: hidden;
     }
 
     .card-header {
       padding: 18px 22px;
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
     }
 
     .card-title-group h2 {
@@ -639,8 +662,8 @@
       display: inline-flex;
       background: var(--bg-subtle);
       padding: 5px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      border: 0;
       gap: 4px;
       margin-bottom: 20px;
       flex-wrap: wrap;
@@ -648,7 +671,7 @@
 
     .subtab-btn {
       padding: 8px 16px;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       border: none;
       background: transparent;
       color: var(--ink-secondary);
@@ -659,7 +682,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.16s ease;
+      transition: all 0.22s var(--ease-spring);
     }
 
     .subtab-btn .material-symbols-outlined {
@@ -679,7 +702,7 @@
       flex-wrap: wrap;
       padding: 14px 22px;
       background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 0;
     }
 
     .search-box {
@@ -690,7 +713,7 @@
 
     .search-box .material-symbols-outlined {
       position: absolute;
-      left: 12px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--ink-muted);
@@ -700,24 +723,25 @@
 
     .input, .select, .textarea {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
+      background: #fcfdff;
       color: var(--ink-primary);
       font-family: inherit;
       font-size: 13px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .search-box .input {
-      padding-left: 38px;
+      padding-left: 40px;
     }
 
     .input:focus, .select:focus, .textarea:focus {
       outline: none;
-      border-color: var(--gold-accent);
-      box-shadow: 0 0 0 3px rgba(184, 149, 72, 0.15);
+      background: #ffffff;
+      border-color: rgba(194, 156, 73, 0.6);
+      box-shadow: 0 0 0 4px rgba(194, 156, 73, 0.12);
     }
 
     .filter-select {
@@ -777,49 +801,43 @@
     .badge-emerald {
       background: var(--emerald-bg);
       color: var(--emerald-text);
-      border: 1px solid var(--emerald-border);
     }
 
     .badge-crimson {
       background: var(--crimson-bg);
       color: var(--crimson-text);
-      border: 1px solid var(--crimson-border);
     }
 
     .badge-gold {
       background: var(--gold-soft);
       color: var(--gold-primary);
-      border: 1px solid var(--gold-border);
     }
 
     .badge-blue {
       background: var(--blue-bg);
       color: var(--blue-text);
-      border: 1px solid var(--blue-border);
     }
 
     .badge-amber {
       background: var(--amber-bg);
       color: var(--amber-text);
-      border: 1px solid var(--amber-border);
     }
 
     .badge-slate {
       background: #f1f5f9;
       color: #475569;
-      border: 1px solid #cbd5e1;
     }
 
     .pin-chip {
-      font-family: 'Roboto', sans-serif;
-      font-size: 14px;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      font-size: 13.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
       background: var(--gold-soft);
       color: var(--gold-primary);
-      border: 1px dashed var(--gold-accent);
+      border: 0;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -834,10 +852,10 @@
     }
 
     .soal-opt-pill {
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid var(--border-soft);
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 0;
       font-size: 12px;
       display: flex;
       align-items: flex-start;
@@ -846,15 +864,14 @@
 
     .soal-opt-pill.is-key {
       background: var(--emerald-bg);
-      border-color: var(--emerald-border);
       color: var(--emerald-text);
       font-weight: 600;
     }
 
     .opt-letter {
-      width: 20px;
-      height: 20px;
-      border-radius: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
       background: #e2e8f0;
       color: var(--ink-primary);
       font-weight: 700;
@@ -883,17 +900,20 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 9px;
-      border-radius: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
+      border: 0;
+      background: var(--bg-subtle);
       color: var(--ink-secondary);
-      transition: all 0.15s ease;
+      transition: all 0.2s var(--ease-spring);
       white-space: nowrap;
+    }
+    .btn-crud:active {
+      transform: scale(0.95);
     }
 
     .btn-crud .material-symbols-outlined {
@@ -903,7 +923,6 @@
     .btn-crud.read {
       background: var(--blue-bg);
       color: var(--blue-text);
-      border-color: var(--blue-border);
     }
     .btn-crud.read:hover {
       background: #dbeafe;
@@ -912,16 +931,14 @@
     .btn-crud.edit {
       background: var(--gold-soft);
       color: var(--gold-primary);
-      border-color: var(--gold-border);
     }
     .btn-crud.edit:hover {
       background: #fef0c7;
     }
 
     .btn-crud.copy {
-      background: #f1f5f9;
+      background: #eef2f7;
       color: #334155;
-      border-color: #cbd5e1;
     }
     .btn-crud.copy:hover {
       background: #e2e8f0;
@@ -930,7 +947,6 @@
     .btn-crud.del {
       background: var(--crimson-bg);
       color: var(--crimson-text);
-      border-color: var(--crimson-border);
     }
     .btn-crud.del:hover {
       background: #fee2e2;
@@ -947,28 +963,28 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 0;
       background: var(--bg-surface);
       color: var(--ink-secondary);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s var(--ease-spring);
     }
 
     .sheet-chip-btn:hover {
-      border-color: var(--gold-accent);
       background: var(--gold-soft);
+      box-shadow: var(--shadow-sm);
     }
 
     .sheet-chip-btn.active {
       background: var(--gold-gradient);
       color: #ffffff;
-      border-color: var(--gold-accent);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-gold);
     }
 
     .sheet-chip-count {
@@ -1013,8 +1029,9 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(100, 116, 139, 0.28);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       z-index: 200;
       display: none;
       align-items: center;
@@ -1036,9 +1053,9 @@
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border-strong);
+      border: 0;
       overflow: hidden;
-      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: modalPop 0.26s var(--ease-spring);
     }
 
     .modal-dialog.modal-lg {
@@ -1048,21 +1065,22 @@
 
     /* ===== REVIEW JAWABAN PESERTA ===== */
     .jr-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-    .jr-chip{padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:700;border:1px solid var(--gold-border);background:var(--gold-soft);color:var(--gold-primary)}
-    .jr-chip.ok{background:var(--emerald-bg);color:var(--emerald-text);border-color:var(--emerald-border)}
-    .jr-chip.bad{background:var(--crimson-bg);color:var(--crimson-text);border-color:var(--crimson-border)}
+    .jr-chip{padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;border:0;background:var(--gold-soft);color:var(--gold-primary)}
+    .jr-chip.ok{background:var(--emerald-bg);color:var(--emerald-text)}
+    .jr-chip.bad{background:var(--crimson-bg);color:var(--crimson-text)}
     .jr-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-    .jr-filter .btn.active{background:var(--gold-soft);border-color:var(--gold-primary);color:var(--gold-primary);font-weight:800}
-    .jr-item{border:1px solid var(--gold-border);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
-    .jr-item.salah{border-left:5px solid #dc2626}
-    .jr-item.kosong{border-left:5px solid #d97706}
-    .jr-item.benar{border-left:5px solid #16a34a}
+    .jr-filter .btn.active{background:var(--gold-soft);color:var(--gold-primary);font-weight:800;box-shadow:var(--shadow-xs)}
+    .jr-item{position:relative;overflow:hidden;border:0;border-radius:18px;padding:14px 16px 14px 20px;margin-bottom:10px;background:#fff;box-shadow:var(--shadow-sm)}
+    .jr-item::before{content:'';position:absolute;left:8px;top:12px;bottom:12px;width:3.5px;border-radius:999px;background:var(--gold-gradient)}
+    .jr-item.salah::before{background:#ef4444}
+    .jr-item.kosong::before{background:#f59e0b}
+    .jr-item.benar::before{background:#10b981}
     .jr-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:6px}
     .jr-q{font-weight:700;line-height:1.45}
-    .jr-opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:8px;margin-top:5px;border:1px solid transparent;font-size:13px}
+    .jr-opt{display:flex;gap:8px;align-items:flex-start;padding:7px 11px;border-radius:11px;margin-top:5px;border:0;font-size:13px}
     .jr-opt b{min-width:18px}
-    .jr-opt.is-key{background:var(--emerald-bg);border-color:var(--emerald-border);color:var(--emerald-text)}
-    .jr-opt.is-wrong{background:var(--crimson-bg);border-color:var(--crimson-border);color:var(--crimson-text)}
+    .jr-opt.is-key{background:var(--emerald-bg);color:var(--emerald-text)}
+    .jr-opt.is-wrong{background:var(--crimson-bg);color:var(--crimson-text)}
     .jr-tag{margin-left:auto;font-size:10.5px;font-weight:800;white-space:nowrap}
     .jr-note{font-size:12px;color:var(--ink-muted);margin-top:8px}
 
@@ -1178,23 +1196,23 @@
     }
 
     .toast {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
       color: var(--ink-primary);
       padding: 13px 18px;
-      border-radius: var(--radius-md);
+      border-radius: 18px;
       box-shadow: var(--shadow-lg);
       display: flex;
       align-items: flex-start;
       gap: 10px;
       font-size: 13px;
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--gold-bright);
-      animation: modalPop 0.2s ease;
+      border: 0;
+      animation: modalPop 0.24s var(--ease-spring);
     }
 
-    .toast.success { border-left-color: #10b981; }
-    .toast.error { border-left-color: #ef4444; }
-    .toast.warn { border-left-color: #f59e0b; }
+    .toast.success { background: linear-gradient(135deg, #ffffff 0%, var(--emerald-bg) 100%); }
+    .toast.error { background: linear-gradient(135deg, #ffffff 0%, var(--crimson-bg) 100%); }
+    .toast.warn { background: linear-gradient(135deg, #ffffff 0%, var(--amber-bg) 100%); }
 
     .empty-state {
       text-align: center;
@@ -1267,16 +1285,16 @@
     .group-chevron-btn {
       width: 30px;
       height: 30px;
-      border-radius: 8px;
+      border-radius: 999px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
+      border: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--ink-primary);
       flex-shrink: 0;
       margin-top: 2px;
-      transition: transform 0.2s ease, background 0.18s ease, color 0.18s ease;
+      transition: transform 0.22s var(--ease-spring), background 0.2s ease, color 0.2s ease;
       box-shadow: var(--shadow-xs);
     }
 
@@ -1289,7 +1307,6 @@
     tr.group-dropdown-row.open .group-chevron-btn {
       background: var(--gold-primary);
       color: #ffffff;
-      border-color: var(--gold-primary);
     }
 
     tr.group-dropdown-row.open .group-chevron-btn .material-symbols-outlined {
@@ -1340,7 +1357,8 @@
       padding: 2px 8px;
       border-radius: 999px;
       background: #ffffff;
-      border: 1px solid rgba(19, 35, 58, 0.12);
+      border: 0;
+      box-shadow: var(--shadow-xs);
       color: var(--ink-primary);
       font-weight: 600;
       font-size: 11px;
@@ -1369,27 +1387,28 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
-      border: 1px solid var(--border-strong);
+      border: 0;
       background: #ffffff;
       color: var(--ink-primary);
       cursor: pointer;
-      transition: all 0.15s ease;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s var(--ease-spring);
     }
 
     .btn-group-toggle:hover {
-      border-color: var(--gold-accent);
       background: var(--gold-soft);
       color: var(--gold-primary);
+      box-shadow: var(--shadow-sm);
     }
 
     tr.group-dropdown-row.open .btn-group-toggle {
       background: var(--gold-gradient);
       color: #ffffff;
-      border-color: var(--gold-accent);
+      box-shadow: var(--shadow-gold);
     }
 
     /* Mode ringkas (compact) agar tidak terlalu banyak teks sebelum di-unhide */
@@ -1410,7 +1429,7 @@
     tr.group-dropdown-row.compact .group-chevron-btn {
       width: 26px;
       height: 26px;
-      border-radius: 7px;
+      border-radius: 999px;
       margin-top: 0;
     }
 
@@ -1443,13 +1462,14 @@
 
     .kpi-mini {
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      box-shadow: var(--shadow-sm);
     }
 
     .kpi-mini .lbl {
@@ -1490,10 +1510,10 @@
       justify-content: center;
       min-width: 22px;
       height: 22px;
-      padding: 0 6px;
-      border-radius: 6px;
+      padding: 0 7px;
+      border-radius: 999px;
       background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
+      border: 0;
       color: var(--ink-secondary);
       font-size: 11px;
       font-weight: 800;
@@ -1506,8 +1526,9 @@
       gap: 6px;
       background: #ffffff;
       padding: 4px 8px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      border: 0;
+      box-shadow: var(--shadow-xs);
     }
 
     @keyframes fadeSlideRow {
@@ -1537,8 +1558,8 @@
       display: none;
       width: 34px;
       height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      border: 0;
       background: var(--bg-subtle);
       color: var(--ink-primary);
       cursor: pointer;
@@ -1579,8 +1600,8 @@
       font-size: 10px;
       font-weight: 700;
       cursor: pointer;
-      border-radius: 8px;
-      transition: all 0.15s ease;
+      border-radius: 14px;
+      transition: all 0.2s var(--ease-spring);
       min-width: 0;
     }
 
@@ -1688,7 +1709,7 @@
         font-size: 11.5px;
       }
       .card {
-        border-radius: 14px;
+        border-radius: 18px;
         margin-bottom: 16px;
       }
       .card-header {
@@ -1788,7 +1809,7 @@
         max-width: 100%;
         width: 100%;
         max-height: 92vh;
-        border-radius: 20px 20px 0 0;
+        border-radius: 26px 26px 0 0;
         border-bottom: none;
       }
       .modal-header {
@@ -1850,9 +1871,9 @@
         font-size: 10px;
       }
       .kpi-icon {
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
       }
       .kpi-icon .material-symbols-outlined {
         font-size: 17px;
@@ -1883,6 +1904,59 @@
       }
       .card-header > div:last-child .btn {
         flex: 1 1 auto;
+      }
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body.printing-admin-cert .sidebar,
+      body.printing-admin-cert .sidebar-backdrop,
+      body.printing-admin-cert .topbar,
+      body.printing-admin-cert .mobile-top-nav-strip,
+      body.printing-admin-cert .mobile-bottom-nav,
+      body.printing-admin-cert .content-container,
+      body.printing-admin-cert .toast-container,
+      body.printing-admin-cert .modal-header,
+      body.printing-admin-cert .modal-footer {
+        display: none !important;
+      }
+      body.printing-admin-cert .main-area {
+        margin-left: 0 !important;
+      }
+      body.printing-admin-cert .modal-backdrop {
+        position: static !important;
+        display: block !important;
+        padding: 0 !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+      }
+      body.printing-admin-cert .modal-dialog {
+        max-width: 932px !important;
+        max-height: none !important;
+        margin: 12px auto 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      body.printing-admin-cert .modal-body {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      body.printing-admin-cert #printable-cert,
+      body.printing-admin-cert #printable-cert * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body.printing-admin-cert #printable-cert {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
     }
   </style>
@@ -1962,9 +2036,9 @@
         <button class="nav-btn" data-view="crud-explorer" onclick="switchView('crud-explorer')">
           <span class="nav-btn-left">
             <span class="material-symbols-outlined">database</span>
-            <span>CRUD Studio (15 Sheet)</span>
+            <span>CRUD Studio (16 Sheet)</span>
           </span>
-          <span class="nav-pill">15</span>
+          <span class="nav-pill">16</span>
         </button>
       </nav>
 
@@ -2042,7 +2116,7 @@
         </button>
         <button class="mob-top-pill" data-view="crud-explorer" onclick="switchView('crud-explorer')">
           <span class="material-symbols-outlined">database</span>
-          <span>15 Sheet CRUD</span>
+          <span>16 Sheet CRUD</span>
         </button>
       </nav>
 
@@ -2523,6 +2597,10 @@
               <span class="material-symbols-outlined">reviews</span>
               <span>Evaluasi (<span id="subtab-count-feedback">0</span>)</span>
             </button>
+            <button class="subtab-btn" id="subtab-btn-realisasi" onclick="switchSubtab('realisasi', 'hasil-asesmen')">
+              <span class="material-symbols-outlined">fact_check</span>
+              <span>Realisasi (<span id="subtab-count-realisasi">0</span>)</span>
+            </button>
           </div>
 
           <!-- SUBTAB 4A: HASIL ASESMEN -->
@@ -2735,6 +2813,62 @@
                   <tbody id="feedback-tbody"></tbody>
                 </table>
               </div>
+            </div>
+          </div>
+
+          <!-- SUBTAB 4D: REALISASI TRAINING -->
+          <div id="subview-realisasi" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2><span class="material-symbols-outlined" style="color:var(--gold-primary)">fact_check</span> Realisasi Training (`REALISASI TRAINING`)</h2>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-outline btn-sm" onclick="openBulkImportModal('REALISASI TRAINING')">
+                    <span class="material-symbols-outlined">upload_file</span>
+                    <span>Import TSV/CSV</span>
+                  </button>
+                  <button class="btn btn-outline btn-sm" onclick="exportSheetExcel('REALISASI TRAINING')">
+                    <span class="material-symbols-outlined">download</span>
+                    <span>Export Excel</span>
+                  </button>
+                  <button class="btn btn-primary btn-sm" onclick="openRealisasiModal(-1)">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Tambah Realisasi</span>
+                  </button>
+                </div>
+              </div>
+              <div class="filter-bar">
+                <div class="search-box">
+                  <span class="material-symbols-outlined">search</span>
+                  <input type="text" class="input" id="filter-realisasi-search" placeholder="Cari employeeId, employeeName, topic, trainingDate..." oninput="UI_STATE.pageRealisasi=1; renderRealisasiTraining()" />
+                </div>
+                <select class="select filter-select" id="filter-realisasi-groupby" onchange="UI_STATE.pageRealisasi=1; renderRealisasiTraining()" style="font-weight:700;border-color:var(--gold-accent);background:var(--gold-soft);color:var(--gold-primary)">
+                  <option value="topic">Grup: Topik Training</option>
+                  <option value="emp">Grup: Per Karyawan</option>
+                  <option value="date">Grup: Tanggal</option>
+                  <option value="flat">Semua Baris</option>
+                </select>
+                <div class="group-control-strip">
+                  <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:11px" onclick="expandAllTableGroups('realisasi', true)">Buka</button>
+                  <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:11px" onclick="expandAllTableGroups('realisasi', false)">Tutup</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>employeeId</th>
+                      <th>employeeName</th>
+                      <th>competencyTrainingTopic</th>
+                      <th>trainingDate</th>
+                      <th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="realisasi-tbody"></tbody>
+                </table>
+              </div>
+              <div class="pagination-bar" id="realisasi-pagination"></div>
             </div>
           </div>
         </section>
@@ -3050,7 +3184,7 @@
                 <div>
                   <h2 style="font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px">
                     <span class="material-symbols-outlined" style="color:var(--gold-primary)">database</span>
-                    Universal CRUD Studio — Kelola Langsung Seluruh 15 Sheet
+                    Universal CRUD Studio — Kelola Langsung Seluruh 16 Sheet
                   </h2>
                   <p style="font-size:12px;color:var(--ink-muted)">Pilih Sheet di bawah untuk melakukan <b>Create</b> (Tambah), <b>Read</b> (Detail), <b>Update/Edit</b>, <b>Duplicate</b>, atau <b>Delete</b> (Hapus) pada kolom mana pun.</p>
                 </div>
@@ -3138,7 +3272,7 @@
     </button>
     <button class="mob-nav-item" data-view="crud-explorer" onclick="switchView('crud-explorer')">
       <span class="material-symbols-outlined">database</span>
-      <span>15 Sheet</span>
+      <span>16 Sheet</span>
     </button>
   </nav>
 
@@ -3186,9 +3320,11 @@
       Bank_Soal: [],
       Jadwal_PIN: [],
       Jadwal_Import: [],
+      Jadwal_Khusus: [],
       Hasil_Asesmen: [],
       Hasil_Simulator: [],
       Training_Feedback: [],
+      'REALISASI TRAINING': [],
       Data_Karyawan: [],
       New_Register: [],
       Trainer_Name: [],
@@ -3206,6 +3342,7 @@
       expandedSoalItems: {},
       pageSoal: 1,
       pageHasil: 1,
+      pageRealisasi: 1,
       pageKaryawan: 1,
       pageJadwal: 1,
       pageJsx: 1,
@@ -3213,8 +3350,8 @@
       explorerSheet: 'Bank_Soal',
       pageSize: 25,
       lastFilteredHasil: [],
-      expandedGroups: { hasil: {}, sim: {}, fb: {}, kar: {}, dash: {}, soal: {} },
-      groupCache: { hasil: {}, sim: {}, fb: {}, kar: {}, dash: {}, soal: {} }
+      expandedGroups: { hasil: {}, sim: {}, fb: {}, realisasi: {}, kar: {}, dash: {}, soal: {} },
+      groupCache: { hasil: {}, sim: {}, fb: {}, realisasi: {}, kar: {}, dash: {}, soal: {} }
     };
 
     const SHEET_PRIMARY_KEYS = {
@@ -3222,9 +3359,11 @@
       Bank_Soal: 'ID_Soal',
       Jadwal_PIN: 'Kode_PIN',
       Jadwal_Import: 'ID_Jadwal',
+      Jadwal_Khusus: 'ID_Modul',
       Hasil_Asesmen: 'ID_Ujian',
       Hasil_Simulator: 'Timestamp_Submit',
       Training_Feedback: 'ID_Ujian',
+      'REALISASI TRAINING': '',
       Data_Karyawan: 'ID_Karyawan',
       New_Register: 'ID_Karyawan',
       Trainer_Name: 'Name',
@@ -3240,9 +3379,11 @@
       Bank_Soal: ['ID_Soal', 'ID_Modul', 'No_Urut', 'Tag_Topik', 'Tingkat', 'Pertanyaan', 'Foto_Kasus_URL', 'Video_Kasus_URL', 'Judul_Media_Kasus', 'Label_Alert_Media', 'Opsi_A', 'Opsi_B', 'Opsi_C', 'Opsi_D', 'Kunci', 'Hint_Petunjuk', 'Info_Konteks_Kanan'],
       Jadwal_PIN: ['Kode_PIN', 'ID_Modul', 'Nama_Modul', 'Batch_Sesi', 'Tanggal', 'Jam_Mulai', 'Jam_Selesai', 'Durasi_Menit', 'Jml_Soal', 'Batas_Pre_Test', 'Batas_Post_Test', 'Acak_Soal', 'Trainer', 'Status', 'Jenis_Tes'],
       Jadwal_Import: ['ID_Jadwal', 'START', 'END', 'Duration_Day', 'Duration_Hour', 'Start Hour', 'AGENDA', 'PIC', 'ROOM', 'BATCH', 'Kuota', 'Sisa Kuota', 'STATUS', 'Deskripsi_Pelatihan'],
+      Jadwal_Khusus: ['ID_Modul', 'Video_Link', 'Status', 'Panduan', 'Trainer_Name'],
       Hasil_Asesmen: ['ID_Ujian', 'Timestamp_Submit', 'Kode_PIN', 'Jenis_Tes', 'Batch_Sesi', 'ID_Karyawan', 'Nama_Karyawan', 'Company', 'Departemen', 'Jabatan', 'Level', 'ID_Modul', 'Nama_Modul_Sertifikat', 'Penyelenggara', 'Nama_Trainer', 'Specialist', 'Jam_Mulai_Training', 'Jam_Berakhir_Training', 'Terjawab', 'Benar', 'Skor_Akhir', 'Status_Lulus', 'Sisa_Waktu', 'Jawaban_Peserta_JSON', 'No_Sertifikat'],
       Hasil_Simulator: ['Timestamp_Submit', 'ID_Karyawan', 'Nama_Karyawan', 'Jenis_Simulator', 'Materi_Simulator', 'Waktu_Simulator'],
       Training_Feedback: ['Timestamp_Submit', 'ID_Ujian', 'Kode_PIN', 'ID_Karyawan', 'Nama_Karyawan', 'Company', 'Departemen', 'ID_Modul', 'Nama_Modul', 'Nama_Trainer', 'Q1_Kejelasan_Materi', 'Q2_Kesesuaian_Pekerjaan', 'Q3_Penguasaan_Trainer', 'Q4_Cara_Penyampaian', 'Q5_Interaksi_Peserta', 'Q6_Manajemen_Waktu', 'Q7_Kualitas_Modul', 'Q8_Fasilitas_Media', 'Q9_Manfaat_Kompetensi', 'Q10_Kepuasan_Keseluruhan', 'Rata_Rata_Rating', 'Sudah_Bagus', 'Perlu_Ditingkatkan'],
+      'REALISASI TRAINING': ['employeeId', 'employeeName', 'competencyTrainingTopic', 'trainingDate'],
       Data_Karyawan: ['nik_KTP', 'ID_Karyawan', 'Nama_Lengkap', 'Departemen', 'Company', 'Position Title', 'Level', 'Badge_K3', 'Target_Promosi', 'Foto_URL', 'NFC_UID'],
       New_Register: ['Timestamp_Register', 'ID_Karyawan', 'Nama_Lengkap', 'Company', 'Departemen', 'Jabatan', 'Status_Level'],
       Trainer_Name: ['No', 'ID_Employee', 'Name', 'Specialist'],
@@ -3429,7 +3570,13 @@
         }
       } else {
         const sig = getRecordSignature(sheetName, cleanRec);
-        ov[sheetName].upserts.push({ keyCol: '', keyVal: sig, record: cleanRec, mode: mode || 'create', ts: Date.now() });
+        const matchKey = String(keyVal || sig).trim();
+        const existingIdx = (ov[sheetName].upserts || []).findIndex(u =>
+          !u.keyCol && (String(u.keyVal || '') === matchKey || getRecordSignature(sheetName, u.record) === matchKey)
+        );
+        const entry = { keyCol: '', keyVal: sig, record: cleanRec, mode: mode || 'create', ts: Date.now() };
+        if (existingIdx >= 0) ov[sheetName].upserts[existingIdx] = entry;
+        else ov[sheetName].upserts.push(entry);
       }
       saveLocalOverlay(ov);
     }
@@ -3509,9 +3656,9 @@
       syncAllSheets(true);
     }
 
-    /* ================= SINKRONISASI PENUH 15 SHEET ================= */
+    /* ================= SINKRONISASI PENUH 16 SHEET ================= */
     async function syncAllSheets(showNotification = false) {
-      setSyncStatus('syncing', 'Menyinkronkan 15 Sheet...');
+      setSyncStatus('syncing', 'Menyinkronkan 16 Sheet...');
       const sheetNames = Object.keys(DB);
       try {
         const results = await Promise.all(sheetNames.map(name => fetchSheetGvizJsonp(name)));
@@ -3592,6 +3739,9 @@
         }
       }
 
+      const oldRecSnapshot = updatedIdx >= 0 ? Object.assign({}, list[updatedIdx]) : null;
+      const overlayKeyVal = (!effectiveKeyCol && oldRecSnapshot) ? getRecordSignature(sheetName, oldRecSnapshot) : effectiveKeyVal;
+
       if (updatedIdx >= 0) {
         list[updatedIdx] = Object.assign({}, list[updatedIdx], record, { _row_index: updatedIdx });
       } else {
@@ -3599,7 +3749,7 @@
         list.push(newRec);
       }
       DB[sheetName] = list;
-      recordLocalCrudUpsert(sheetName, record, effectiveKeyCol, effectiveKeyVal, mode);
+      recordLocalCrudUpsert(sheetName, record, effectiveKeyCol, overlayKeyVal, mode);
       populateAllFilterDropdowns();
       refreshAllViews();
 
@@ -3690,10 +3840,10 @@
       'dashboard': ['Dashboard Eksekutif L&D', 'Ikhtisar real-time Bank Soal, PIN Sesi, Hasil Asesmen, Manpower & Evaluasi Trainer'],
       'bank-soal': ['Manajemen Bank Soal & Katalog Modul (CRUD)', 'Create, Read, Update/Edit, Duplicate & Delete butir soal pilihan ganda dan modul'],
       'pin-jadwal': ['Manajemen Kode PIN & Jadwal Pelatihan (CRUD)', 'Create, Read, Update/Edit, Duplicate & Delete PIN sesi ujian dan jadwal tahunan'],
-      'hasil-asesmen': ['Hasil Asesmen, Simulator & Evaluasi', 'Kelola hasil ujian, log simulator, dan evaluasi pelatihan'],
+      'hasil-asesmen': ['Hasil Asesmen, Simulator, Evaluasi & Realisasi', 'Kelola hasil ujian, log simulator, evaluasi pelatihan, dan data realisasi training'],
       'manpower': ['Manajemen Manpower & Pendaftar Baru (CRUD)', 'Create, Read, Update/Edit, Tautkan NFC, Promosi & Delete karyawan PT Merdeka Gold Resources Tbk'],
       'trainer-master': ['Direktori Trainer, Matriks Kompetensi & Master Data (CRUD)', 'Create, Read, Update/Edit & Delete instruktur L&D, pemetaan JSxCOMP, dan master dropdown'],
-      'crud-explorer': ['Universal CRUD Studio — 15 Sheet Database Explorer', 'Antarmuka Create, Read, Update, Edit, Duplicate & Delete menyeluruh untuk seluruh 15 Sheet']
+      'crud-explorer': ['Universal CRUD Studio — 16 Sheet Database Explorer', 'Antarmuka Create, Read, Update, Edit, Duplicate & Delete menyeluruh untuk seluruh 16 Sheet']
     };
 
     function toggleMobileSidebar(forceOpen) {
@@ -3746,7 +3896,7 @@
         document.getElementById('subview-pin').style.display = subId === 'pin' ? 'block' : 'none';
         document.getElementById('subview-jadwal').style.display = subId === 'jadwal' ? 'block' : 'none';
       } else if (group === 'hasil-asesmen') {
-        ['hasil', 'simulator', 'feedback'].forEach(k => {
+        ['hasil', 'simulator', 'feedback', 'realisasi'].forEach(k => {
           document.getElementById('subtab-btn-' + k).classList.toggle('active', subId === k);
           document.getElementById('subview-' + k).style.display = subId === k ? 'block' : 'none';
         });
@@ -3832,6 +3982,7 @@
       document.getElementById('subtab-count-hasil').textContent = (DB.Hasil_Asesmen || []).length;
       document.getElementById('subtab-count-simulator').textContent = (DB.Hasil_Simulator || []).length;
       document.getElementById('subtab-count-feedback').textContent = (DB.Training_Feedback || []).length;
+      document.getElementById('subtab-count-realisasi').textContent = (DB['REALISASI TRAINING'] || []).length;
       document.getElementById('subtab-count-karyawan').textContent = (DB.Data_Karyawan || []).length;
       document.getElementById('subtab-count-newreg').textContent = (DB.New_Register || []).length;
       document.getElementById('subtab-count-trainer').textContent = (DB.Trainer_Name || []).length;
@@ -3845,6 +3996,7 @@
       renderHasilAsesmen();
       renderHasilSimulator();
       renderTrainingFeedback();
+      renderRealisasiTraining();
       renderManpower();
       renderNewRegister();
       renderTrainer();
@@ -4970,6 +5122,7 @@
       if (tableKey === 'hasil') renderHasilAsesmen();
       else if (tableKey === 'sim') renderHasilSimulator();
       else if (tableKey === 'fb') renderTrainingFeedback();
+      else if (tableKey === 'realisasi') renderRealisasiTraining();
       else if (tableKey === 'kar') renderManpower();
       else if (tableKey === 'dash') renderDashboard();
       else if (tableKey === 'soal') renderBankSoal();
@@ -4984,6 +5137,7 @@
       if (tableKey === 'hasil') renderHasilAsesmen();
       else if (tableKey === 'sim') renderHasilSimulator();
       else if (tableKey === 'fb') renderTrainingFeedback();
+      else if (tableKey === 'realisasi') renderRealisasiTraining();
       else if (tableKey === 'kar') renderManpower();
       else if (tableKey === 'dash') renderDashboard();
       else if (tableKey === 'soal') renderBankSoal();
@@ -4995,17 +5149,17 @@
       const items = g.items;
 
       const rowsHtml = items.map((item, idx) => {
-        const nama = item.Nama_Karyawan || item.Nama_Lengkap || '-';
-        const nik = item.ID_Karyawan || item.nik_KTP || '-';
+        const nama = item.Nama_Karyawan || item.Nama_Lengkap || realisasiField(item, 'employeeName') || '-';
+        const nik = item.ID_Karyawan || item.nik_KTP || realisasiField(item, 'employeeId') || '-';
         const comp = item.Company || '-';
-        const dept = item.Departemen || '-';
+        const dept = item.Departemen || realisasiField(item, 'competencyTrainingTopic') || '-';
         const jab = item.Jabatan || item['Position Title'] || item.Level || '-';
-        const waktu = item.Timestamp_Submit || item.Timestamp_Register || '-';
-        const skor = item.Skor_Akhir !== undefined ? item.Skor_Akhir : (item.Rata_Rata_Rating ? ('★ ' + item.Rata_Rata_Rating) : (item.Waktu_Simulator ? (item.Waktu_Simulator + ' mnt') : '-'));
-        const status = item.Status_Lulus || item.Level || item.Jenis_Simulator || 'Tercatat';
+        const waktu = item.Timestamp_Submit || item.Timestamp_Register || realisasiField(item, 'trainingDate') || '-';
+        const skor = item.Skor_Akhir !== undefined ? item.Skor_Akhir : (item.Rata_Rata_Rating ? ('★ ' + item.Rata_Rata_Rating) : (item.Waktu_Simulator ? (item.Waktu_Simulator + ' mnt') : (realisasiField(item, 'competencyTrainingTopic') ? 'DONE' : '-')));
+        const status = item.Status_Lulus || item.Level || item.Jenis_Simulator || (realisasiField(item, 'competencyTrainingTopic') ? 'DONE (Realisasi)' : 'Tercatat');
         const stUpper = String(status).toUpperCase();
-        const badgeCls = stUpper === 'LULUS' ? 'badge-emerald' : stUpper === 'BELUM LULUS' ? 'badge-crimson' : 'badge-blue';
-        const sheetName = tableKey === 'soal' ? 'Bank_Soal' : tableKey === 'sim' ? 'Hasil_Simulator' : tableKey === 'fb' ? 'Training_Feedback' : tableKey === 'kar' ? 'Data_Karyawan' : 'Hasil_Asesmen';
+        const badgeCls = (stUpper === 'LULUS' || stUpper.startsWith('DONE')) ? 'badge-emerald' : stUpper === 'BELUM LULUS' ? 'badge-crimson' : 'badge-blue';
+        const sheetName = tableKey === 'soal' ? 'Bank_Soal' : tableKey === 'sim' ? 'Hasil_Simulator' : tableKey === 'fb' ? 'Training_Feedback' : tableKey === 'realisasi' ? 'REALISASI TRAINING' : tableKey === 'kar' ? 'Data_Karyawan' : 'Hasil_Asesmen';
 
         return `
           <tr class="group-modal-person-row" data-search="${esc([nama, nik, comp, dept, jab, status, skor].join(' ').toLowerCase())}">
@@ -5041,7 +5195,7 @@
         large: true,
         saveText: 'Export Excel Kelompok Ini',
         bodyHtml: `
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;background:var(--bg-subtle);border-radius:12px;margin-bottom:14px;border:1px solid var(--border-soft)">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;background:var(--bg-subtle);border-radius:14px;margin-bottom:14px">
             <div>
               <div style="font-size:15px;font-weight:800;color:var(--ink-primary)">${esc(g.title || groupId)}</div>
               <div style="font-size:12px;color:var(--ink-muted)">${esc(g.subtitle || ('Total ' + items.length + ' orang dalam kelompok ini'))}</div>
@@ -5057,7 +5211,7 @@
             <span class="material-symbols-outlined">search</span>
             <input type="text" class="input" placeholder="Ketik nama peserta, NIK, atau departemen di dalam kelompok ini..." oninput="filterGroupModalList(this.value)" />
           </div>
-          <div class="table-wrap" style="max-height:56vh;overflow-y:auto;border:1px solid var(--border-soft);border-radius:10px">
+          <div class="table-wrap" style="max-height:56vh;overflow-y:auto;border-radius:14px;background:#fff;box-shadow:var(--shadow-xs)">
             <table class="data-table">
               <thead>
                 <tr>
@@ -5091,7 +5245,7 @@
     function exportGroupExcel(tableKey, groupId) {
       const g = (UI_STATE.groupCache[tableKey] || {})[groupId];
       if (!g || !g.items || !g.items.length) return;
-      const sheetName = tableKey === 'soal' ? 'Bank_Soal' : tableKey === 'sim' ? 'Hasil_Simulator' : tableKey === 'fb' ? 'Training_Feedback' : tableKey === 'kar' ? 'Data_Karyawan' : 'Hasil_Asesmen';
+      const sheetName = tableKey === 'soal' ? 'Bank_Soal' : tableKey === 'sim' ? 'Hasil_Simulator' : tableKey === 'fb' ? 'Training_Feedback' : tableKey === 'realisasi' ? 'REALISASI TRAINING' : tableKey === 'kar' ? 'Data_Karyawan' : 'Hasil_Asesmen';
       const cols = getSheetColumns(sheetName);
       const safeName = String(g.title || groupId).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40);
       const filename = `${sheetName}_${safeName}_${new Date().toISOString().slice(0, 10)}.xlsx`;
@@ -5703,13 +5857,13 @@
         large: true,
         saveText: 'Cetak Sertifikat (Print)',
         bodyHtml: `
-          <div id="printable-cert" style="border:6px double #b89548;padding:36px;border-radius:16px;background:linear-gradient(135deg,#ffffff 0%,#fefdf9 100%);text-align:center">
+          <div id="printable-cert" style="border:6px double #b89548;padding:36px;border-radius:16px;background:linear-gradient(135deg,#ffffff 0%,#fefdf9 100%);text-align:center;color:#142238">
             <img src="Logo-MGR-Long-default.png" alt="MGR" style="height:46px;margin-bottom:12px" onerror="this.style.display='none'" />
             <div style="font-size:11px;font-weight:800;letter-spacing:0.2em;color:#775a11;text-transform:uppercase">PT MERDEKA GOLD RESOURCES TBK • LEARNING & DEVELOPMENT</div>
             <h2 style="font-size:28px;font-weight:800;color:#13233a;margin:8px 0 4px">CERTIFICATE OF ACHIEVEMENT</h2>
             <div style="font-size:12px;color:#64748b;margin-bottom:20px">Nomor: <b>${esc(h.No_Sertifikat || h.ID_Ujian)}</b></div>
             <p style="font-size:13px;color:#475569">Diberikan kepada:</p>
-            <div style="font-family:'Roboto',sans-serif;font-size:26px;font-weight:800;color:#775a11;margin:8px 0;border-bottom:2px solid rgba(184,149,72,0.3);display:inline-block;padding:0 24px 6px">${esc(h.Nama_Karyawan)}</div>
+            <div style="font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:26px;font-weight:800;color:#775a11;margin:8px 0;border-bottom:2px solid rgba(184,149,72,0.3);display:inline-block;padding:0 24px 6px">${esc(h.Nama_Karyawan)}</div>
             <div style="font-size:13px;color:#334155;margin-bottom:18px">ID/NIK: <b>${esc(h.ID_Karyawan)}</b> • ${esc(h.Jabatan || '-')} (${esc(h.Departemen || '-')} — ${esc(h.Company || '-')})</div>
             <p style="font-size:13px;color:#475569">Telah mengikuti dan menyelesaikan asesmen kompetensi pada modul:</p>
             <div style="font-size:19px;font-weight:800;color:#13233a;margin:8px 0">${esc(h.Nama_Modul_Sertifikat || h.ID_Modul)}</div>
@@ -5723,9 +5877,46 @@
           </div>
         `,
         onSave: () => {
-          const content = document.getElementById('printable-cert').outerHTML;
-          const win = window.open('', '_blank', 'width=900,height=680');
-          win.document.write('<html><head><title>Sertifikat - ' + esc(h.Nama_Karyawan) + '</title><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet"/></head><body style="font-family:Roboto,sans-serif;padding:24px">' + content + '<script>setTimeout(()=>window.print(),400)<\/script></body></html>');
+          const certEl = document.getElementById('printable-cert');
+          if (!certEl) return;
+          const clone = certEl.cloneNode(true);
+          const origLogo = certEl.querySelector('img');
+          const cloneLogo = clone.querySelector('img');
+          if (origLogo && cloneLogo) {
+            if (origLogo.style.display === 'none') cloneLogo.style.display = 'none';
+            else if (origLogo.currentSrc || origLogo.src) cloneLogo.setAttribute('src', origLogo.currentSrc || origLogo.src);
+          }
+          const win = window.open('', '_blank', 'width=980,height=700');
+          if (!win) {
+            document.body.classList.add('printing-admin-cert');
+            window.print();
+            setTimeout(() => document.body.classList.remove('printing-admin-cert'), 500);
+            return;
+          }
+          const printCss = `
+            @page { size: A4 landscape; margin: 14mm; }
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            html, body {
+              font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+              font-size: 14px;
+              line-height: 1.5;
+              color: #142238;
+              background: #ffffff;
+              -webkit-font-smoothing: antialiased;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+            body { padding: 24px; }
+            h2 { letter-spacing: -0.02em; }
+            #printable-cert { width: 100%; max-width: 932px; margin: 0 auto; }
+            @media print {
+              html, body { padding: 0 !important; margin: 0 !important; background: #ffffff !important; }
+              #printable-cert, #printable-cert * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+              #printable-cert { break-inside: avoid; page-break-inside: avoid; }
+            }
+          `;
+          win.document.open();
+          win.document.write('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Sertifikat - ' + esc(h.Nama_Karyawan) + '</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><style>' + printCss + '</style></head><body>' + clone.outerHTML + '<script>(function(){var printed=false;function go(){if(printed)return;printed=true;setTimeout(function(){window.focus();window.print();},150);}Promise.race([(document.fonts&&document.fonts.ready)||Promise.resolve(),new Promise(function(r){setTimeout(r,650);})]).then(go);})();<\/script></body></html>');
           win.document.close();
         }
       });
@@ -6097,6 +6288,246 @@
       });
     }
 
+    /* ================= REALISASI TRAINING (` + '`REALISASI TRAINING`' + `) ================= */
+    function realisasiField(r, field) {
+      if (!r || typeof r !== 'object') return '';
+      const aliases = {
+        employeeId: ['employeeId', 'employee_id', 'ID_Karyawan', 'NIK', 'id_karyawan'],
+        employeeName: ['employeeName', 'employee_name', 'Nama_Lengkap', 'Nama_Karyawan', 'nama'],
+        competencyTrainingTopic: ['competencyTrainingTopic', 'competency_training_topic', 'Nama_Training', 'Nama Training', 'Nama_Kompetensi', 'Topic'],
+        trainingDate: ['trainingDate', 'training_date', 'Tanggal_Training', 'Tanggal']
+      };
+      const names = aliases[field] || [field];
+      for (const n of names) {
+        if (r[n] !== undefined && r[n] !== null && String(r[n]).trim() !== '') return String(r[n]).trim();
+      }
+      const normMap = {};
+      Object.keys(r).forEach(k => { normMap[String(k).trim().toLowerCase().replace(/[\s_-]+/g, '')] = r[k]; });
+      for (const n of names) {
+        const v = normMap[String(n).trim().toLowerCase().replace(/[\s_-]+/g, '')];
+        if (v !== undefined && v !== null && String(v).trim() !== '') return String(v).trim();
+      }
+      return '';
+    }
+
+    function normTopicAdminInfo(s) {
+      const raw = String(s || '').toLowerCase()
+        .replace(/hegiht/g, 'height')
+        .replace(/proicessing/g, 'processing')
+        .replace(/geosience/g, 'geoscience')
+        .replace(/induski/g, 'induksi')
+        .replace(/\*/g, ' ')
+        .replace(/\binduksi\s+hr\b/g, 'hr induction')
+        .replace(/\b(?:induksi\s+general\s+ohse?|general\s+ohse?\s+induc(?:tion|si))\b/g, 'general ohs induction');
+      const digits = (raw.match(/\d+/g) || []).join(',');
+      const stripped = raw.replace(/\(([^)]+)\)/g, ' ').replace(/\b(training|workshop|awareness|kelas|tambahan|request|mcc|and)\b/g, ' ').replace(/[^a-z0-9]/g, '');
+      const fullClean = raw.replace(/[^a-z0-9]/g, '');
+      return { fullClean, core: stripped || fullClean, digits };
+    }
+
+    function matchTrainingTopicAdmin(a, b) {
+      const ia = normTopicAdminInfo(a), ib = normTopicAdminInfo(b);
+      if (!ia.fullClean || !ib.fullClean) return false;
+      if (ia.fullClean === ib.fullClean || ia.core === ib.core) return true;
+      if (ia.digits !== ib.digits) return false;
+      return ia.core.length >= 6 && ib.core.length >= 6 && (ia.core.includes(ib.core) || ib.core.includes(ia.core));
+    }
+
+    function formatRealDateAdmin(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      const pad = n => String(n).padStart(2, '0');
+      const gv = s.match(/^Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})/i);
+      if (gv) return `${gv[1]}-${pad(Number(gv[2]) + 1)}-${pad(gv[3])}`;
+      const iso = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+      if (iso) return `${iso[1]}-${pad(iso[2])}-${pad(iso[3])}`;
+      return s;
+    }
+
+    function renderRealisasiRowHtml(r, numIndex = null) {
+      const rIdx = r._row_index;
+      const empId = realisasiField(r, 'employeeId') || '-';
+      const empName = realisasiField(r, 'employeeName') || '-';
+      const topic = realisasiField(r, 'competencyTrainingTopic') || '-';
+      const tgl = formatRealDateAdmin(realisasiField(r, 'trainingDate')) || '-';
+      return `
+        <tr class="${numIndex !== null ? 'group-child-row' : ''}">
+          <td class="tabular">
+            ${numIndex !== null ? `<span class="participant-num-badge">${numIndex}</span>` : ''}
+            <code>${esc(empId)}</code>
+          </td>
+          <td style="font-weight:700">${esc(empName)}</td>
+          <td><b>${esc(topic)}</b></td>
+          <td class="tabular">${esc(tgl)}</td>
+          <td style="text-align:right;white-space:nowrap">
+            <div class="crud-action-group">
+              <button class="btn-crud read" onclick="openUniversalDetailModal('REALISASI TRAINING', ${rIdx})"><span class="material-symbols-outlined">visibility</span><span>Detail</span></button>
+              <button class="btn-crud edit" onclick="openRealisasiModal(${rIdx})"><span class="material-symbols-outlined">edit</span><span>Edit</span></button>
+              <button class="btn-crud del" onclick="deleteRowFromSheet('REALISASI TRAINING', '', '', ${rIdx}, '${esc((empName + ' - ' + topic).slice(0, 40))}')"><span class="material-symbols-outlined">delete</span><span>Hapus</span></button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderRealisasiTraining() {
+      const q = (document.getElementById('filter-realisasi-search')?.value || '').trim().toLowerCase();
+      const groupBy = document.getElementById('filter-realisasi-groupby')?.value || 'topic';
+      const rows = (DB['REALISASI TRAINING'] || []).slice().reverse();
+      const filtered = rows.filter(r => {
+        if (!q) return true;
+        return [
+          realisasiField(r, 'employeeId'),
+          realisasiField(r, 'employeeName'),
+          realisasiField(r, 'competencyTrainingTopic'),
+          realisasiField(r, 'trainingDate')
+        ].join(' ').toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById('realisasi-tbody');
+      const pagEl = document.getElementById('realisasi-pagination');
+      if (!tbody) return;
+
+      if (groupBy === 'flat') {
+        const total = filtered.length;
+        const maxPage = Math.max(1, Math.ceil(total / UI_STATE.pageSize));
+        if (UI_STATE.pageRealisasi > maxPage) UI_STATE.pageRealisasi = 1;
+        const pageItems = filtered.slice((UI_STATE.pageRealisasi - 1) * UI_STATE.pageSize, UI_STATE.pageRealisasi * UI_STATE.pageSize);
+        tbody.innerHTML = pageItems.length
+          ? pageItems.map(r => renderRealisasiRowHtml(r, null)).join('')
+          : `<tr><td colspan="5" class="empty-state">Belum ada data pada sheet REALISASI TRAINING.</td></tr>`;
+        if (pagEl) {
+          pagEl.style.display = 'flex';
+          renderPagination('realisasi-pagination', total, UI_STATE.pageRealisasi, maxPage, p => {
+            UI_STATE.pageRealisasi = p;
+            renderRealisasiTraining();
+          });
+        }
+        return;
+      }
+
+      if (pagEl) pagEl.style.display = 'none';
+      const groupsMap = new Map();
+      filtered.forEach(r => {
+        const empId = realisasiField(r, 'employeeId') || '-';
+        const empName = realisasiField(r, 'employeeName') || empId;
+        const topic = realisasiField(r, 'competencyTrainingTopic') || 'Topik Pelatihan';
+        const tgl = formatRealDateAdmin(realisasiField(r, 'trainingDate')) || '-';
+        let gKey = '';
+        let gTitle = '';
+        let gBadge = '';
+        if (groupBy === 'emp') {
+          gKey = 'REMP||' + empId.toLowerCase();
+          gTitle = `${empName} (${empId})`;
+          gBadge = tgl;
+        } else if (groupBy === 'date') {
+          gKey = 'RDATE||' + tgl.toLowerCase();
+          gTitle = `Tanggal: ${tgl}`;
+          gBadge = tgl;
+        } else {
+          gKey = 'RTOP||' + topic.toLowerCase();
+          gTitle = topic;
+          gBadge = tgl;
+        }
+        gKey = gKey.replace(/['"\\<>]/g, '_');
+        if (!groupsMap.has(gKey)) {
+          groupsMap.set(gKey, {
+            id: gKey,
+            title: gTitle,
+            badge: gBadge,
+            items: []
+          });
+        }
+        groupsMap.get(gKey).items.push(r);
+      });
+
+      const allGroups = Array.from(groupsMap.values());
+      UI_STATE.groupCache.realisasi = {};
+      allGroups.forEach(g => { UI_STATE.groupCache.realisasi[g.id] = g; });
+
+      tbody.innerHTML = allGroups.length ? allGroups.map(g => {
+        const hasExplicit = UI_STATE.expandedGroups.realisasi && typeof UI_STATE.expandedGroups.realisasi[g.id] === 'boolean';
+        const isOpen = hasExplicit ? UI_STATE.expandedGroups.realisasi[g.id] : Boolean(q);
+        const childLabels = g.items.map(x => groupBy === 'emp' ? realisasiField(x, 'competencyTrainingTopic') : realisasiField(x, 'employeeName'));
+
+        const headerHtml = `
+          <tr class="group-dropdown-row compact ${isOpen ? 'open' : ''}" onclick="toggleTableGroup('realisasi', '${esc(g.id)}')">
+            <td colspan="5">
+              <div class="group-dropdown-inner">
+                <div class="group-dropdown-left">
+                  <span class="group-chevron-btn"><span class="material-symbols-outlined">expand_more</span></span>
+                  <div class="group-info-main">
+                    <div class="group-title-line">
+                      <span>${esc(g.title)}</span>
+                    </div>
+                    ${isOpen ? `<div class="group-meta-line">${buildNamePreviewHtml(childLabels, 4)}</div>` : ''}
+                  </div>
+                </div>
+                <div class="group-dropdown-right">
+                  <span class="badge badge-blue">${g.items.length} Data</span>
+                  <button type="button" class="btn-crud read" title="Export Excel Grup" onclick="event.stopPropagation(); exportGroupExcel('realisasi', '${esc(g.id)}')">
+                    <span class="material-symbols-outlined">download</span>
+                  </button>
+                  <button type="button" class="btn-group-toggle" onclick="event.stopPropagation(); toggleTableGroup('realisasi', '${esc(g.id)}')">
+                    <span>${isOpen ? 'Tutup' : 'Buka'}</span>
+                    <span class="material-symbols-outlined">expand_more</span>
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+        const childrenHtml = isOpen ? g.items.map((r, idx) => renderRealisasiRowHtml(r, idx + 1)).join('') : '';
+        return headerHtml + childrenHtml;
+      }).join('') : `<tr><td colspan="5" class="empty-state">Belum ada data pada sheet REALISASI TRAINING.</td></tr>`;
+    }
+
+    function openRealisasiModal(rowIdx = -1) {
+      const existing = rowIdx >= 0 ? (DB['REALISASI TRAINING'] || [])[rowIdx] : null;
+      openCrudModal({
+        title: existing ? 'Edit Data REALISASI TRAINING' : 'Tambah Data REALISASI TRAINING',
+        saveText: existing ? 'Update Realisasi' : 'Simpan Realisasi',
+        bodyHtml: `
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Employee ID (<code>employeeId</code>)</label>
+              <input type="text" class="input" id="f-real-id" list="dl-karyawan-nik" value="${esc(realisasiField(existing, 'employeeId'))}" placeholder="Contoh: MGR-001 / NIK" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Employee Name (<code>employeeName</code>)</label>
+              <input type="text" class="input" id="f-real-name" value="${esc(realisasiField(existing, 'employeeName'))}" placeholder="Nama lengkap karyawan..." />
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label">Competency Training Topic (<code>competencyTrainingTopic</code>)</label>
+              <input type="text" class="input" id="f-real-topic" value="${esc(realisasiField(existing, 'competencyTrainingTopic'))}" placeholder="Contoh: Working At Height / Basic First Aid..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Training Date (<code>trainingDate</code>)</label>
+              <input type="text" class="input" id="f-real-date" value="${esc(formatRealDateAdmin(realisasiField(existing, 'trainingDate')))}" placeholder="YYYY-MM-DD" />
+            </div>
+          </div>
+        `,
+        onSave: async () => {
+          const rec = Object.assign({}, existing || {}, {
+            employeeId: document.getElementById('f-real-id').value.trim(),
+            employeeName: document.getElementById('f-real-name').value.trim(),
+            competencyTrainingTopic: document.getElementById('f-real-topic').value.trim(),
+            trainingDate: document.getElementById('f-real-date').value.trim()
+          });
+          if (!rec.employeeId && !rec.employeeName) {
+            showToast('employeeId atau employeeName wajib diisi.', 'error');
+            return;
+          }
+          if (!rec.competencyTrainingTopic) {
+            showToast('competencyTrainingTopic wajib diisi.', 'error');
+            return;
+          }
+          closeCrudModal();
+          await saveRowToSheet('REALISASI TRAINING', rec, '', '', rowIdx, existing ? 'upsert' : 'create');
+        }
+      });
+    }
+
     /* ============================================================================
      * 5. RENDER & CRUD: MANPOWER (`Data_Karyawan`) & `New_Register`
      * ============================================================================ */
@@ -6376,6 +6807,13 @@
       const pos = String(k['Position Title'] || k.Jabatan || '').trim();
       const dept = String(k.Departemen || '').trim();
       const empHasil = (DB.Hasil_Asesmen || []).filter(h => String(h.ID_Karyawan || '').trim().toLowerCase() === idKar.toLowerCase());
+      const empRealisasi = (DB['REALISASI TRAINING'] || []).filter(r => {
+        const rid = realisasiField(r, 'employeeId').toLowerCase();
+        const rnm = realisasiField(r, 'employeeName').toLowerCase();
+        const knm = String(k.Nama_Lengkap || '').trim().toLowerCase();
+        if (rid && idKar) return rid === idKar.toLowerCase() || rid.replace(/[^a-z0-9]/g, '') === idKar.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return Boolean(knm && rnm && rnm === knm);
+      });
       const reqMatrix = (DB.JSxCOMP || []).filter(j => {
         const jp = String(j['Clear Position'] || j['Job Title'] || '').trim().toLowerCase();
         return jp && jp === pos.toLowerCase();
@@ -6393,6 +6831,7 @@
             </div>
             <div>
               <span class="badge badge-gold">Histori Ujian: ${empHasil.length}</span>
+              <span class="badge badge-emerald">Realisasi Training: ${empRealisasi.length}</span>
               <span class="badge badge-blue">Kurikulum Jabatan: ${reqMatrix.length}</span>
             </div>
           </div>
@@ -6416,20 +6855,41 @@
             </table>
           </div>
 
-          <h4 style="margin-bottom:8px">2. Kewajiban Training Berdasarkan Jabatan "${esc(pos)}" (` + '`JSxCOMP`' + `)</h4>
+          <h4 style="margin-bottom:8px">2. Realisasi Training Eksternal / Histori (<code>REALISASI TRAINING</code>)</h4>
+          <div class="table-wrap" style="margin-bottom:18px">
+            <table class="data-table">
+              <thead><tr><th>Tanggal Training</th><th>Employee ID</th><th>Employee Name</th><th>Competency Training Topic</th></tr></thead>
+              <tbody>
+                ${empRealisasi.length ? empRealisasi.map(r => `
+                  <tr>
+                    <td class="tabular">${esc(formatRealDateAdmin(realisasiField(r, 'trainingDate')) || '-')}</td>
+                    <td class="tabular"><code>${esc(realisasiField(r, 'employeeId') || '-')}</code></td>
+                    <td>${esc(realisasiField(r, 'employeeName') || '-')}</td>
+                    <td style="font-weight:600">${esc(realisasiField(r, 'competencyTrainingTopic'))}</td>
+                  </tr>
+                `).join('') : `<tr><td colspan="4" style="text-align:center;color:var(--ink-muted)">Belum ada catatan pada sheet REALISASI TRAINING untuk karyawan ini.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-bottom:8px">3. Kewajiban Training Berdasarkan Jabatan "${esc(pos)}" (` + '`JSxCOMP`' + `)</h4>
           <div class="table-wrap">
             <table class="data-table">
               <thead><tr><th>Nama Training</th><th>Kategori</th><th>Internal/External</th><th>Status Pemenuhan</th></tr></thead>
               <tbody>
                 ${reqMatrix.length ? reqMatrix.map(m => {
                   const tName = String(m['Nama Training'] || '').trim();
-                  const done = empHasil.some(h => String(h.Nama_Modul_Sertifikat || h.ID_Modul || '').toLowerCase().includes(tName.toLowerCase()));
+                  const doneHasil = empHasil.some(h => matchTrainingTopicAdmin(h.Nama_Modul_Sertifikat || h.ID_Modul || '', tName) || String(h.Nama_Modul_Sertifikat || h.ID_Modul || '').toLowerCase().includes(tName.toLowerCase()));
+                  const realMatch = empRealisasi.find(r => matchTrainingTopicAdmin(realisasiField(r, 'competencyTrainingTopic'), tName) || realisasiField(r, 'competencyTrainingTopic').toLowerCase().includes(tName.toLowerCase()));
+                  const done = doneHasil || Boolean(realMatch);
+                  const realTgl = realMatch ? formatRealDateAdmin(realisasiField(realMatch, 'trainingDate')) : '';
+                  const stLabel = doneHasil ? 'DONE (Tercatat)' : realMatch ? ('DONE (Realisasi' + (realTgl ? ' • ' + realTgl : '') + ')') : 'OPEN / Belum Diikuti';
                   return `
                     <tr>
                       <td style="font-weight:600">${esc(tName)}</td>
                       <td><span class="badge ${/non/i.test(m.Kategori) ? 'badge-slate' : 'badge-gold'}">${esc(m.Kategori)}</span></td>
                       <td>${esc(m['Internal/External'] || 'Internal')}</td>
-                      <td><span class="badge ${done ? 'badge-emerald' : 'badge-amber'}">${done ? 'DONE (Tercatat)' : 'OPEN / Belum Diikuti'}</span></td>
+                      <td><span class="badge ${done ? 'badge-emerald' : 'badge-amber'}">${esc(stLabel)}</span></td>
                     </tr>
                   `;
                 }).join('') : `<tr><td colspan="4" style="text-align:center;color:var(--ink-muted)">Tidak ada entri spesifik untuk jabatan "${esc(pos)}" di JSxCOMP.</td></tr>`}
@@ -6809,8 +7269,15 @@
     }
 
     /* ============================================================================
-     * 7. UNIVERSAL CRUD STUDIO (15 SHEET EXPLORER: CREATE, READ, UPDATE, EDIT, DUPLICATE, DELETE)
+     * 7. UNIVERSAL CRUD STUDIO (16 SHEET EXPLORER: CREATE, READ, UPDATE, EDIT, DUPLICATE, DELETE)
      * ============================================================================ */
+    function getSheetPrimaryKey(sheetName, cols) {
+      if (Object.prototype.hasOwnProperty.call(SHEET_PRIMARY_KEYS, sheetName)) {
+        return SHEET_PRIMARY_KEYS[sheetName] || '';
+      }
+      return (cols && cols[0]) || '';
+    }
+
     function getSheetColumns(sheetName) {
       const rows = DB[sheetName] || [];
       const dynamicCols = [];
@@ -6854,7 +7321,7 @@
 
       const rows = DB[activeSheet] || [];
       const cols = getSheetColumns(activeSheet);
-      const pk = SHEET_PRIMARY_KEYS[activeSheet] || cols[0] || '';
+      const pk = getSheetPrimaryKey(activeSheet, cols);
 
       const titleEl = document.getElementById('explorer-sheet-title');
       const subEl = document.getElementById('explorer-sheet-subtitle');
@@ -6940,7 +7407,7 @@
         return;
       }
       const cols = getSheetColumns(sheetName);
-      const pk = SHEET_PRIMARY_KEYS[sheetName] || cols[0] || '';
+      const pk = getSheetPrimaryKey(sheetName, cols);
       const pkVal = pk ? (rec[pk] || '') : ('Baris #' + (rowIdx + 1));
 
       openCrudModal({
@@ -6948,7 +7415,7 @@
         large: true,
         saveText: '✏️ Edit Data Ini',
         bodyHtml: `
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:12px 16px;background:var(--bg-subtle);border-radius:10px;border:1px solid var(--border-soft)">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:12px 16px;background:var(--bg-subtle);border-radius:14px">
             <div>
               <span class="badge badge-gold">Sheet: ${esc(sheetName)}</span>
               <span class="badge badge-blue">Baris ke-${rowIdx + 1}</span>
@@ -6989,7 +7456,7 @@
       const rows = DB[sheetName] || [];
       const existing = (mode === 'edit' && rowIdx >= 0) ? rows[rowIdx] : prefillRecord;
       const cols = getSheetColumns(sheetName);
-      const pk = SHEET_PRIMARY_KEYS[sheetName] || cols[0] || '';
+      const pk = getSheetPrimaryKey(sheetName, cols);
       const isEdit = mode === 'edit' && rowIdx >= 0 && existing;
 
       openCrudModal({
@@ -7001,7 +7468,7 @@
         large: cols.length > 4,
         saveText: isEdit ? 'Update Data' : 'Create (Simpan Data Baru)',
         bodyHtml: `
-          <div style="margin-bottom:14px;padding:10px 14px;background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:10px;font-size:12px;color:var(--ink-secondary)">
+          <div style="margin-bottom:14px;padding:11px 15px;background:var(--gold-soft);border-radius:14px;font-size:12px;color:var(--ink-secondary)">
             <b>Mode ${isEdit ? 'UPDATE / EDIT' : 'CREATE / TAMBAH'}:</b> Sheet <code>${esc(sheetName)}</code> (${cols.length} kolom). Perubahan langsung tersimpan secara persisten dan disinkronkan ke Google Spreadsheet.
           </div>
           <div class="form-grid">
@@ -7068,10 +7535,12 @@
       saveBtn.innerHTML = `<span class="material-symbols-outlined">save</span> <span>${saveText}</span>`;
       saveBtn.onclick = onSave;
       modal.classList.add('open');
+      document.body.classList.toggle('printing-admin-cert', Boolean(document.getElementById('printable-cert')));
     }
 
     function closeCrudModal() {
       document.getElementById('crud-modal').classList.remove('open');
+      document.body.classList.remove('printing-admin-cert');
     }
 
     function renderPagination(containerId, totalItems, currentPage, maxPage, onPageChange) {
@@ -7369,7 +7838,7 @@
         saveText: 'Proses & Simpan Import',
         bodyHtml: `
           <div style="display:flex;flex-direction:column;gap:12px">
-            <div style="padding:12px 16px;background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:10px;font-size:12.5px">
+            <div style="padding:12px 16px;background:var(--gold-soft);border-radius:14px;font-size:12.5px">
               <b>Panduan Cepat:</b> Salin (Copy) tabel beserta baris judul kolom (header) langsung dari <b>Microsoft Excel</b> atau <b>Google Sheets</b>, lalu tempel (Paste) pada kotak di bawah ini.
               <div style="margin-top:6px;font-family:monospace;font-size:11px;color:var(--gold-primary);overflow-x:auto">Header standar: ${esc(cols.join('\t'))}</div>
             </div>
@@ -7398,7 +7867,7 @@
           records.forEach(r => {
             r._row_index = DB[sheetName].length;
             DB[sheetName].push(r);
-            recordLocalCrudUpsert(sheetName, r, pk, pk ? r[pk] : '', 'upsert');
+            recordLocalCrudUpsert(sheetName, r, pk, pk ? r[pk] : '', pk ? 'upsert' : 'create');
           });
           populateAllFilterDropdowns();
           refreshAllViews();
@@ -7484,7 +7953,7 @@
               <input type="text" class="input" id="cfg-gas-url" value="${esc(CFG.gasUrl)}" />
               <span class="form-hint">Endpoint untuk operasi simpan/edit/hapus langsung ke Google Sheets (` + '`Code.gs`' + `).</span>
             </div>
-            <div style="padding:12px 16px;background:var(--bg-subtle);border-radius:10px;border:1px solid var(--border-soft);font-size:12px;color:var(--ink-secondary)">
+            <div style="padding:12px 16px;background:var(--bg-subtle);border-radius:14px;font-size:12px;color:var(--ink-secondary)">
               <b>Catatan Sinkronisasi Dua Arah:</b><br/>
               1. Pembacaan seluruh 15 Sheet berjalan otomatis secara real-time melalui jalur <i>Google Visualization JSONP</i>.<br/>
               2. File <code>Code.gs</code> di folder proyek ini telah dilengkapi handler Admin CRUD (<code>admin_save_row</code>, <code>admin_delete_row</code>, <code>admin_bulk_save</code>, <code>admin_promote_register</code>). Pastikan Anda menyalin <code>Code.gs</code> terbaru ke editor Google Apps Script dan pilih <b>Deploy &gt; New deployment</b> agar tombol Simpan/Edit/Hapus langsung memodifikasi baris di Google Sheets.
