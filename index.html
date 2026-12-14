@@ -110,13 +110,13 @@ input,select,textarea{font:inherit;color:inherit}
 header{
   flex:none;
   width:100%;
-  background:rgba(246,247,251,.84);
+  background:rgba(246,247,251,.88);
   backdrop-filter:blur(20px);
   -webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(15,23,42,.045);
-  box-shadow:0 4px 24px rgba(15,28,48,.03);
+  border-bottom:0;
+  box-shadow:0 2px 16px rgba(15,28,48,.04);
   z-index:25;
-  padding:8px 14px;
+  padding:5px 14px;
 }
 .hdr-in{
   max-width:940px;
@@ -127,41 +127,54 @@ header{
   justify-content:space-between;
   gap:8px;
 }
-.hdr-brand{display:flex;align-items:center;gap:10px;min-width:0}
-.logo-img{height:24px;width:auto;max-width:118px;object-fit:contain;display:block;flex:none}
-.hdr-sep{width:1px;height:20px;background:var(--ln-strong);display:none}
-.hdr-sub{display:none;flex-direction:column;line-height:1.15}
-.hdr-sub b{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--p)}
-.hdr-sub small{font-size:10px;font-weight:600;color:var(--slate)}
+.hdr-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo-img{height:20px;width:auto;max-width:108px;object-fit:contain;display:block;flex:none}
+.hdr-sep{width:1px;height:16px;background:var(--ln-strong);display:none}
+.hdr-sub{display:none;flex-direction:column;line-height:1.1}
+.hdr-sub b{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.hdr-sub small{font-size:9px;font-weight:600;color:var(--slate)}
 @media(min-width:640px){.hdr-sep{display:block}.hdr-sub{display:flex}}
 .h-div{display:none}
-.login-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
-.login-logo{height:34px;width:auto;max-width:185px;object-fit:contain;display:block}
+.login-card{max-width:428px;width:100%;margin:auto;border-radius:26px;padding:26px 24px 22px;background:radial-gradient(circle at 100% 0%,rgba(194,156,73,.09) 0%,transparent 52%),#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.96),var(--sh3)}
+.login-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.login-logo{height:28px;width:auto;max-width:170px;object-fit:contain;display:block}
+.login-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.login-sync-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--sf2);color:var(--slate);font-size:10.5px;font-weight:700;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),transform .18s var(--ease-spring)}
+.login-sync-pill:hover{background:var(--sf3);color:var(--ink)}
+.login-sync-pill:active{transform:scale(.96)}
+.login-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.login-sub{font-size:12.5px;line-height:1.45;color:var(--mut);margin-top:4px}
+.login-info-strip{margin-top:12px;padding:8px 12px;border-radius:14px;background:var(--sf2);color:var(--slate);font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:7px;line-height:1.35}
+.login-info-strip.live{background:var(--pf);color:var(--p2)}
+.login-info-strip .mi{font-size:15px;color:var(--p);flex:none}
+.login-alt-actions{display:flex;gap:8px;flex-wrap:wrap}
+.login-alt-actions .btn{flex:1 1 150px;min-height:40px;padding:0 14px;font-size:12.5px}
+.login-foot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .cert-logo{height:34px;width:auto;max-width:175px;object-fit:contain;display:block;margin:0 auto 10px}
 .brand{display:none}
 
 .pill{
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  min-height:33px;
-  padding:4px 13px;
+  gap:5px;
+  min-height:28px;
+  padding:3px 10px;
   border-radius:999px;
   background:rgba(255,255,255,.96);
   border:0;
-  box-shadow:0 2px 8px rgba(15,28,48,.055);
-  font-size:11.5px;
+  box-shadow:0 2px 8px rgba(15,28,48,.05);
+  font-size:11px;
   font-weight:700;
   color:var(--ink);
-  max-width:146px;
+  max-width:140px;
   transition:background .24s var(--ease-spring),box-shadow .24s var(--ease-spring),transform .2s var(--ease-spring);
 }
 .pill:hover{background:var(--pf);box-shadow:var(--sh2)}
 .pill:active{transform:scale(.96)}
 .pill span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--wa);flex:none;box-shadow:0 0 0 2.5px rgba(150,91,16,.12)}
-.dot.ok{background:var(--ok-bright);box-shadow:0 0 0 2.5px rgba(16,185,129,.16)}
-.dot.er{background:var(--er);box-shadow:0 0 0 2.5px rgba(197,40,40,.14)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--wa);flex:none;box-shadow:0 0 0 2px rgba(150,91,16,.12)}
+.dot.ok{background:var(--ok-bright);box-shadow:0 0 0 2px rgba(16,185,129,.16)}
+.dot.er{background:var(--er);box-shadow:0 0 0 2px rgba(197,40,40,.14)}
 
 .lang-switch{
   display:inline-flex;
@@ -169,18 +182,18 @@ header{
   background:var(--sf2);
   border:0;
   border-radius:999px;
-  padding:3px;
-  gap:2px;
+  padding:2.5px;
+  gap:1px;
   flex:none;
 }
 .l-btn{
-  height:24px;
-  padding:0 8px;
+  height:22px;
+  padding:0 7px;
   border-radius:999px;
-  font-size:10.5px;
+  font-size:10px;
   font-weight:700;
   color:var(--slate);
-  line-height:24px;
+  line-height:22px;
   cursor:pointer;
   transition:all .22s var(--ease-spring);
 }
@@ -188,22 +201,22 @@ header{
 .l-btn.on{
   background:linear-gradient(135deg,#c29b45 0%,#8c6715 100%);
   color:#ffffff;
-  box-shadow:0 2px 8px rgba(140,103,21,.24);
+  box-shadow:0 2px 8px rgba(140,103,21,.22);
 }
 .hdr-nfc-btn{
-  height:33px;
-  padding:0 12px;
+  height:28px;
+  padding:0 10px;
   border-radius:999px;
   border:0;
   background:var(--pf);
   color:var(--p2);
-  font-size:11px;
+  font-size:10.5px;
   font-weight:700;
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:4px;
   flex:none;
-  box-shadow:0 2px 8px rgba(184,149,72,.12);
+  box-shadow:0 2px 8px rgba(184,149,72,.1);
   transition:transform .2s var(--ease-spring),background .22s var(--ease),box-shadow .22s var(--ease);
 }
 .hdr-nfc-btn:hover{background:#f7ebd0;box-shadow:0 5px 14px rgba(184,149,72,.18)}
@@ -746,6 +759,9 @@ nav .nb.ok{background:var(--okb);color:var(--ok)}
 nav .nb.er{background:var(--er);color:#fff}
 body.nonav footer{display:none}
 body.nonav main{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+body.is-login header{display:none}
+body.is-login main{display:flex;flex-direction:column;padding:20px 14px calc(24px + env(safe-area-inset-bottom))}
+body.is-login #v-login.view.on{flex:1}
 
 /* Exam & Quiz Styles */
 .xbar{
@@ -1024,33 +1040,46 @@ ul.rules b{color:var(--ink)}
 #o-absen .sheet{max-width:560px;height:min(92dvh,780px);max-height:none;overflow:hidden}
 #o-absen .sdd-m{position:static;max-height:220px;overflow-y:auto;margin-top:6px;box-shadow:none}
 @media(max-width:600px){
-  #o-nfc .sheet,#o-absen .sheet{height:95dvh;border-radius:26px 26px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+  html{font-size:13.5px}
+  body{font-size:12.5px}
+  #o-nfc .sheet,#o-absen .sheet{height:95dvh;border-radius:24px 24px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
   .hide-xs{display:none}
-  header{padding:8px 10px}
-  .logo-img{height:21px;max-width:88px}
-  .pill{padding:4px 10px;font-size:10.5px;max-width:90px}
-  .l-btn{height:22px;padding:0 6px;font-size:10px;line-height:22px}
-  .hdr-nfc-btn{height:29px;padding:0 9px;font-size:10.5px}
-  main{padding:12px 12px calc(80px + env(safe-area-inset-bottom))}
-  .view{gap:13px}
-  .card{padding:15px;border-radius:20px}
-  .card-low{border-radius:16px}
-  .mod-card{border-radius:18px}
-  .hero-dark,.hero{padding:18px 15px;border-radius:22px}
-  h1,.hero h1{font-size:18px}
-  .kpi b,.hero .kpi b{font-size:15px}
-  .q{font-size:15.5px;line-height:1.5}
-  .opt{min-height:52px;padding:12px 13px;font-size:13.5px;border-radius:16px}
+  header{padding:5px 10px}
+  .logo-img{height:18px;max-width:84px}
+  .pill{min-height:26px;padding:2px 9px;font-size:10.5px;max-width:92px}
+  .l-btn{height:21px;padding:0 6px;font-size:10px;line-height:21px}
+  .hdr-nfc-btn{height:26px;padding:0 8px;font-size:10px}
+  main{padding:10px 10px calc(72px + env(safe-area-inset-bottom))}
+  .view{gap:11px}
+  .card{padding:14px;border-radius:18px}
+  .card-low{border-radius:14px;padding:11px}
+  .mod-card{border-radius:17px}
+  .hero-dark,.hero{padding:15px 14px;border-radius:20px}
+  .view h1,.hero h1,.hero-dark h1{font-size:16.5px!important}
+  .view h2.serif,.sheet:not(#o-cert .sheet) h2.serif,.card h2{font-size:14.5px!important}
+  .view [style*="font-size:20px"],.view [style*="font-size:21px"],.view [style*="font-size:24px"]{font-size:16.5px!important}
+  .view [style*="font-size:18px"],.sheet:not(#o-cert .sheet) [style*="font-size:18px"]{font-size:15px!important}
+  .view .bento-card b.tnum,.view .prof-kpi b{font-size:17px!important}
+  .kpi b,.hero .kpi b{font-size:14.5px}
+  .score-tile{min-width:54px;padding:6px 8px;border-radius:13px}
+  .score-tile b{font-size:16.5px}
+  .mat-title{font-size:13.5px}
+  .q{font-size:14.5px;line-height:1.46}
+  .opt{min-height:44px;padding:10px 12px;font-size:12.5px;border-radius:15px;gap:10px}
+  .opt b{width:24px;height:24px;border-radius:9px;font-size:11px}
   .opt .g{min-width:0;overflow-wrap:anywhere}
-  .dock{bottom:-12px;margin:6px -12px -12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:6px;border-radius:20px 20px 0 0}
-  .row.m-col{flex-direction:column;align-items:stretch;gap:9px!important}
+  .dock{bottom:-10px;margin:4px -10px -10px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px;border-radius:18px 18px 0 0}
+  .row.m-col{flex-direction:column;align-items:stretch;gap:8px!important}
+  .quick-card{padding:13px;gap:9px;border-radius:17px}
+  .bento-ico{width:32px;height:32px;border-radius:10px}
+  .bento-ico .mi{font-size:17px!important}
 }
 @media(max-width:480px){
-  .login-brand .lang-switch{display:none}
-  .logo-img{height:19px;max-width:78px}
-  .pill{max-width:78px;padding:3px 9px;font-size:10px}
+  .logo-img{height:17px;max-width:76px}
+  .pill{max-width:82px;padding:2px 8px;font-size:10px}
   .hdr-nfc-btn{padding:0 8px;font-size:10px}
   .l-btn{padding:0 5.5px;font-size:9.5px}
+  .login-card{padding:18px 16px 16px;border-radius:22px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -1058,10 +1087,7 @@ ul.rules b{color:var(--ink)}
 }
 
 /* ============================================================
-   MOBILE SIZING REFINEMENTS (override terakhir, aman dihapus)
-   - input 16px (cegah auto-zoom iOS), tap target >= 40px
-   - lantai ukuran font (inline style ikut terkoreksi)
-   - header muat di 320-360px, sheet/dialog aman di layar pendek
+   MOBILE SIZING REFINEMENTS (skala ringkas smartphone)
    ============================================================ */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 img,video,canvas{max-width:100%}
@@ -1069,81 +1095,79 @@ img,video,canvas{max-width:100%}
 .sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
 @media(max-width:600px){
-  /* Form: 16px mencegah iOS memperbesar layar saat fokus */
-  input.inp,select.inp,textarea,.ta,.inp{font-size:16px!important}
-  .inp{height:48px;border-radius:14px}
-  textarea.inp,.ta{min-height:96px;border-radius:16px}
-  .inp::placeholder{font-size:13px}
-  .sdd-i{min-height:44px;font-size:14px}
-  .sdd-i small{font-size:12px}
-  #o-absen .sdd-m{max-height:200px}
+  /* Form ringkas & proporsional di smartphone */
+  input.inp,select.inp,textarea,.ta,.inp{font-size:13px!important}
+  .inp{height:39px;padding:0 11px;border-radius:12px}
+  #pi{height:42px!important;font-size:17px!important}
+  textarea.inp,.ta{min-height:76px;padding:9px 11px;border-radius:14px}
+  .inp::placeholder{font-size:12px}
+  .sdd-i{min-height:36px;font-size:12.5px;padding:7px 10px}
+  .sdd-i small{font-size:10.5px}
+  #o-absen .sdd-m{max-height:190px}
 
-  /* Header: kontrol lebih mudah disentuh */
-  .l-btn{height:30px;line-height:30px;padding:0 8px;font-size:12px}
-  .lang-switch{padding:2.5px}
-  .hdr-nfc-btn{height:36px;padding:0 11px;font-size:12px}
-  .pill{min-height:36px;font-size:12px;max-width:100px;padding:4px 11px}
-  .logo-img{height:22px;max-width:92px}
-  .login-logo{height:30px;max-width:160px}
+  /* Login & header ringkas */
+  .login-card .l-btn{height:22px;line-height:22px;padding:0 7px;font-size:10px}
+  .login-logo{height:22px;max-width:136px}
+  #lg-h1{font-size:17.5px!important}
+  .login-sub{font-size:11.5px}
+  .login-info-strip{font-size:11px;padding:7px 10px}
 
-  /* Teks: lantai ukuran agar terbaca di layar kecil */
-  .lbl,.sm{font-size:12px}
-  .mut{font-size:13px}
-  .sec-title{font-size:11.5px}
-  .kpi small{font-size:11px}
-  .chip{font-size:11.5px;padding:4px 10px}
-  .toast{font-size:13px;max-width:calc(100vw - 24px);white-space:normal;text-align:center;border-radius:20px}
-  ul.rules{font-size:14px}
-  [style*="font-size:9.5px"],[style*="font-size:10px"],[style*="font-size:10.5px"]{font-size:11px!important}
-  [style*="font-size:11px"],[style*="font-size:11.5px"]{font-size:12px!important}
+  /* Teks lebih rapi & tidak kebesaran */
+  .lbl,.sm{font-size:10.5px}
+  .mut{font-size:11.5px}
+  .sec-title{font-size:10px}
+  .kpi small,.prof-kpi-top small,.score-tile small{font-size:9.5px}
+  .view .chip,.sheet:not(#o-cert .sheet) .chip{font-size:10px;padding:3px 8px}
+  .toast{font-size:11.5px;padding:8px 14px;max-width:calc(100vw - 24px);white-space:normal;text-align:center;border-radius:20px}
+  ul.rules{font-size:12px}
 
-  /* Tombol & navigasi */
-  .btn{font-size:14px}
-  .btn.s{min-height:40px;font-size:13px}
-  nav button{min-height:52px;font-size:11px}
-  .st-b{min-height:52px;font-size:13px}
-  .map{gap:6px}
-  .map button{height:46px}
-
-  /* Soal ujian */
-  .q{font-size:16px}
-  .opt{font-size:14.5px;min-height:54px}
-  .dock .btn{min-height:48px}
+  /* Tombol & navigasi ringkas */
+  .btn{min-height:36px;padding:0 13px;font-size:12px;gap:5px}
+  .btn.s{min-height:30px;padding:0 10px;font-size:11px}
+  .btn .mi{font-size:15px!important}
+  .login-alt-actions .btn{min-height:34px;padding:0 10px;font-size:11px;flex:1 1 120px}
+  .tabs button{min-height:31px;padding:0 11px;font-size:11px}
+  .seg-pill{min-height:32px;padding:4px 11px;font-size:11px}
+  .dur-btn{min-height:36px;font-size:11px}
+  .prof-switch button{min-height:34px;padding:4px 10px;font-size:11.5px}
+  nav button{min-height:42px;padding:4px 2px;font-size:9.5px;gap:2px;flex:1 0 50px}
+  nav .mi,nav .ic-ex{font-size:17px;width:17px;height:17px}
+  .st-b{min-height:40px;font-size:11px;border-radius:12px}
+  .map{gap:5px}
+  .map button{height:38px;font-size:11px;border-radius:11px}
+  .dock .btn{min-height:36px;font-size:11.5px}
 
   /* Dialog / bottom sheet */
-  .sheet{max-height:92dvh;padding:12px 14px calc(16px + env(safe-area-inset-bottom))}
+  .sheet{max-height:92dvh;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
 }
 
 @media(max-width:380px){
-  header{padding:6px 8px}
-  .hdr-in,.hdr-brand{gap:6px}
-  .logo-img{height:19px;max-width:72px}
-  .l-btn{padding:0 6px}
-  .hdr-nfc-btn{width:36px;padding:0;justify-content:center}
+  header{padding:4px 8px}
+  .hdr-in,.hdr-brand{gap:5px}
+  .logo-img{height:16px;max-width:70px}
+  .l-btn{padding:0 5px}
+  .hdr-nfc-btn{width:26px;height:26px;padding:0;justify-content:center}
   .hdr-nfc-btn span:last-child{display:none}
-  .pill{max-width:78px}
-  main{padding-left:10px;padding-right:10px}
-  .card{padding:13px}
-  #lg-h1{font-size:21px!important}
-  .amb-pair .ava.amb-ava{width:38px;height:38px}
+  .pill{max-width:76px}
+  main{padding-left:9px;padding-right:9px}
+  .card{padding:12px}
+  .login-card{padding:16px 14px}
+  #lg-h1{font-size:17px!important}
+  .btn{min-height:34px;padding:0 12px;font-size:11.5px}
+  .btn.s{min-height:29px;font-size:10.5px}
+  .amb-pair .ava.amb-ava{width:32px!important;height:32px!important}
 }
 @media(max-width:340px){
   .kpis:not([style*="grid-template-columns"]){grid-template-columns:repeat(2,minmax(0,1fr))}
   .map{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .login-brand .lang-switch{display:none}
 }
 
 /* Layar pendek (HP landscape / keyboard terbuka) */
 @media(max-height:560px){
-  main{padding-top:10px}
+  main{padding-top:8px}
   .sheet,#o-nfc .sheet,#o-absen .sheet{max-height:100dvh;height:auto;min-height:0}
-  .nfc-pulse{width:68px;height:68px;margin:6px auto}
-  nav button{min-height:44px}
-}
-
-/* Perangkat sentuh (termasuk HP landscape): cegah auto-zoom iOS */
-@media(hover:none) and (pointer:coarse){
-  input.inp,select.inp,textarea,.ta{font-size:16px!important}
+  .nfc-pulse{width:64px;height:64px;margin:6px auto}
+  nav button{min-height:40px}
 }
 
 /* Modul Pembelajaran Khusus */
@@ -1584,7 +1608,7 @@ img,video,canvas{max-width:100%}
 }
 </style>
 </head>
-<body class="nonav">
+<body class="nonav is-login">
 <header><div class="hdr-in">
   <div class="hdr-brand">
     <img class="logo-img" data-logo alt="Merdeka Gold Resources">
@@ -1593,39 +1617,49 @@ img,video,canvas{max-width:100%}
   </div>
   <div class="row" style="gap:6px">
     <div class="lang-switch" id="hdr-lang"><button type="button" class="l-btn on" data-a="lang" data-v="id">ID</button><button type="button" class="l-btn" data-a="lang" data-v="en">EN</button><button type="button" class="l-btn" data-a="lang" data-v="zh">中文</button></div>
-    <button type="button" class="hdr-nfc-btn" data-a="openNfc" id="hdr-nfc" title="Scan Kartu NFC"><span class="mi" style="font-size:16px;color:var(--p)">contactless</span> <span>NFC</span></button>
+    <button type="button" class="hdr-nfc-btn" data-a="openNfc" id="hdr-nfc" title="Scan Kartu NFC"><span class="mi" style="font-size:14px;color:var(--p)">contactless</span> <span>NFC</span></button>
     <button class="pill" data-a="sync" aria-label="Sinkronisasi"><span class="dot" id="sd"></span><span id="un">Masuk</span></button>
   </div>
 </div></header>
 
 <main id="main">
 <section class="view" id="v-login">
-  <div class="card" style="max-width:468px;width:100%;margin:2.5vh auto 0;border-radius:26px;padding:24px 22px;background:radial-gradient(circle at 100% 0%,rgba(194,156,73,.09) 0%,transparent 48%),#ffffff;box-shadow:inset 0 2px 0 rgba(255,246,222,.92),var(--sh2)">
+  <div class="card login-card">
     <div class="login-brand">
       <img class="login-logo" data-logo alt="PT Merdeka Gold Resources Tbk">
       <div class="lang-switch"><button type="button" class="l-btn on" data-a="lang" data-v="id">ID</button><button type="button" class="l-btn" data-a="lang" data-v="en">EN</button><button type="button" class="l-btn" data-a="lang" data-v="zh">中文</button></div>
     </div>
-    <div class="row sp" style="gap:10px;margin-bottom:8px;align-items:center">
-      <div>
-        <span class="chip"><span class="mi fill" style="font-size:13px">verified_user</span> SIMS L&amp;D System</span>
-        <h1 class="serif" id="lg-h1" style="font-size:23px;font-weight:700;color:var(--ink);margin-top:6px">Masuk Portal Asesmen</h1>
+    <div class="login-meta-row">
+      <span class="chip" id="lg-badge"><span class="mi fill" style="font-size:13px">verified_user</span> SIMS L&amp;D System</span>
+      <button type="button" class="login-sync-pill" data-a="sync" title="Sinkronkan Data"><span class="dot" id="lg-sd"></span><span id="lg-sync-txt">Sinkron…</span></button>
+    </div>
+    <div class="login-head">
+      <div class="g">
+        <h1 class="serif" id="lg-h1" style="font-size:22px;font-weight:800;color:var(--ink)">Masuk Portal Asesmen</h1>
+        <p class="login-sub" id="lg-sub">Asesmen kompetensi, presensi training &amp; e-sertifikat.</p>
       </div>
       <div class="amb-pair" title="Safety &amp; L&amp;D Ambassadors">
-        <div class="ava amb-ava"><img data-amb1 alt="L&amp;D Safety Ambassador"></div>
-        <div class="ava amb-ava"><img data-amb2 alt="Operation Safety Ambassador"></div>
+        <div class="ava amb-ava" style="width:38px;height:38px"><img data-amb1 alt="L&amp;D Safety Ambassador"></div>
+        <div class="ava amb-ava" style="width:38px;height:38px"><img data-amb2 alt="Operation Safety Ambassador"></div>
       </div>
     </div>
-    <form id="lf" style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+    <div class="login-info-strip" id="lg-info-strip">
+      <span class="mi">info</span>
+      <span id="lg-info-txt">Mendukung login NIK / No. HP / KTP, kartu NFC, dan mode offline.</span>
+    </div>
+    <form id="lf" style="margin-top:16px;display:flex;flex-direction:column;gap:11px">
       <div>
-        <label class="lbl" for="li">Identitas Karyawan / NIK</label>
+        <label class="lbl" id="lbl-li" for="li">Identitas Karyawan / NIK</label>
         <input class="inp" id="li" maxlength="80" autocomplete="off" autocapitalize="characters" placeholder="Masukkan NIK (MCC-260156) / No HP / No KTP" required>
-        <p class="mut sm" id="li-hint" style="font-size:11.5px;line-height:1.48;margin-top:6px">Gunakan ID Karyawan kombinasi huruf &amp; nomor (contoh: <code>MCC-260156</code>, <code>PGP260062</code>, <code>EL CV 2035361</code>, <code>CHS-26002</code>) atau No HP / No KTP (&gt;10 digit angka).</p>
+        <p class="mut sm" id="li-hint" style="font-size:11px;line-height:1.45;margin-top:6px">Format: <code>MCC-260156</code>, <code>PGP260062</code>, atau No. HP/KTP (&gt;10 digit).</p>
       </div>
       <div class="err" id="le"></div>
       <div id="ls" class="g" style="display:flex;flex-direction:column;gap:8px"></div>
       <button class="btn p w" id="lb"><span class="mi" style="font-size:18px">login</span> Masuk</button>
-      <button type="button" class="btn w" id="bt-nfc-login" data-a="openNfcLogin" style="background:linear-gradient(145deg,#fffdf8 0%,var(--pf) 100%);color:var(--ink);font-weight:700;box-shadow:0 3px 12px rgba(184,149,72,.14)"><span class="mi" style="font-size:20px;color:var(--p)">contactless</span> <span id="lbl-btn-nfc">Masuk Cepat dengan Kartu NFC</span></button>
-      <button type="button" class="btn tonal w" id="bt-oreg" data-a="openReg"><span class="mi" style="font-size:18px;color:var(--p)">person_add</span> Peserta Baru (NIK Belum Terdaftar)</button>
+      <div class="login-alt-actions">
+        <button type="button" class="btn" id="bt-nfc-login" data-a="openNfcLogin" style="background:var(--pf);color:var(--p2);box-shadow:none"><span class="mi" style="font-size:18px;color:var(--p)">contactless</span> <span id="lbl-btn-nfc">Scan Kartu NFC</span></button>
+        <button type="button" class="btn tonal" id="bt-oreg" data-a="openReg"><span class="mi" style="font-size:17px;color:var(--p)">person_add</span> Peserta Baru</button>
+      </div>
     </form>
     <div id="lreg" style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--ln);flex-direction:column;gap:11px">
       <div class="row sp" style="align-items:flex-start">
@@ -1657,7 +1691,7 @@ img,video,canvas{max-width:100%}
       <div class="err" id="re-reg"></div>
       <button type="button" class="btn p w" id="rb" data-a="reg"><span class="mi">how_to_reg</span> Simpan &amp; Masuk ke Portal</button>
     </div>
-    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+    <div class="login-foot">
       <span class="mut sm" id="lg-quote" style="font-size:11px;font-weight:600;color:var(--p)">Hari Ini Lebih Baik dari Hari Kemarin</span>
       <span class="mut sm" style="font-size:10.5px">PT Merdeka Gold Resources Tbk</span>
     </div>
@@ -2018,8 +2052,10 @@ const FB_QS_I18N={
 const I18N={
   id:{
     portal_title:"Portal Asesmen L&D",masuk:"Masuk",nav_home:"Beranda",nav_trainer:"Panel Trainer",nav_modules:"Modul",nav_sim:"Simulator",nav_profile:"Profil",nav_mat:"Matriks",nav_his:"Riwayat",
-    login_h1:"Masuk Portal Asesmen",login_ph:"Masukkan NIK (MCC-260156) / No HP / No KTP",login_btn:"Masuk",login_unreg:"Peserta Baru (NIK Belum Terdaftar)",
-    login_hint_html:"Gunakan ID Karyawan kombinasi huruf &amp; nomor (contoh: <code>MCC-260156</code>, <code>PGP260062</code>, <code>EL CV 2035361</code>, <code>CHS-26002</code>) atau No HP / No KTP (&gt;10 digit angka).",
+    login_h1:"Masuk Portal Asesmen",login_sub:"Asesmen kompetensi, presensi training & e-sertifikat.",login_lbl:"Identitas Karyawan / NIK",login_ph:"Masukkan NIK (MCC-260156) / No HP / No KTP",login_btn:"Masuk",login_unreg:"Peserta Baru",
+    login_hint_html:"Format: <code>MCC-260156</code>, <code>PGP260062</code>, atau No. HP/KTP (&gt;10 digit).",
+    login_info_default:"Mendukung login NIK / No. HP / KTP, kartu NFC, dan mode offline.",login_info_live:"{n} sesi training aktif hari ini • Siap asesmen & absensi.",
+    sync_ok:"Online",sync_er:"Mode Offline",sync_wait:"Sinkron…",
     reg_id_hint_html:"Format: ID Karyawan kombinasi huruf &amp; nomor (contoh: <code>MCC-260156</code>, <code>PGP260062</code>) atau No HP / No KTP (&gt;10 digit angka). Nomor pendek tanpa huruf tidak bisa.",
     err_nik_len:"ID Karyawan / NIK wajib diisi lengkap (minimal 3 karakter).",
     err_nik_no_letter:"ID Karyawan / NIK harus memuat huruf dan angka (contoh: MCC-260156, PGP260062). Jika hanya angka tanpa huruf, minimal 10 digit ke atas (khusus Nomor HP atau Nomor KTP).",
@@ -2031,13 +2067,15 @@ const I18N={
     brief_title:"Data Pelaksanaan Training",trainer:"Nama Trainer",time_start:"Jam Mulai",time_end:"Jam Selesai",btn_start_exam:"Mulai Ujian",hint:"Petunjuk",doubt:"Ragu",prev:"Sebelumnya",next:"Lanjut",review:"Tinjau",review_title:"Tinjau Jawaban",time_left:"Sisa Waktu",answered:"Terjawab",unanswered:"Kosong",score:"Skor",progress:"Progres",all_answered:"Semua soal terjawab.",unanswered_warn:"soal belum dijawab",doubt_warn:"soal ditandai ragu",tap_number_tip:"Ketuk nomor untuk kembali ke soal.",to_feedback_btn:"Lanjut Isi Training Feedback",back_to_exam:"Kembali ke Soal",
     fb_title:"TRAINING FEEDBACK",fb_desc:"Skala ★ 1 Sangat Buruk — ★ 5 Sangat Baik",star_1:"Sangat Buruk",star_2:"Kurang",star_3:"Cukup",star_4:"Baik",star_5:"Sangat Baik",fb_e1_q:"1. Apa yang masih kurang / perlu ditingkatkan dari pelatihan ini?",fb_e2_q:"2. Apa yang sudah bagus dari pelatihan ini?",fb_submit:"Kirim Feedback & Jawaban Ujian",
     result_pass:"Memenuhi Standar Kelulusan",result_fail:"Belum Mencapai Batas Kelulusan",final_score:"Skor Akhir",view_cert:"Lihat E-Sertifikat",retest:"Ujian Ulang (Masukkan PIN)",back_home:"Kembali ke Beranda",history_matrix:"Riwayat & Matriks",
-    sim_title:"Simulator Operasional",sim_sub:"Input dan monitoring hasil praktik simulator alat berat / operasional.",sim_type:"Jenis Simulator",sim_mat_lbl:"Materi Simulator",sim_time_lbl:"Waktu / Durasi Simulator",sim_mat_oth_ph:"Tuliskan materi pelatihan simulator...",sim_time_ph:"Pilih durasi atau ketik waktu (mis. 45 Menit)",sim_score:"Nilai / Skor Simulator (0–100)",sim_btn:"Catat Absensi Simulator",sim_history:"Riwayat Simulator",sim_recorded:"Tercatat",mat_title:"Matriks Kompetensi",his_title:"Riwayat Asesmen",pin_modal_title:"Masukkan Kode PIN",pin_verify:"Verifikasi PIN",nfc_login_btn:"Tempel Kartu NFC / Cek Kompetensi",nfc_hdr_btn:"Scan NFC",
+    sim_title:"Simulator Operasional",sim_sub:"Input dan monitoring hasil praktik simulator alat berat / operasional.",sim_type:"Jenis Simulator",sim_mat_lbl:"Materi Simulator",sim_time_lbl:"Waktu / Durasi Simulator",sim_mat_oth_ph:"Tuliskan materi pelatihan simulator...",sim_time_ph:"Pilih durasi atau ketik waktu (mis. 45 Menit)",sim_score:"Nilai / Skor Simulator (0–100)",sim_btn:"Catat Absensi Simulator",sim_history:"Riwayat Simulator",sim_recorded:"Tercatat",mat_title:"Matriks Kompetensi",his_title:"Riwayat Asesmen",pin_modal_title:"Masukkan Kode PIN",pin_verify:"Verifikasi PIN",nfc_login_btn:"Scan Kartu NFC",nfc_hdr_btn:"Scan NFC",
     special_title:"Modul Pembelajaran Khusus",special_empty:"Belum ada modul pembelajaran khusus berstatus Active saat ini.",special_open:"Buka Modul",special_continue:"Lanjut Tonton",special_start_quiz:"Mulai Quiz",special_retake_quiz:"Ulangi Quiz",special_locked:"Mulai Quiz",special_watch_req:"Video pembelajaran (opsional) • Quiz siap dikerjakan",special_watch_done:"Video selesai ditonton",special_guide:"Panduan Pembelajaran",special_video:"Video Pembelajaran",special_attempts:"Riwayat Percobaan",special_best:"Nilai Terbaik",special_back:"Kembali ke Beranda"
   },
   en:{
     portal_title:"L&D Assessment Portal",masuk:"Sign In",nav_home:"Home",nav_trainer:"Trainer Panel",nav_modules:"Modules",nav_sim:"Simulator",nav_profile:"Profile",nav_mat:"Matrix",nav_his:"History",
-    login_h1:"Assessment Portal Sign In",login_ph:"Enter Employee ID (MCC-260156) / Phone / KTP No.",login_btn:"Sign In",login_unreg:"New Participant (Unregistered NIK)",
-    login_hint_html:"Use Employee ID with letters &amp; numbers (e.g. <code>MCC-260156</code>, <code>PGP260062</code>, <code>EL CV 2035361</code>, <code>CHS-26002</code>) or Phone / KTP Number (&gt;10 digits).",
+    login_h1:"Assessment Portal Sign In",login_sub:"Competency assessment, training attendance & e-certificates.",login_lbl:"Employee ID / NIK",login_ph:"Enter Employee ID (MCC-260156) / Phone / KTP No.",login_btn:"Sign In",login_unreg:"New Participant",
+    login_hint_html:"Format: <code>MCC-260156</code>, <code>PGP260062</code>, or Phone / KTP (&gt;10 digits).",
+    login_info_default:"Supports Employee ID / Phone / KTP, NFC card tap, and offline mode.",login_info_live:"{n} active training sessions today • Ready for assessment.",
+    sync_ok:"Online",sync_er:"Offline Mode",sync_wait:"Syncing…",
     reg_id_hint_html:"Format: Employee ID with letters &amp; numbers (e.g. <code>MCC-260156</code>) or Phone / KTP Number (&gt;10 digits). Short numbers without letters not allowed.",
     err_nik_len:"Employee ID / NIK must be at least 3 characters.",
     err_nik_no_letter:"Employee ID / NIK must contain letters and numbers (e.g. MCC-260156, PGP260062). Numbers-only must be at least 10 digits (for Phone Number or KTP Number).",
@@ -2049,13 +2087,15 @@ const I18N={
     brief_title:"Training Session Data",trainer:"Trainer Name",time_start:"Start Time",time_end:"End Time",btn_start_exam:"Start Exam",hint:"Hint",doubt:"Doubt",prev:"Previous",next:"Next",review:"Review",review_title:"Review Answers",time_left:"Time Remaining",answered:"Answered",unanswered:"Empty",score:"Score",progress:"Progress",all_answered:"All questions answered.",unanswered_warn:"questions unanswered",doubt_warn:"questions marked doubt",tap_number_tip:"Tap question number to return to it.",to_feedback_btn:"Proceed to Training Feedback",back_to_exam:"Back to Questions",
     fb_title:"TRAINING FEEDBACK",fb_desc:"Scale ★ 1 Very Poor — ★ 5 Excellent",star_1:"Very Poor",star_2:"Poor",star_3:"Fair",star_4:"Good",star_5:"Excellent",fb_e1_q:"1. What needs improvement in this training?",fb_e2_q:"2. What was good about this training?",fb_submit:"Submit Feedback & Exam Answers",
     result_pass:"Met Passing Standard",result_fail:"Below Passing Standard",final_score:"Final Score",view_cert:"View E-Certificate",retest:"Retake Exam (Enter PIN)",back_home:"Back to Home",history_matrix:"History & Matrix",
-    sim_title:"Operational Simulator",sim_sub:"Record and monitor operational / simulator practice results.",sim_type:"Simulator Type",sim_mat_lbl:"Simulator Topic / Objective",sim_time_lbl:"Simulator Duration / Time",sim_mat_oth_ph:"Specify simulator training topic...",sim_time_ph:"Select duration or type time (e.g. 45 Mins)",sim_score:"Simulator Score (0–100)",sim_btn:"Record Simulator Session",sim_history:"Simulator History",sim_recorded:"Recorded",mat_title:"Competency Matrix",his_title:"Assessment History",pin_modal_title:"Enter PIN Code",pin_verify:"Verify PIN",nfc_login_btn:"Tap NFC Card / Check Competency",nfc_hdr_btn:"Scan NFC",
+    sim_title:"Operational Simulator",sim_sub:"Record and monitor operational / simulator practice results.",sim_type:"Simulator Type",sim_mat_lbl:"Simulator Topic / Objective",sim_time_lbl:"Simulator Duration / Time",sim_mat_oth_ph:"Specify simulator training topic...",sim_time_ph:"Select duration or type time (e.g. 45 Mins)",sim_score:"Simulator Score (0–100)",sim_btn:"Record Simulator Session",sim_history:"Simulator History",sim_recorded:"Recorded",mat_title:"Competency Matrix",his_title:"Assessment History",pin_modal_title:"Enter PIN Code",pin_verify:"Verify PIN",nfc_login_btn:"Scan NFC Card",nfc_hdr_btn:"Scan NFC",
     special_title:"Special Learning Modules",special_empty:"No active special learning modules available right now.",special_open:"Open Module",special_continue:"Continue Video",special_start_quiz:"Start Quiz",special_retake_quiz:"Retake Quiz",special_locked:"Start Quiz",special_watch_req:"Learning video (optional) • Quiz is ready",special_watch_done:"Video completed",special_guide:"Learning Guide",special_video:"Learning Video",special_attempts:"Attempt History",special_best:"Best Score",special_back:"Back to Home"
   },
   zh:{
     portal_title:"L&D 评估门户",masuk:"登录",nav_home:"主页",nav_trainer:"讲师面板",nav_modules:"课程模块",nav_sim:"模拟器",nav_profile:"个人资料",nav_mat:"胜任矩阵",nav_his:"历史记录",
-    login_h1:"登录评估门户",login_ph:"输入工号 (MCC-260156) / 手机号 / 身份证号",login_btn:"登录",login_unreg:"新学员（未注册工号）",
-    login_hint_html:"请使用含字母与数字的员工工号（例：<code>MCC-260156</code>, <code>PGP260062</code>, <code>EL CV 2035361</code>, <code>CHS-26002</code>）或手机号/身份证号（10位以上纯数字）。",
+    login_h1:"登录评估门户",login_sub:"能力评估、培训考勤与电子证书服务。",login_lbl:"员工工号 / NIK",login_ph:"输入工号 (MCC-260156) / 手机号 / 身份证号",login_btn:"登录",login_unreg:"新学员注册",
+    login_hint_html:"格式：<code>MCC-260156</code>、<code>PGP260062</code> 或手机号/身份证号（&gt;10位）。",
+    login_info_default:"支持工号/手机号/身份证号登录、NFC 刷卡与离线缓存。",login_info_live:"今日共有 {n} 场培训与评估场次 • 可直接参与。",
+    sync_ok:"在线同步",sync_er:"离线模式",sync_wait:"同步中…",
     reg_id_hint_html:"格式：含字母与数字的员工工号（例：<code>MCC-260156</code>）或手机号/身份证号（10位以上数字）。不含字母的短数字不可用。",
     err_nik_len:"员工工号 / NIK 至少需要3位字符。",
     err_nik_no_letter:"员工工号 / NIK 必须包含字母和数字（例：MCC-260156, PGP260062）。若为纯数字，需在10位以上（仅限手机号或身份证号）。",
@@ -2067,7 +2107,7 @@ const I18N={
     brief_title:"培训实施信息",trainer:"讲师姓名",time_start:"开始时间",time_end:"结束时间",btn_start_exam:"开始答题",hint:"提示",doubt:"标记存疑",prev:"上一题",next:"下一题",review:"检查",review_title:"检查答卷",time_left:"剩余时间",answered:"已答",unanswered:"未答",score:"得分",progress:"答题进度",all_answered:"所有题目均已完成答题。",unanswered_warn:"道题目未作答",doubt_warn:"道题目标记存疑",tap_number_tip:"轻触题号可直接跳转返回该题。",to_feedback_btn:"前往填写培训评估反馈",back_to_exam:"返回题目界面",
     fb_title:"培训评估反馈",fb_desc:"评分标准：★ 1 极差 — ★ 5 优秀",star_1:"极差",star_2:"较差",star_3:"一般",star_4:"良好",star_5:"优秀",fb_e1_q:"1. 本次培训有哪些不足或需要进一步改善之处？",fb_e2_q:"2. 本次培训有哪些优秀表现值得肯定与保持？",fb_submit:"提交答卷与培训反馈",
     result_pass:"达到评估合格标准",result_fail:"未达评估合格标准",final_score:"最终考核得分",view_cert:"查看电子结业证书",retest:"重新考试（输入PIN码）",back_home:"返回主页",history_matrix:"历史记录与矩阵",
-    sim_title:"运营实操模拟器",sim_sub:"录入与跟踪重型设备/实操模拟器评估数据。",sim_type:"模拟器机型",sim_mat_lbl:"模拟实操培训课题",sim_time_lbl:"模拟操作时长/时间",sim_mat_oth_ph:"请输入具体实操培训课题...",sim_time_ph:"选择上方时长或输入时间（例：45分钟）",sim_score:"模拟器考核得分 (0–100)",sim_btn:"提交模拟考核记录",sim_history:"模拟考核记录",sim_recorded:"已记录",mat_title:"胜任力矩阵",his_title:"评估考核历史",pin_modal_title:"请输入考核PIN码",pin_verify:"验证PIN码",nfc_login_btn:"刷NFC卡 / 查看胜任力",nfc_hdr_btn:"NFC扫描",
+    sim_title:"运营实操模拟器",sim_sub:"录入与跟踪重型设备/实操模拟器评估数据。",sim_type:"模拟器机型",sim_mat_lbl:"模拟实操培训课题",sim_time_lbl:"模拟操作时长/时间",sim_mat_oth_ph:"请输入具体实操培训课题...",sim_time_ph:"选择上方时长或输入时间（例：45分钟）",sim_score:"模拟器考核得分 (0–100)",sim_btn:"提交模拟考核记录",sim_history:"模拟考核记录",sim_recorded:"已记录",mat_title:"胜任力矩阵",his_title:"评估考核历史",pin_modal_title:"请输入考核PIN码",pin_verify:"验证PIN码",nfc_login_btn:"NFC 刷卡",nfc_hdr_btn:"NFC扫描",
     special_title:"专项学习模块",special_empty:"暂无启用的专项学习模块。",special_open:"打开模块",special_continue:"继续观看",special_start_quiz:"开始测验",special_retake_quiz:"重新测验",special_locked:"开始测验",special_watch_req:"教学视频（选看）• 可直接开始测验",special_watch_done:"视频已看完",special_guide:"学习指南",special_video:"教学视频",special_attempts:"作答记录",special_best:"最高分",special_back:"返回主页"
   }
 };
@@ -2111,6 +2151,7 @@ function setLang(lang){
   const hdrNfcSpan=$('#hdr-nfc .hide-xs');
   if(hdrNfcSpan)hdrNfcSpan.textContent=t('nfc_hdr_btn','Scan NFC');
   if(!S.emp&&$('#un'))$('#un').textContent=t('masuk');
+  if($('#lg-sync-txt'))$('#lg-sync-txt').textContent=S.syncState==='ok'?t('sync_ok'):S.syncState==='er'?t('sync_er'):t('sync_wait');
   go(S.v);
   if($('#o-pin')?.classList.contains('on')){
     const m=S.modul.find(x=>up(x.ID_Modul)===up(S.pend?.id))||S.sesi.find(x=>up(x.ID_Modul)===up(S.pend?.id))||S.mat.find(x=>up(x.ID_Modul)===up(S.pend?.id));
@@ -2741,7 +2782,12 @@ async function req(u,opt={},ret=3){
 async function g(p,ret=2){return req(CFG.URL+'?'+new URLSearchParams({...p,_t:Date.now()}),{},ret)}
 async function po(b,ret=3){const payload=(b&&typeof b==='object'&&b.tz_off===undefined)?{...b,tz_off:-new Date().getTimezoneOffset()}:b;return req(CFG.URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)},ret)}
 function toast(m,t=3200){const x=$('#ts');x.textContent=m;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',t)}
-function sync(st){$('#sd').className='dot '+(st||'')}
+function sync(st){
+  S.syncState=st||'';
+  $('#sd').className='dot '+(st||'');
+  if($('#lg-sd'))$('#lg-sd').className='dot '+(st||'');
+  if($('#lg-sync-txt'))$('#lg-sync-txt').textContent=st==='ok'?t('sync_ok'):st==='er'?t('sync_er'):t('sync_wait');
+}
 function saveCache(touchMaster){
   try{
     localStorage.setItem('mgr_cache',JSON.stringify({emp:S.emp,mat:S.mat,his:S.his,hisSim:S.hisSim,realisasi:S.realisasi,modul:S.modul,katalogDb:S.katalogDb,sesi:S.sesi,kar:(S.kar||[]).slice(0,20),bank:S._bankLoaded?stripKunci(S.bank):[],bankFull:Boolean(S._bankLoaded),trainer:S.trainer,company:S.company,dept:S.dept,jabatan:S.jabatan,sim:S.sim,jadwalImport:S.jadwalImport,jadwalKhusus:S.jadwalKhusus,isTrainer:S.isTrainer,trainerInfo:S.trainerInfo,trainerPins:S.trainerPins}));
@@ -2902,6 +2948,7 @@ async function boot(forceMaster){
     }
     if(needMaster){setTimeout(()=>{if(!S.jsxcomp.length||forceMaster)loadJsxComp(true)},1200)}
     saveCache(true);sync('ok');
+    if(S.v==='login')rLogin();
     if(!S.emp||!key(S.emp)||String(key(S.emp)).trim().length<3||!S.emp.Nama_Lengkap){
       S.emp=null;localStorage.removeItem('mgr_nik');go('login');
     }else if(['home','trainer','sim','modules','profile','login'].includes(S.v)){
@@ -3395,6 +3442,7 @@ function go(v,skipRender){
   if(v==='feedback'&&shouldSkipFeedback(S.ex)){v='review'}
   const focus=['exam','review','feedback','brief','result','special'].includes(v);
   document.body.classList.toggle('nonav',v==='login'||focus);
+  document.body.classList.toggle('is-login',v==='login');
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   S.v=v;
   if(!skipRender)({login:rLogin,home:rHome,trainer:rTrainer,sim:rSim,modules:rModules,special:rSpecial,brief:()=>{if(S.pend?.ses)brief()},exam:rExam,review:rReview,feedback:rFeedback,result:()=>{if(S.lastRes)showResult(S.lastRes.r,S.lastRes.ses)},profile:rProfile}[v]||(()=>{}))();
@@ -3405,12 +3453,23 @@ function go(v,skipRender){
 /* ---------- login ---------- */
 function rLogin(){
   if($('#lg-h1'))$('#lg-h1').textContent=t('login_h1');
+  if($('#lg-sub'))$('#lg-sub').textContent=t('login_sub');
+  if($('#lbl-li'))$('#lbl-li').textContent=t('login_lbl');
   if($('#li'))$('#li').placeholder=t('login_ph');
   if($('#li-hint'))$('#li-hint').innerHTML=t('login_hint_html');
   if($('#lb'))$('#lb').innerHTML=`<span class="mi" style="font-size:18px">login</span> ${t('login_btn')}`;
   if($('#lbl-btn-nfc'))$('#lbl-btn-nfc').textContent=t('nfc_login_btn');
   if($('#lg-quote'))$('#lg-quote').textContent=getMotivQuote(2).title;
-  if($('#bt-oreg'))$('#bt-oreg').innerHTML=`<span class="mi" style="font-size:18px;color:var(--p)">person_add</span> ${t('login_unreg')}`;
+  if($('#bt-oreg'))$('#bt-oreg').innerHTML=`<span class="mi" style="font-size:17px;color:var(--p)">person_add</span> ${t('login_unreg')}`;
+  if($('#lg-sync-txt'))$('#lg-sync-txt').textContent=S.syncState==='ok'?t('sync_ok'):S.syncState==='er'?t('sync_er'):t('sync_wait');
+  const todayPins=(S.sesi||[]).filter(s=>up(s.Status)!=='NONAKTIF'&&dayDiff(s.Tanggal)===0);
+  const strip=$('#lg-info-strip'),stripTxt=$('#lg-info-txt');
+  if(strip&&stripTxt){
+    strip.classList.toggle('live',todayPins.length>0);
+    const ico=strip.querySelector('.mi');
+    if(ico)ico.textContent=todayPins.length>0?'event_available':'info';
+    stripTxt.textContent=todayPins.length>0?t('login_info_live').replace('{n}',todayPins.length):t('login_info_default');
+  }
   if($('#reg-h2'))$('#reg-h2').innerHTML=`<span class="mi" style="color:var(--p);font-size:20px">person_add</span> ${t('reg_title')}`;
   if($('#reg-sub'))$('#reg-sub').textContent=t('reg_sub');
   if($('#reg-close'))$('#reg-close').innerHTML=`<span class="mi" style="font-size:16px">close</span> ${t('reg_cancel')}`;
