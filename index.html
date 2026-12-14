@@ -1024,12 +1024,46 @@ ul.rules b{color:var(--ink)}
   animation:nfcPulse 2.4s infinite;
   color:var(--p);
   box-shadow:0 8px 24px rgba(194,156,73,.18);
+  cursor:pointer;
+  transition:transform .18s ease,border-color .2s ease,background .2s ease,color .2s ease;
+}
+.nfc-pulse:active{transform:scale(.94)}
+.nfc-pulse.live{
+  background:linear-gradient(135deg,#e8fbf1 0%,#ffffff 100%);
+  border-color:rgba(15,127,82,.55);
+  color:var(--ok);
+  animation:nfcPulseLive 1.8s infinite;
+}
+.nfc-pulse.warn{
+  background:linear-gradient(135deg,#fff7e6 0%,#ffffff 100%);
+  border-color:rgba(150,91,16,.45);
+  color:var(--wa);
+  animation:none;
 }
 @keyframes nfcPulse{
   0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(194,156,73,.42)}
   70%{transform:scale(1.04);box-shadow:0 0 0 22px rgba(194,156,73,0)}
   100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(194,156,73,0)}
 }
+@keyframes nfcPulseLive{
+  0%{transform:scale(.96);box-shadow:0 0 0 0 rgba(15,127,82,.42)}
+  70%{transform:scale(1.05);box-shadow:0 0 0 24px rgba(15,127,82,0)}
+  100%{transform:scale(.96);box-shadow:0 0 0 0 rgba(15,127,82,0)}
+}
+.nfc-env-note{
+  display:none;
+  text-align:left;
+  padding:11px 13px;
+  border-radius:14px;
+  font-size:12px;
+  line-height:1.48;
+  margin:0 auto 12px;
+  background:var(--wab);
+  color:var(--wa);
+}
+.nfc-env-note.info{background:var(--pf);color:var(--p2)}
+.nfc-env-note.ok{background:var(--okb);color:var(--ok)}
+.nfc-env-note b{display:block;font-size:12.5px;margin-bottom:2px}
 @keyframes nfcSpin{0%{transform:translateY(-50%) rotate(0deg)}100%{transform:translateY(-50%) rotate(360deg)}}
 .spin{animation:nfcSpin .8s linear infinite}
 .comp-bar{height:7px;background:rgba(15,23,42,.06);border-radius:999px;overflow:hidden;margin-top:6px}
@@ -1243,6 +1277,99 @@ img,video,canvas{max-width:100%}
 }
 .mod-card.sp-card .mod-card-foot{
   background:rgba(234,250,242,.62);
+}
+.sp-steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(92px,1fr));
+  gap:8px;
+}
+.sp-step{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 10px;
+  border-radius:14px;
+  background:var(--sf2);
+  border:1px solid var(--ln);
+  min-width:0;
+}
+.sp-step-num{
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  font-size:11.5px;
+  font-weight:800;
+  flex:none;
+  background:#ffffff;
+  color:var(--slate);
+  border:1px solid var(--ln-strong);
+}
+.sp-step.active{
+  background:var(--pf);
+  border-color:var(--gold-ln);
+}
+.sp-step.active .sp-step-num{
+  background:var(--p);
+  color:#ffffff;
+  border-color:transparent;
+}
+.sp-step.done{
+  background:var(--okb);
+  border-color:rgba(15,127,82,.22);
+}
+.sp-step.done .sp-step-num{
+  background:var(--ok);
+  color:#ffffff;
+  border-color:transparent;
+}
+.sp-step.locked{
+  opacity:.72;
+}
+.sp-step-lbl{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+.sp-step-lbl b{
+  font-size:11.5px;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sp-step-lbl small{
+  font-size:10px;
+  color:var(--slate);
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-top:2px;
+}
+.sp-lock-note{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:14px;
+  font-size:12px;
+  line-height:1.45;
+  background:var(--wab);
+  color:var(--wa);
+}
+.sp-lock-note.free{
+  background:var(--okb);
+  color:var(--ok);
+}
+.sp-pre-gate{
+  padding:26px 18px;
+  text-align:center;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fffdf8 0%,var(--pf) 100%);
+  border:1px dashed var(--gold-ln);
 }
 
 /* Matriks Kompetensi & Riwayat Asesmen Layout */
@@ -1891,13 +2018,18 @@ img,video,canvas{max-width:100%}
     </div>
     <button type="button" class="btn s tonal" data-a="closeNfc" title="Tutup Modal" style="width:36px;padding:0"><span class="mi">close</span></button>
   </div>
-  <input id="nfc-wedge-input" type="text" autocomplete="off" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" aria-hidden="true">
+  <input id="nfc-wedge-input" type="text" inputmode="none" autocomplete="off" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" aria-hidden="true" tabindex="-1">
   <div id="nfc-body" style="flex:1;min-height:0;overflow-y:auto;padding-right:2px;display:flex;flex-direction:column;gap:12px">
     <!-- 1. State Scan -->
-    <div id="nfc-view-scan" class="card" style="text-align:center;padding:24px 18px;border-radius:22px;background:linear-gradient(180deg,var(--pf) 0%,#ffffff 100%);box-shadow:var(--sh)">
-      <div class="nfc-pulse"><span class="mi" style="font-size:40px">contactless</span></div>
+    <div id="nfc-view-scan" class="card" style="text-align:center;padding:22px 18px;border-radius:22px;background:linear-gradient(180deg,var(--pf) 0%,#ffffff 100%);box-shadow:var(--sh)">
+      <div style="margin-bottom:6px"><span id="nfc-sensor-chip" class="chip gy" style="font-size:10.5px">Menyiapkan Sensor NFC…</span></div>
+      <button type="button" class="nfc-pulse" id="nfc-pulse-btn" data-a="nfcStartSensor" aria-label="Aktifkan Sensor NFC HP" style="padding:0"><span class="mi" style="font-size:40px">contactless</span></button>
       <b id="nfc-status-txt" class="serif" style="display:block;font-size:18px;font-weight:600;color:var(--ink);margin-top:8px">Menunggu Tempelan Kartu NFC...</b>
-      <p class="mut sm" id="nfc-guide-txt" style="max-width:350px;margin:6px auto 16px;line-height:1.48">Dekatkan kartu ID ke sensor NFC ponsel atau tempelkan pada USB NFC Reader.</p>
+      <p class="mut sm" id="nfc-guide-txt" style="max-width:360px;margin:6px auto 12px;line-height:1.48">Dekatkan kartu ID ke sensor NFC ponsel atau tempelkan pada USB NFC Reader.</p>
+      <div id="nfc-sensor-actions" style="display:none;margin-bottom:12px">
+        <button type="button" class="btn p s" id="nfc-btn-sensor" data-a="nfcStartSensor" style="min-height:42px;padding:0 18px"><span class="mi">nfc</span> Aktifkan Sensor NFC HP</button>
+      </div>
+      <div id="nfc-env-note" class="nfc-env-note"></div>
       <div id="nfc-err-box" class="err" style="margin-bottom:10px"></div>
       <div style="border-top:1px solid var(--ln);padding-top:14px;margin-top:6px;text-align:left">
         <label class="lbl" for="nfc-manual-id">Atau Masukkan NIK / UID Kartu Secara Manual:</label>
@@ -2068,7 +2200,7 @@ const I18N={
     fb_title:"TRAINING FEEDBACK",fb_desc:"Skala ★ 1 Sangat Buruk — ★ 5 Sangat Baik",star_1:"Sangat Buruk",star_2:"Kurang",star_3:"Cukup",star_4:"Baik",star_5:"Sangat Baik",fb_e1_q:"1. Apa yang masih kurang / perlu ditingkatkan dari pelatihan ini?",fb_e2_q:"2. Apa yang sudah bagus dari pelatihan ini?",fb_submit:"Kirim Feedback & Jawaban Ujian",
     result_pass:"Memenuhi Standar Kelulusan",result_fail:"Belum Mencapai Batas Kelulusan",final_score:"Skor Akhir",view_cert:"Lihat E-Sertifikat",retest:"Ujian Ulang (Masukkan PIN)",back_home:"Kembali ke Beranda",history_matrix:"Riwayat & Matriks",
     sim_title:"Simulator Operasional",sim_sub:"Input dan monitoring hasil praktik simulator alat berat / operasional.",sim_type:"Jenis Simulator",sim_mat_lbl:"Materi Simulator",sim_time_lbl:"Waktu / Durasi Simulator",sim_mat_oth_ph:"Tuliskan materi pelatihan simulator...",sim_time_ph:"Pilih durasi atau ketik waktu (mis. 45 Menit)",sim_score:"Nilai / Skor Simulator (0–100)",sim_btn:"Catat Absensi Simulator",sim_history:"Riwayat Simulator",sim_recorded:"Tercatat",mat_title:"Matriks Kompetensi",his_title:"Riwayat Asesmen",pin_modal_title:"Masukkan Kode PIN",pin_verify:"Verifikasi PIN",nfc_login_btn:"Scan Kartu NFC",nfc_hdr_btn:"Scan NFC",
-    special_title:"Modul Pembelajaran Khusus",special_empty:"Belum ada modul pembelajaran khusus berstatus Active saat ini.",special_open:"Buka Modul",special_continue:"Lanjut Tonton",special_start_quiz:"Mulai Quiz",special_retake_quiz:"Ulangi Quiz",special_locked:"Mulai Quiz",special_watch_req:"Video pembelajaran (opsional) • Quiz siap dikerjakan",special_watch_done:"Video selesai ditonton",special_guide:"Panduan Pembelajaran",special_video:"Video Pembelajaran",special_attempts:"Riwayat Percobaan",special_best:"Nilai Terbaik",special_back:"Kembali ke Beranda"
+    special_title:"Modul Pembelajaran Khusus",special_empty:"Belum ada modul pembelajaran khusus berstatus Active saat ini.",special_open:"Buka Modul",special_continue:"Lanjut Tonton",special_watch_btn:"Tonton Video",special_start_quiz:"Mulai Post Test",special_start_pre:"Mulai Pre Test",special_start_post:"Mulai Post Test",special_continue_post:"Lanjut ke Post Test",special_retake_quiz:"Ulangi Post Test",special_retake_pre:"Ulangi Pre Test",special_locked:"Selesaikan Video untuk Post Test",special_watch_req:"Video pembelajaran (opsional) • Dapat langsung ke Post Test",special_watch_lock_req:"Wajib tonton video sampai selesai sebelum Post Test",special_watch_done:"Video selesai ditonton",special_pre_req:"Kerjakan Pre Test terlebih dahulu",special_guide:"Panduan Pembelajaran",special_video:"Video Pembelajaran",special_attempts:"Riwayat Percobaan",special_best:"Nilai Terbaik",special_back:"Kembali ke Beranda"
   },
   en:{
     portal_title:"L&D Assessment Portal",masuk:"Sign In",nav_home:"Home",nav_trainer:"Trainer Panel",nav_modules:"Modules",nav_sim:"Simulator",nav_profile:"Profile",nav_mat:"Matrix",nav_his:"History",
@@ -2088,7 +2220,7 @@ const I18N={
     fb_title:"TRAINING FEEDBACK",fb_desc:"Scale ★ 1 Very Poor — ★ 5 Excellent",star_1:"Very Poor",star_2:"Poor",star_3:"Fair",star_4:"Good",star_5:"Excellent",fb_e1_q:"1. What needs improvement in this training?",fb_e2_q:"2. What was good about this training?",fb_submit:"Submit Feedback & Exam Answers",
     result_pass:"Met Passing Standard",result_fail:"Below Passing Standard",final_score:"Final Score",view_cert:"View E-Certificate",retest:"Retake Exam (Enter PIN)",back_home:"Back to Home",history_matrix:"History & Matrix",
     sim_title:"Operational Simulator",sim_sub:"Record and monitor operational / simulator practice results.",sim_type:"Simulator Type",sim_mat_lbl:"Simulator Topic / Objective",sim_time_lbl:"Simulator Duration / Time",sim_mat_oth_ph:"Specify simulator training topic...",sim_time_ph:"Select duration or type time (e.g. 45 Mins)",sim_score:"Simulator Score (0–100)",sim_btn:"Record Simulator Session",sim_history:"Simulator History",sim_recorded:"Recorded",mat_title:"Competency Matrix",his_title:"Assessment History",pin_modal_title:"Enter PIN Code",pin_verify:"Verify PIN",nfc_login_btn:"Scan NFC Card",nfc_hdr_btn:"Scan NFC",
-    special_title:"Special Learning Modules",special_empty:"No active special learning modules available right now.",special_open:"Open Module",special_continue:"Continue Video",special_start_quiz:"Start Quiz",special_retake_quiz:"Retake Quiz",special_locked:"Start Quiz",special_watch_req:"Learning video (optional) • Quiz is ready",special_watch_done:"Video completed",special_guide:"Learning Guide",special_video:"Learning Video",special_attempts:"Attempt History",special_best:"Best Score",special_back:"Back to Home"
+    special_title:"Special Learning Modules",special_empty:"No active special learning modules available right now.",special_open:"Open Module",special_continue:"Continue Video",special_watch_btn:"Watch Video",special_start_quiz:"Start Post Test",special_start_pre:"Start Pre Test",special_start_post:"Start Post Test",special_continue_post:"Proceed to Post Test",special_retake_quiz:"Retake Post Test",special_retake_pre:"Retake Pre Test",special_locked:"Finish Video for Post Test",special_watch_req:"Learning video (optional) • Ready for Post Test",special_watch_lock_req:"Complete watching the video before Post Test",special_watch_done:"Video completed",special_pre_req:"Complete Pre Test first",special_guide:"Learning Guide",special_video:"Learning Video",special_attempts:"Attempt History",special_best:"Best Score",special_back:"Back to Home"
   },
   zh:{
     portal_title:"L&D 评估门户",masuk:"登录",nav_home:"主页",nav_trainer:"讲师面板",nav_modules:"课程模块",nav_sim:"模拟器",nav_profile:"个人资料",nav_mat:"胜任矩阵",nav_his:"历史记录",
@@ -2108,7 +2240,7 @@ const I18N={
     fb_title:"培训评估反馈",fb_desc:"评分标准：★ 1 极差 — ★ 5 优秀",star_1:"极差",star_2:"较差",star_3:"一般",star_4:"良好",star_5:"优秀",fb_e1_q:"1. 本次培训有哪些不足或需要进一步改善之处？",fb_e2_q:"2. 本次培训有哪些优秀表现值得肯定与保持？",fb_submit:"提交答卷与培训反馈",
     result_pass:"达到评估合格标准",result_fail:"未达评估合格标准",final_score:"最终考核得分",view_cert:"查看电子结业证书",retest:"重新考试（输入PIN码）",back_home:"返回主页",history_matrix:"历史记录与矩阵",
     sim_title:"运营实操模拟器",sim_sub:"录入与跟踪重型设备/实操模拟器评估数据。",sim_type:"模拟器机型",sim_mat_lbl:"模拟实操培训课题",sim_time_lbl:"模拟操作时长/时间",sim_mat_oth_ph:"请输入具体实操培训课题...",sim_time_ph:"选择上方时长或输入时间（例：45分钟）",sim_score:"模拟器考核得分 (0–100)",sim_btn:"提交模拟考核记录",sim_history:"模拟考核记录",sim_recorded:"已记录",mat_title:"胜任力矩阵",his_title:"评估考核历史",pin_modal_title:"请输入考核PIN码",pin_verify:"验证PIN码",nfc_login_btn:"NFC 刷卡",nfc_hdr_btn:"NFC扫描",
-    special_title:"专项学习模块",special_empty:"暂无启用的专项学习模块。",special_open:"打开模块",special_continue:"继续观看",special_start_quiz:"开始测验",special_retake_quiz:"重新测验",special_locked:"开始测验",special_watch_req:"教学视频（选看）• 可直接开始测验",special_watch_done:"视频已看完",special_guide:"学习指南",special_video:"教学视频",special_attempts:"作答记录",special_best:"最高分",special_back:"返回主页"
+    special_title:"专项学习模块",special_empty:"暂无启用的专项学习模块。",special_open:"打开模块",special_continue:"继续观看",special_watch_btn:"观看视频",special_start_quiz:"开始后测",special_start_pre:"开始前测",special_start_post:"开始后测",special_continue_post:"前往后测",special_retake_quiz:"重新后测",special_retake_pre:"重新前测",special_locked:"看完视频后可进行后测",special_watch_req:"教学视频（选看）• 可直接前往后测",special_watch_lock_req:"须完整看完视频后方可进行后测",special_watch_done:"视频已看完",special_pre_req:"请先完成前测",special_guide:"学习指南",special_video:"教学视频",special_attempts:"作答记录",special_best:"最高分",special_back:"返回主页"
   }
 };
 const t=(k,fallback='')=>{const l=S?.lang||'id';return I18N[l]?.[k]??I18N['id']?.[k]??fallback??k};
@@ -2188,7 +2320,7 @@ const DURASI_SIM_OPTS=[
   {val:'90 Menit',id:'90 Menit (1.5 Jam)',en:'90 Mins (1.5 Hr)',zh:'90分钟 (1.5小时)'},
   {val:'120 Menit',id:'120 Menit (2 Jam)',en:'120 Mins (2 Hr)',zh:'120分钟 (2小时)'}
 ];
-const S={emp:null,mat:[],jsxcomp:[],matCat:[],his:[],hisSim:[],realisasi:[],modul:[],katalogDb:[],sesi:[],kar:[],bank:[],trainer:[],company:[],dept:[],jabatan:[],sim:[],jadwalImport:[],jadwalKhusus:[],specialModId:'',selectedAbsen:null,absenMode:'jadwal',simJn:'',simMat:'',simMatOther:'',simTime:'',ex:null,lv:'ALL',mf:'all',pt:'mat',matSearch:'',hisSearch:'',hisFlt:'all',modSearch:'',pend:null,busy:false,isTrainer:false,trainerInfo:null,trainerPins:[],trainerHasil:[],trFilterMod:'RUNNING',trFilterSt:'ALL',trFilterTes:'ALL',trSearch:'',trShowAll:false,homeExtraOpen:false,_trDashTs:0,_trPinFormOpen:false,_katalogLoaded:false,_bankLoaded:false,_specialLoaded:false,_katalogPromise:null,_bankPromise:null,_jsxPromise:null,_specialPromise:null,lang:localStorage.getItem('mgr_lang')||'id'};
+const S={emp:null,mat:[],jsxcomp:[],matCat:[],his:[],hisSim:[],realisasi:[],modul:[],katalogDb:[],sesi:[],kar:[],bank:[],trainer:[],company:[],dept:[],jabatan:[],sim:[],jadwalImport:[],jadwalKhusus:[],specialModId:'',selectedAbsen:null,absenMode:'jadwal',simJn:'',simMat:'',simMatOther:'',simTime:'',ex:null,pendingFb:null,lv:'ALL',mf:'all',pt:'mat',matSearch:'',hisSearch:'',hisFlt:'all',modSearch:'',pend:null,busy:false,isTrainer:false,trainerInfo:null,trainerPins:[],trainerHasil:[],trFilterMod:'RUNNING',trFilterSt:'ALL',trFilterTes:'ALL',trSearch:'',trShowAll:false,homeExtraOpen:false,_trDashTs:0,_trPinFormOpen:false,_katalogLoaded:false,_bankLoaded:false,_specialLoaded:false,_katalogPromise:null,_bankPromise:null,_jsxPromise:null,_specialPromise:null,lang:localStorage.getItem('mgr_lang')||'id'};
 const IS_TOUCH=window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches;
 const afocus=el=>{if(el&&!IS_TOUCH)el.focus()};
 const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2366,11 +2498,12 @@ function realRowToHisObj(r){
   };
 }
 const isRealHis=h=>Boolean(h&&(h.Realisasi_Training||h.Sumber==='REALISASI TRAINING'||up(h.Kode_PIN)==='REALISASI'));
+const isPreTestRow=h=>/^pre(?:\b|[\s_-]*test)/i.test(String(h?.Jenis_Tes||h?.Tipe_Tes||h?.jenis_tes||'').trim());
 function matchMatrixItemTopic(x,topic){
   return Boolean(topic&&(matchTrainingNames(topic,x.ID_Modul)||matchTrainingNames(topic,x.Nama_Kompetensi)));
 }
 function applyMatrixCompletion(list,his,realList){
-  const lulus=(his||[]).filter(h=>up(h.Status_Lulus)==='LULUS');
+  const lulus=(his||[]).filter(h=>up(h.Status_Lulus)==='LULUS'&&!isPreTestRow(h));
   const absen=(his||[]).filter(h=>up(h.Status_Lulus)==='HANYA ABSEN');
   const reals=(realList||[]).filter(r=>r&&realTopic(r));
   list.forEach((x,idx)=>{
@@ -2836,7 +2969,16 @@ async function flushPending(){
         if(S.ex&&S.ex.uid===pendSub.id_ujian){clearInterval(tick.id);S.ex=null;S.tk=0;localStorage.removeItem('mgr_exam');if(S.v!=='result')go('home')}
         toast('Jawaban ujian yang tertunda berhasil dikirim ke server.');
         refresh();
+      }else if(j&&j.status==='error'&&(j.rejected||j.time_exceeded)){
+        localStorage.removeItem('mgr_pending_sub');
+        if(S.ex&&S.ex.uid===pendSub.id_ujian){clearInterval(tick.id);S.ex=null;S.tk=0;localStorage.removeItem('mgr_exam');if(S.v!=='home')go('home')}
+        toast(j.message||'Pengiriman ujian tertunda ditolak oleh server.');
       }
+    }
+    const pendFb=JSON.parse(localStorage.getItem('mgr_pending_fb')||'null');
+    if(pendFb){
+      const rf=await po(pendFb,2);
+      if(rf&&rf.status==='success')localStorage.removeItem('mgr_pending_fb');
     }
   }catch{}
 }
@@ -2848,7 +2990,8 @@ addEventListener('DOMContentLoaded',async()=>{
   document.querySelectorAll('.lang-switch .l-btn').forEach(b=>{b.classList.toggle('on',b.dataset.v===curLang)});
   if($('#hdr-brand'))$('#hdr-brand').textContent=t('portal_title');
   try{S.ex=JSON.parse(localStorage.getItem('mgr_exam')||'null')}catch{}
-  try{const c=JSON.parse(localStorage.getItem('mgr_cache')||'null');if(c){Object.assign(S,{emp:c.emp||null,mat:c.mat||[],his:c.his||[],hisSim:c.hisSim||[],realisasi:c.realisasi||[],modul:c.modul||[],katalogDb:c.katalogDb||[],sesi:c.sesi||[],kar:c.kar||[],bank:c.bankFull?stripKunci(c.bank):[],trainer:cleanTr(c.trainer),company:cleanCo(c.company),dept:cleanDp(c.dept),jabatan:cleanJb(c.jabatan),sim:cleanSim(c.sim),jadwalImport:cleanJadwalImport(c.jadwalImport),jadwalKhusus:Array.isArray(c.jadwalKhusus)?c.jadwalKhusus:[],isTrainer:Boolean(c.isTrainer),trainerInfo:c.trainerInfo||null,trainerPins:c.trainerPins||[],trainerHasil:c.trainerHasil||[]})}}catch{}
+  try{S.pendingFb=JSON.parse(localStorage.getItem('mgr_pending_fb_ui')||'null')}catch{}
+  try{const c=JSON.parse(localStorage.getItem('mgr_cache')||'null');if(c){Object.assign(S,{emp:c.emp||null,mat:c.mat||[],his:c.his||[],hisSim:c.hisSim||[],realisasi:c.realisasi||[],modul:c.modul||[],katalogDb:c.katalogDb||[],sesi:c.sesi||[],kar:c.kar||[],bank:c.bankFull?stripKunci(c.bank):[],trainer:cleanTr(c.trainer),company:cleanCo(c.company),dept:cleanDp(c.dept),jabatan:cleanJb(c.jabatan),sim:cleanSim(c.sim),jadwalImport:cleanJadwalImport(c.jadwalImport),jadwalKhusus:Array.isArray(c.jadwalKhusus)?cleanJadwalKhusus(c.jadwalKhusus):[],isTrainer:Boolean(c.isTrainer),trainerInfo:c.trainerInfo||null,trainerPins:c.trainerPins||[],trainerHasil:c.trainerHasil||[]})}}catch{}
   try{if(!S.trainerHasil.length){const th=JSON.parse(localStorage.getItem('mgr_tr_hasil')||'null');if(Array.isArray(th))S.trainerHasil=th}}catch{}
   try{const jx=JSON.parse(localStorage.getItem('mgr_jsx')||'null');if(Array.isArray(jx))S.jsxcomp=jx}catch{}
   try{const mc=JSON.parse(localStorage.getItem('mgr_matcat')||'null');if(Array.isArray(mc))S.matCat=mc}catch{}
@@ -2856,6 +2999,7 @@ addEventListener('DOMContentLoaded',async()=>{
   if(n&&!S.emp)S.emp={ID_Karyawan:n,Nama_Lengkap:n,Departemen:'Memuat data…'};
   if(S.emp){$('#un').textContent=(S.emp.Nama_Lengkap||key(S.emp)).split(' ')[0];go('home')}else{if($('#un'))$('#un').textContent=t('masuk');go('login')}
   await boot();
+  checkUrlNfcParam();
 });
 addEventListener('online',()=>{flushPending()});
 async function boot(forceMaster){
@@ -2929,6 +3073,7 @@ async function boot(forceMaster){
       localStorage.setItem('mgr_nik',key(S.emp));localStorage.removeItem('mgr_custom_emp');
       $('#un').textContent=(S.emp.Nama_Lengkap||key(S.emp)).split(' ')[0];
       if(S.ex&&!empKeys(S.emp).includes(up(S.ex.nik))){S.ex=null;localStorage.removeItem('mgr_exam')}
+      if(S.pendingFb&&!empKeys(S.emp).includes(up(S.pendingFb.id_karyawan))){S.pendingFb=null;savePendingFb()}
     }else if(n&&pr&&pr.status==='error'){
       const fb=await resolveEmpBySheetFallback(n);
       const ce=(fb&&fb.status==='success'&&fb.data?.profil)?fb.data.profil:getCustomEmp(n);
@@ -3210,15 +3355,33 @@ async function regEmp(){
   toast(welcomeMsg);
   go('home');
 }
-async function resolveEmpBySheetFallback(q){
+function normNfcMatchVal(v){
+  return String(v||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+}
+function rowMatchesNfcKeys(r,keys){
+  if(!r)return false;
+  const list=(Array.isArray(keys)?keys:[keys]).map(x=>String(x||'').trim()).filter(Boolean);
+  if(!list.length)return false;
+  const empIdList=empKeys(r);
+  const rawNfc=String(r.NFC_UID||r['NFC UID']||r.NFC||r.UID_NFC||r.UID||r._col_I||'').trim();
+  const nfcClean=normNfcMatchVal(rawNfc);
+  const nfcNoZero=nfcClean.replace(/^0+/,'');
+  return list.some(k=>{
+    const ku=up(k);
+    if(empIdList.includes(ku))return true;
+    if(!nfcClean)return false;
+    const kc=normNfcMatchVal(k);
+    const kNoZero=kc.replace(/^0+/,'');
+    if(kc.length>=3&&nfcClean===kc)return true;
+    if(kNoZero.length>=3&&nfcNoZero===kNoZero)return true;
+    return false;
+  });
+}
+async function resolveEmpBySheetFallback(q,altKeys=[]){
   const qUp=up(q);
   if(!qUp||qUp.length<2)return null;
-  const matchRow=rows=>(rows||[]).find(r=>{
-    if(!r)return false;
-    if(empKeys(r).includes(qUp))return true;
-    const nfc=up(r.NFC_UID||r['NFC UID']||r.NFC||'');
-    return Boolean(nfc&&nfc===qUp);
-  });
+  const allKeys=[...new Set([q,...(Array.isArray(altKeys)?altKeys:[])].filter(Boolean))];
+  const matchRow=rows=>(rows||[]).find(r=>rowMatchesNfcKeys(r,allKeys));
   let hit=matchRow(S.kar);
   if(!hit){
     try{
@@ -3252,11 +3415,11 @@ async function login(q,silent,isNfc=false,altKeys=[]){
     $('#li')?.focus();return false;
   }
   try{
-    const qUp=up(q);
-    const foundLocal=S.kar.find(k=>empKeys(k).includes(qUp)||up(k.NFC_UID||k._col_I||'')===qUp);
+    const lookupKeys=[...new Set([q,...(Array.isArray(altKeys)?altKeys:[])].filter(Boolean))];
+    const foundLocal=S.kar.find(k=>rowMatchesNfcKeys(k,lookupKeys));
     let j=await g({action:'get_profile',id_karyawan:q,...(isNfc?{nfc_uid:q}:{}),...(altKeys?.length?{alt_keys:altKeys.join(',')}:{})});
     if(j.status!=='success'){
-      const fb=await resolveEmpBySheetFallback(q);
+      const fb=await resolveEmpBySheetFallback(q,lookupKeys);
       if(fb&&fb.status==='success')j=fb;
     }
     if(j.status!=='success'){
@@ -3356,7 +3519,7 @@ function computeParticipantStats(opts){
 
   const combined=[...(his||[]).filter(Boolean),...(realisasi||[]).map(realRowToHisObj)];
   const bestCombined=getBestHisList(combined);
-  const certHis=bestCombined.filter(h=>isRealHis(h)||(up(h.Status_Lulus)==='LULUS'&&up(h.Kode_PIN)!=='ABSEN'));
+  const certHis=bestCombined.filter(h=>isRealHis(h)||(up(h.Status_Lulus)==='LULUS'&&up(h.Kode_PIN)!=='ABSEN'&&!isPreTestRow(h)));
   const extraDone=done.filter(x=>!certHis.some(h=>matchMatrixItemTopic(x,h.ID_Modul)||matchMatrixItemTopic(x,h.Nama_Modul_Sertifikat)));
   const cert=certHis.length+extraDone.length;
 
@@ -3379,7 +3542,7 @@ function computeParticipantStats(opts){
 function pd(){
   return computeParticipantStats({emp:S.emp||{},mat:S.mat||[],his:S.his||[],realisasi:S.realisasi||[]});
 }
-const isDone=id=>(S.his||[]).some(h=>up(h.Status_Lulus)==='LULUS'&&(up(h.ID_Modul)===up(id)||matchTrainingNames(h.ID_Modul,id)||matchTrainingNames(h.Nama_Modul_Sertifikat,id)))||(S.mat||[]).some(x=>up(x.Status)==='DONE'&&(up(x.ID_Modul)===up(id)||matchTrainingNames(x.ID_Modul,id)||matchTrainingNames(x.Nama_Kompetensi,id)))||(S.realisasi||[]).some(r=>matchTrainingNames(realTopic(r),id));
+const isDone=id=>(S.his||[]).some(h=>up(h.Status_Lulus)==='LULUS'&&!isPreTestRow(h)&&(up(h.ID_Modul)===up(id)||matchTrainingNames(h.ID_Modul,id)||matchTrainingNames(h.Nama_Modul_Sertifikat,id)))||(S.mat||[]).some(x=>up(x.Status)==='DONE'&&(up(x.ID_Modul)===up(id)||matchTrainingNames(x.ID_Modul,id)||matchTrainingNames(x.Nama_Kompetensi,id)))||(S.realisasi||[]).some(r=>matchTrainingNames(realTopic(r),id));
 const hasToday=id=>S.sesi.some(s=>(up(s.ID_Modul)===up(id)||matchTrainingNames(s.ID_Modul,id)||matchTrainingNames(s.Nama_Modul,id))&&dayDiff(s.Tanggal)===0&&!['NONAKTIF','SELESAI'].includes(up(s.Status)));
 const left=()=>S.ex?Math.max(0,Math.round((S.ex.end-Date.now())/1000)):0;
 const kp=(a,b,c,d)=>`<div class="kpis">${[a,b,c,d].map(([v,l])=>`<div class="kpi"><b>${e(v)}</b><small>${l}</small></div>`).join('')}</div>`;
@@ -3438,8 +3601,8 @@ function go(v,skipRender){
   if(v==='matriks'){S.pt='mat';v='profile'}
   if(v==='riwayat'){S.pt='his';v='profile'}
   if(v==='exam'&&!S.ex){openPin('');return}
-  if(v==='exam'&&S.ex?.timeUp){v=shouldSkipFeedback(S.ex)?'review':'feedback'}
-  if(v==='feedback'&&shouldSkipFeedback(S.ex)){v='review'}
+  if(v==='exam'&&(S.ex?.timeUp||(S.ex&&left()<=0))){S.ex.timeUp=true;save();v='review'}
+  if(v==='feedback'&&S.ex&&shouldSkipFeedback(S.ex)){v='review'}
   const focus=['exam','review','feedback','brief','result','special'].includes(v);
   document.body.classList.toggle('nonav',v==='login'||focus);
   document.body.classList.toggle('is-login',v==='login');
@@ -3448,6 +3611,9 @@ function go(v,skipRender){
   if(!skipRender)({login:rLogin,home:rHome,trainer:rTrainer,sim:rSim,modules:rModules,special:rSpecial,brief:()=>{if(S.pend?.ses)brief()},exam:rExam,review:rReview,feedback:rFeedback,result:()=>{if(S.lastRes)showResult(S.lastRes.r,S.lastRes.ses)},profile:rProfile}[v]||(()=>{}))();
   updNav(v);
   $('#main').scrollTop=0;
+  if(!skipRender&&(v==='review'||v==='feedback')&&S.ex&&S.ex.timeUp&&!S.busy&&!S.ex._autoSubmitTried){
+    S.ex._autoSubmitTried=true;save();submit(true);
+  }
 }
 
 /* ---------- login ---------- */
@@ -3737,26 +3903,16 @@ async function loadKatalogModulFromDb(force){
 }
 
 async function loadBankSoalList(force){
+  if(!getLoggedTrainer(S.emp))return [];
   if(!force&&S._bankLoaded&&Array.isArray(S.bank)&&S.bank.length)return S.bank;
   if(!force&&S._bankPromise)return S._bankPromise;
   S._bankPromise=(async()=>{
     let all=[];
-    // Prioritaskan admin_read (berisi seluruh baris Bank_Soal) lalu fallback read_sheet & GViz; Kunci selalu dibersihkan di klien
+    // Khusus Panel Trainer: ambil daftar soal via read_sheet (tanpa admin_read & tanpa GViz, Kunci sudah dihapus di server)
     try{
-      const r=await g({action:'admin_read',sheet:CFG.SOAL,...(force?{bypass:'1'}:{})},2);
+      const r=await g({action:'read_sheet',sheet:CFG.SOAL,...(force?{bypass:'1'}:{})},2);
       if(r?.status==='success'&&Array.isArray(r.data)&&r.data.length)all=r.data;
     }catch(e){}
-    if(!all.length){
-      try{
-        const r=await g({action:'read_sheet',sheet:CFG.SOAL},1);
-        if(r?.status==='success'&&Array.isArray(r.data)&&r.data.length)all=r.data;
-      }catch(e){}
-    }
-    if(!all.length){
-      try{
-        all=await fetchSheetGvizJsonp(CFG.SOAL);
-      }catch(e){}
-    }
     const cleanQs=stripKunci(all).filter(q=>q&&String(q.ID_Modul||'').trim()&&String(q.Pertanyaan||'').trim());
     if(cleanQs.length){
       S.bank=cleanQs;
@@ -4344,6 +4500,30 @@ const SP_ATT_KEY='mgr_special_attempts_v1';
 let _spVideoState=null;
 let _ytApiPromise=null;
 
+function parseSpecialTestType(raw){
+  const s=String(raw||'').trim();
+  if(!s)return{raw:'post-test',hasPre:false,hasPost:true,mode:'post_only',label:'Post Test'};
+  const tokens=s.toLowerCase().split(/[,;/+&|]+/).map(x=>x.trim()).filter(Boolean);
+  let hasPre=false,hasPost=false;
+  tokens.forEach(tok=>{
+    if(/^pre(?:[\s_-]*test)?$/.test(tok))hasPre=true;
+    else if(/^post(?:[\s_-]*test)?$/.test(tok))hasPost=true;
+  });
+  if(!hasPre&&/\bpre(?:[\s_-]*test)?\b/i.test(s))hasPre=true;
+  if(!hasPost&&/\bpost(?:[\s_-]*test)?\b/i.test(s))hasPost=true;
+  if(!hasPre&&!hasPost)hasPost=true;
+  const mode=(hasPre&&hasPost)?'pre_post':(hasPre?'pre_only':'post_only');
+  const label=mode==='pre_post'?'Pre Test & Post Test':(mode==='pre_only'?'Pre Test':'Post Test');
+  return{raw:s,hasPre,hasPost,mode,label};
+}
+function parseSpecialVideoLock(raw){
+  const s=String(raw||'').trim().toLowerCase();
+  if(!s)return false;
+  if(/^(yes|y|ya|iya|true|1|lock|locked|wajib|aktif|on)$/.test(s))return true;
+  if(/^(no|n|tidak|tdk|false|0|unlock|unlocked|bebas|off|opsional)$/.test(s))return false;
+  return false;
+}
+
 function cleanJadwalKhusus(rows){
   return(Array.isArray(rows)?rows:[]).map(r=>{
     if(!r||typeof r!=='object')return null;
@@ -4355,7 +4535,9 @@ function cleanJadwalKhusus(rows){
       Status:String(pickField(r,['Status','status'])||'').trim(),
       Panduan:String(pickField(r,['Panduan','panduan','Guide'])||'').trim(),
       Trainer_Name:String(pickField(r,['Trainer_Name','trainer_name','Nama_Trainer','Trainer'])||'').trim(),
-      Durasi_Video:String(pickField(r,['Durasi_Video','Video_Duration','durasi_video'])||'').trim()
+      Durasi_Video:String(pickField(r,['Durasi_Video','Video_Duration','durasi_video'])||'').trim(),
+      Test_Type:String(pickField(r,['Test_Type','test_type','TEST_TYPE','Test Type','Jenis_Tes','jenis_tes','Jenis_Test','Tipe_Tes'])||'').trim(),
+      Video_Lock:String(pickField(r,['Video_Lock','video_lock','VIDEO_LOCK','Video Lock','Lock_Video','Wajib_Video'])||'').trim()
     };
   }).filter(Boolean);
 }
@@ -4383,7 +4565,7 @@ async function loadJadwalKhusus(force){
       if(S.v==='home'&&wrap)wrap.innerHTML=renderSpecialHomeSectionHtml();
       else if(S.v==='special'){
         const curIt=getSpecialModulesList().find(x=>up(x.idModul)===up(S.specialModId)||isModMatch(x.idModul,S.specialModId));
-        if(!_spVideoState||(curIt&&curIt.videoLink!==_spVideoState.videoLink))rSpecial();
+        if(!_spVideoState||(curIt&&(curIt.videoLink!==_spVideoState.videoLink||curIt.videoLock!==_spVideoState.videoLock||curIt.testConfig?.mode!==_spVideoState.testMode)))rSpecial();
       }
     }
     return S.jadwalKhusus;
@@ -4431,7 +4613,7 @@ function appendUrlParam(url,key,val){
   const sep=base.includes('?')?'&':'?';
   return base+sep+encodeURIComponent(key)+'='+encodeURIComponent(val)+(hash!==undefined?'#'+hash:'');
 }
-function buildAutoplayEmbedUrl(src,startSec=0){
+function buildAutoplayEmbedUrl(src,startSec=0,opts=null){
   if(!src||!src.embedUrl)return '';
   let u=src.embedUrl;
   if(src.type==='youtube'){
@@ -4441,6 +4623,7 @@ function buildAutoplayEmbedUrl(src,startSec=0){
     u=appendUrlParam(u,'enablejsapi','1');
     u=appendUrlParam(u,'autoplay','1');
     u=appendUrlParam(u,'mute','1');
+    if(opts?.videoLock)u=appendUrlParam(u,'disablekb','1');
     if(/^https?:/i.test(location?.protocol||'')&&location?.origin&&location.origin!=='null'){
       u=appendUrlParam(u,'origin',location.origin);
     }
@@ -4491,6 +4674,7 @@ function hasServerSpecialQuizRecord(modId){
   return(S.his||[]).some(h=>{
     const isMod=up(h.ID_Modul)===up(modId)||isModMatch(h.ID_Modul,modId)||isModMatch(h.Nama_Modul_Sertifikat,modId)||matchTrainingNames(h.ID_Modul,modId)||matchTrainingNames(h.Nama_Modul_Sertifikat,modId);
     if(!isMod)return false;
+    if(isPreTestRow(h))return false;
     return up(h.Kode_PIN)==='KHUSUS'||/modul\s*khusus/i.test(String(h.Jenis_Tes||h.Tipe_Tes||''));
   });
 }
@@ -4578,10 +4762,12 @@ function recordSpecialAttempt(ex,serverResp,savedRes){
     const k=up(empId)+'::'+up(modId);
     const list=Array.isArray(map[k])?map[k]:[];
     const cur=serverResp?.current_attempt||{};
+    const jenisTes=cur.Jenis_Tes||savedRes?.Jenis_Tes||ex?.jenis_tes||ex?.tr?.jenis_tes||'Post Test';
     const entry={
       id_ujian:savedRes?.ID_Ujian||ex.uid||'',
       id_karyawan:empId,
       id_modul:modId,
+      jenis_tes:jenisTes,
       skor:cur.Skor_Akhir!==undefined?cur.Skor_Akhir:(savedRes?.Skor_Akhir??0),
       status_lulus:cur.Status_Lulus||savedRes?.Status_Lulus||'',
       benar:cur.Benar!==undefined?cur.Benar:(savedRes?.Benar??0),
@@ -4595,7 +4781,8 @@ function recordSpecialAttempt(ex,serverResp,savedRes){
     localStorage.setItem(SP_ATT_KEY,JSON.stringify(map));
   }catch{}
 }
-function getSpecialQuizStats(modId){
+function getSpecialQuizStats(modId,testCfg){
+  const tc=testCfg||parseSpecialTestType('');
   const matchesMod=r=>up(r?.ID_Modul)===up(modId)||isModMatch(r?.ID_Modul,modId)||isModMatch(r?.Nama_Modul_Sertifikat,modId)||matchTrainingNames(r?.ID_Modul,modId)||matchTrainingNames(r?.Nama_Modul_Sertifikat,modId);
   const serverRows=(S.his||[]).filter(h=>matchesMod(h)&&up(h.Status_Lulus)!=='HANYA ABSEN'&&!isRealHis(h));
   const specialServerRows=serverRows.filter(h=>up(h.Kode_PIN)==='KHUSUS'||/modul\s*khusus/i.test(String(h.Jenis_Tes||h.Tipe_Tes||'')));
@@ -4614,34 +4801,53 @@ function getSpecialQuizStats(modId){
 
   const combined=[];
   const seenKey=new Set();
+  const normJenisLabel=raw=>isPreTestRow({Jenis_Tes:raw})?'Pre Test':'Post Test';
   localAttempts.forEach(a=>{
-    const sig=up(`${a.tanggal}|${a.skor}|${a.id_ujian}`);
-    if(!seenKey.has(sig)){seenKey.add(sig);combined.push({id_ujian:a.id_ujian,id_karyawan:a.id_karyawan||key(S.emp),id_modul:a.id_modul||modId,skor:parseFloat(a.skor)||0,status_lulus:a.status_lulus||'',benar:a.benar,terjawab:a.terjawab,tanggal:a.tanggal||'',no_sertifikat:'',attempt_count:a.attempt_no||1,source:'local'})}
+    const jt=normJenisLabel(a.jenis_tes||a.Jenis_Tes||'Post Test');
+    const sig=up(`${jt}|${a.tanggal}|${a.skor}|${a.id_ujian}`);
+    if(!seenKey.has(sig)){seenKey.add(sig);combined.push({id_ujian:a.id_ujian,id_karyawan:a.id_karyawan||key(S.emp),id_modul:a.id_modul||modId,jenis_tes:jt,skor:parseFloat(a.skor)||0,status_lulus:a.status_lulus||'',benar:a.benar,terjawab:a.terjawab,tanggal:a.tanggal||'',no_sertifikat:'',attempt_count:a.attempt_no||1,source:'local'})}
   });
   relevantServer.forEach(h=>{
     const ts=h.Timestamp_Submit||h.Tanggal_Training||h.Tanggal||'';
     const sc=parseFloat(h.Skor_Akhir)||0;
-    const hasMatch=combined.some(c=>(c.id_ujian&&h.ID_Ujian&&c.id_ujian===h.ID_Ujian&&Math.abs(c.skor-sc)<0.01)||up(c.tanggal)===up(ts));
+    const jt=normJenisLabel(h.Jenis_Tes||h.Tipe_Tes||'Post Test');
+    const hasMatch=combined.some(c=>up(c.jenis_tes)===up(jt)&&((c.id_ujian&&h.ID_Ujian&&c.id_ujian===h.ID_Ujian&&Math.abs(c.skor-sc)<0.01)||up(c.tanggal)===up(ts)));
     if(!hasMatch){
-      combined.push({id_ujian:h.ID_Ujian||'',id_karyawan:h.ID_Karyawan||key(S.emp),id_modul:h.ID_Modul||modId,skor:sc,status_lulus:h.Status_Lulus||'',benar:h.Benar,terjawab:h.Terjawab,tanggal:ts,no_sertifikat:h.No_Sertifikat||'',attempt_count:parseInt(h.Attempt_Count,10)||1,source:'server'});
+      combined.push({id_ujian:h.ID_Ujian||'',id_karyawan:h.ID_Karyawan||key(S.emp),id_modul:h.ID_Modul||modId,jenis_tes:jt,skor:sc,status_lulus:h.Status_Lulus||'',benar:h.Benar,terjawab:h.Terjawab,tanggal:ts,no_sertifikat:h.No_Sertifikat||'',attempt_count:parseInt(h.Attempt_Count,10)||1,source:'server',isSpecialServer:up(h.Kode_PIN)==='KHUSUS'||/modul\s*khusus/i.test(String(h.Jenis_Tes||h.Tipe_Tes||''))});
     }else{
-      const hit=combined.find(c=>c.id_ujian&&h.ID_Ujian&&c.id_ujian===h.ID_Ujian&&Math.abs(c.skor-sc)<0.01);
+      const hit=combined.find(c=>up(c.jenis_tes)===up(jt)&&c.id_ujian&&h.ID_Ujian&&c.id_ujian===h.ID_Ujian&&Math.abs(c.skor-sc)<0.01);
       if(hit&&h.No_Sertifikat)hit.no_sertifikat=h.No_Sertifikat;
     }
   });
   combined.sort((a,b)=>String(b.tanggal||'').localeCompare(String(a.tanggal||'')));
 
-  const serverAttSum=relevantServer.reduce((sum,h)=>sum+Math.max(1,parseInt(h.Attempt_Count,10)||1),0);
-  const attemptCount=Math.max(serverAttSum,combined.length);
-  const passedRow=serverRows.find(h=>up(h.Status_Lulus)==='LULUS')||combined.find(a=>up(a.status_lulus)==='LULUS')||null;
+  const preServerRows=specialServerRows.filter(h=>isPreTestRow(h));
+  const preAttempts=combined.filter(a=>isPreTestRow(a)&&(a.source==='local'||a.isSpecialServer||specialServerRows.length>0));
+  const postAttempts=combined.filter(a=>!isPreTestRow(a));
+  const postServerRows=relevantServer.filter(h=>!isPreTestRow(h));
+
+  const preAttSum=preServerRows.reduce((sum,h)=>sum+Math.max(1,parseInt(h.Attempt_Count,10)||1),0);
+  const preAttemptCount=Math.max(preAttSum,preAttempts.length);
+  const preDone=preAttemptCount>0;
+  const preScores=[...preServerRows.map(h=>parseFloat(h.Skor_Akhir)),...preAttempts.map(a=>parseFloat(a.skor))].filter(n=>!isNaN(n));
+  const preScore=preScores.length?preScores[0]:null;
+
+  const postAttSum=postServerRows.reduce((sum,h)=>sum+Math.max(1,parseInt(h.Attempt_Count,10)||1),0);
+  const postAttemptCount=Math.max(postAttSum,postAttempts.length);
+  const postPassedRow=serverRows.find(h=>!isPreTestRow(h)&&up(h.Status_Lulus)==='LULUS')||postAttempts.find(a=>up(a.status_lulus)==='LULUS')||null;
+  const postScores=[...serverRows.filter(h=>!isPreTestRow(h)).map(h=>parseFloat(h.Skor_Akhir)),...postAttempts.map(a=>parseFloat(a.skor))].filter(n=>!isNaN(n));
+  const postBestScore=postScores.length?Math.max(...postScores):null;
+
+  const attemptCount=preAttemptCount+postAttemptCount;
   const matDone=(S.mat||[]).some(x=>up(x.Status)==='DONE'&&(up(x.ID_Modul)===up(modId)||isModMatch(x.ID_Modul,modId)||isModMatch(x.Nama_Kompetensi,modId)||matchTrainingNames(x.ID_Modul,modId)||matchTrainingNames(x.Nama_Kompetensi,modId)));
   const realDone=(S.realisasi||[]).some(r=>{const tp=realTopic(r);return up(tp)===up(modId)||isModMatch(tp,modId)||matchTrainingNames(tp,modId)});
-  const passed=Boolean(passedRow)||matDone||realDone||isDone(modId);
-  const scores=[...serverRows.map(h=>parseFloat(h.Skor_Akhir)),...combined.map(a=>parseFloat(a.skor))].filter(n=>!isNaN(n));
-  const bestScore=scores.length?Math.max(...scores):null;
+  const passed=tc.mode==='pre_only'
+    ?(preDone||matDone||realDone||isDone(modId))
+    :(Boolean(postPassedRow)||matDone||realDone||isDone(modId));
+  const bestScore=postBestScore!==null?postBestScore:preScore;
   const latest=combined[0]||relevantServer[relevantServer.length-1]||null;
   const lastDate=latest?(latest.tanggal||latest.Timestamp_Submit||latest.Tanggal_Training||'-'):'-';
-  return{passed,passedRow,bestScore,attemptCount,lastDate,attempts:combined,serverRows};
+  return{passed,passedRow:postPassedRow,bestScore,postBestScore,preDone,preScore,preAttemptCount,postAttemptCount,preAttempts,postAttempts,attemptCount,lastDate,attempts:combined,serverRows};
 }
 
 function getSpecialModulesList(){
@@ -4660,9 +4866,12 @@ function getSpecialModulesList(){
     const ikon=mod?.Ikon_UI||'play_lesson';
     const penyelenggara=mod?.Penyelenggara||'LnD';
     const trainerName=row.Trainer_Name||penyelenggara||'LnD';
+    const testConfig=parseSpecialTestType(row.Test_Type);
+    const videoLock=parseSpecialVideoLock(row.Video_Lock);
     const videoSource=parseVideoSource(row.Video_Link);
+    const hasValidVideo=videoSource.type!=='none'&&videoSource.type!=='invalid';
     const videoProgress=getVideoProgress(idModul,row.Video_Link);
-    const quizStats=getSpecialQuizStats(idModul);
+    const quizStats=getSpecialQuizStats(idModul,testConfig);
     return{
       raw:row,
       mod,
@@ -4676,6 +4885,11 @@ function getSpecialModulesList(){
       panduan:row.Panduan||'',
       videoLink:row.Video_Link||'',
       status:row.Status||'Active',
+      testTypeRaw:row.Test_Type||'',
+      testConfig,
+      videoLockRaw:row.Video_Lock||'',
+      videoLock,
+      hasValidVideo,
       durasi,
       jmlSoal,
       availBank,
@@ -4685,6 +4899,38 @@ function getSpecialModulesList(){
       quizStats
     };
   });
+}
+
+function getSpecialStepState(it,vpOverride){
+  const vp=vpOverride||it.videoProgress||{lastTime:0,maxWatched:0,duration:0,progressPct:0,completed:false};
+  const qs=it.quizStats||{preDone:false,preScore:null,preAttemptCount:0,postAttemptCount:0,postBestScore:null,attemptCount:0,passed:false};
+  const tc=it.testConfig||parseSpecialTestType('');
+  const hasValidVideo=Boolean(it.hasValidVideo);
+  const needPreFirst=Boolean(tc.hasPre&&tc.hasPost&&!qs.preDone);
+  const nextJenisTes=(tc.mode==='pre_only'||needPreFirst)?'Pre Test':'Post Test';
+  const needVideoLock=Boolean(nextJenisTes==='Post Test'&&it.videoLock&&hasValidVideo&&!vp.completed);
+  return{vp,qs,tc,hasValidVideo,needPreFirst,nextJenisTes,needVideoLock};
+}
+
+function getSpecialStartButtonSpec(it,vpOverride){
+  const st=getSpecialStepState(it,vpOverride);
+  const curL=S.lang||'id';
+  if(st.needPreFirst){
+    return{disabled:false,icon:'quiz',label:t('special_start_pre','Mulai Pre Test'),jenisTes:'Pre Test'};
+  }
+  if(st.tc.mode==='pre_only'){
+    return{disabled:false,icon:'quiz',label:st.qs.preDone?t('special_retake_pre','Ulangi Pre Test'):t('special_start_pre','Mulai Pre Test'),jenisTes:'Pre Test'};
+  }
+  if(st.needVideoLock){
+    const pct=st.vp.progressPct||0;
+    const lbl=curL==='zh'?`须看完视频 (${pct}%) 后可进行后测`:curL==='en'?`Finish Video (${pct}%) to Unlock Post Test`:`Selesaikan Video (${pct}%) untuk Lanjut Post Test`;
+    return{disabled:true,icon:'lock',label:lbl,jenisTes:'Post Test'};
+  }
+  if(st.qs.postAttemptCount>0){
+    return{disabled:false,icon:'refresh',label:t('special_retake_quiz','Ulangi Post Test'),jenisTes:'Post Test'};
+  }
+  const lbl=(st.hasValidVideo&&!st.vp.completed)?t('special_continue_post','Lanjut ke Post Test'):t('special_start_post','Mulai Post Test');
+  return{disabled:false,icon:'play_arrow',label:lbl,jenisTes:'Post Test'};
 }
 
 function renderSpecialHomeSectionHtml(){
@@ -4705,12 +4951,52 @@ function renderSpecialHomeSectionHtml(){
     return titleHtml+`<div class="card-low mut sm" style="text-align:center;padding:18px;${allActive.length?'background:rgba(220,247,234,.55);color:var(--ok)':''}">${emptyMsg}</div>`;
   }
   return titleHtml+list.map(it=>{
-    const vp=it.videoProgress,qs=it.quizStats;
+    const st=getSpecialStepState(it);
+    const vp=st.vp,qs=st.qs,tc=st.tc;
     const qCntText=it.availBank!==null?Math.min(it.jmlSoal,it.availBank||it.jmlSoal):it.jmlSoal;
-    const btnLbl=vp.completed?t('special_start_quiz'):vp.progressPct>0?t('special_continue'):t('special_open');
-    const progLbl=vp.completed?t('special_watch_done'):vp.progressPct>0?`Progres Video: ${vp.progressPct}%`:(it.videoSource.type==='none'?'Video belum ditautkan':t('special_watch_req'));
+    let btnLbl=t('special_open');
+    if(st.needPreFirst)btnLbl=t('special_start_pre','Mulai Pre Test');
+    else if(st.needVideoLock)btnLbl=vp.progressPct>0?t('special_continue','Lanjut Tonton'):t('special_watch_btn','Tonton Video');
+    else if(qs.postAttemptCount>0)btnLbl=t('special_retake_quiz','Ulangi Post Test');
+    else btnLbl=tc.mode==='pre_only'?t('special_start_pre','Mulai Pre Test'):(st.hasValidVideo&&!vp.completed?t('special_continue_post','Lanjut Post Test'):t('special_start_post','Mulai Post Test'));
+
+    let progLbl='';
+    let barPct=vp.progressPct;
+    let barDone=vp.completed;
+    if(st.needPreFirst){
+      progLbl=t('special_pre_req','Kerjakan Pre Test terlebih dahulu');
+      barPct=0;barDone=false;
+    }else if(!st.hasValidVideo){
+      progLbl=curL==='zh'?'可直接开始测验':curL==='en'?'Ready to start test':'Materi siap • Langsung kerjakan Post Test';
+      barPct=qs.preDone?50:0;
+    }else if(vp.completed){
+      progLbl=t('special_watch_done');
+      barPct=100;barDone=true;
+    }else if(it.videoLock){
+      progLbl=vp.progressPct>0?`Video Lock • Progres: ${vp.progressPct}%`:t('special_watch_lock_req','Wajib tonton video sampai selesai sebelum Post Test');
+    }else{
+      progLbl=vp.progressPct>0?`Progres Video: ${vp.progressPct}%`:t('special_watch_req');
+    }
+
+    const testChipHtml=tc.mode==='pre_post'
+      ?(qs.preDone
+        ?`<span class="chip ok" style="font-size:10px">Pre Test ✓</span><span class="chip" style="font-size:10px">Post Test</span>`
+        :`<span class="chip wa" style="font-size:10px">Pre Test + Post Test</span>`)
+      :(tc.mode==='pre_only'
+        ?`<span class="chip wa" style="font-size:10px">Pre Test</span>`
+        :`<span class="chip ok" style="font-size:10px">Post Test</span>`);
+    const lockChipHtml=st.hasValidVideo
+      ?(it.videoLock
+        ?`<span class="chip ${vp.completed?'ok':'wa'}" style="font-size:10px"><span class="mi" style="font-size:12px">${vp.completed?'lock_open':'lock'}</span> ${vp.completed?'Video Selesai':'Video Lock'}</span>`
+        :`<span class="chip gy" style="font-size:10px"><span class="mi" style="font-size:12px">play_circle</span> Video Bebas</span>`)
+      :'';
+    const footBits=[];
+    if(qs.preDone)footBits.push(`Pre Test: <b class="tnum" style="color:var(--wa)">${e(qs.preScore??'-')}</b>`);
+    if(qs.postAttemptCount>0)footBits.push(`Post Test: <b class="tnum" style="color:var(--p)">${e(qs.postBestScore??'-')}</b> (${qs.postAttemptCount}x)`);
+
     return`<div class="mod-card sp-card">
       <div class="mod-card-body">
+        <div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:6px">${testChipHtml}${lockChipHtml}</div>
         <div class="row sp" style="gap:10px;align-items:flex-start">
           <div class="g" style="min-width:0">
             <b style="display:block;font-size:14.5px;line-height:1.38;color:var(--ink)">${e(it.namaModul)}</b>
@@ -4719,15 +5005,15 @@ function renderSpecialHomeSectionHtml(){
           <button type="button" class="btn p s" data-a="openSpecialMod" data-v="${e(it.idModul)}" style="flex:none">${e(btnLbl)}</button>
         </div>
         <div style="margin-top:10px">
-          <div class="row sp" style="font-size:11px;color:var(--slate);font-weight:700">
+          <div class="row sp" style="font-size:11px;color:var(--slate);font-weight:700;gap:8px">
             <span>${e(progLbl)}</span>
-            <span class="tnum" style="color:${vp.completed?'var(--ok)':'var(--p2)'}">${vp.progressPct}%</span>
+            <span class="tnum" style="color:${barDone?'var(--ok)':'var(--p2)'}">${barPct}%</span>
           </div>
-          <div class="bar" style="margin-top:5px;height:5px"><i style="width:${vp.progressPct}%;background:${vp.completed?'linear-gradient(90deg,var(--ok-bright),var(--ok))':'linear-gradient(90deg,var(--gold),var(--p))'}"></i></div>
+          <div class="bar" style="margin-top:5px;height:5px"><i style="width:${barPct}%;background:${barDone?'linear-gradient(90deg,var(--ok-bright),var(--ok))':'linear-gradient(90deg,var(--gold),var(--p))'}"></i></div>
         </div>
       </div>
-      ${qs.attemptCount>0?`<div class="mod-card-foot">
-        <span class="mut sm">${t('special_best')}: <b class="tnum" style="color:var(--p)">${e(qs.bestScore??'-')}</b> • <b class="tnum">${qs.attemptCount}x</b> Percobaan</span>
+      ${footBits.length?`<div class="mod-card-foot">
+        <span class="mut sm">${footBits.join(' • ')}</span>
         <span class="mut sm">${e(String(qs.lastDate).split(' ')[0])}</span>
       </div>`:''}
     </div>`;
@@ -4742,18 +5028,6 @@ function openSpecialMod(modId){
   if(selItem?.videoSource?.type==='youtube')loadYouTubeIframeApi().catch(()=>{});
   go('special');
   if(!S._katalogLoaded)loadKatalogModulFromDb(false).catch(()=>{});
-  if(!S._bankLoaded){
-    loadBankSoalList(false).then(()=>{
-      if(S.v==='special'){
-        const it=getSpecialModulesList().find(x=>up(x.idModul)===up(S.specialModId)||isModMatch(x.idModul,S.specialModId));
-        const kpiQ=$('#sp-qs-kpi');
-        if(it&&kpiQ){
-          const cnt=it.availBank!==null?Math.min(it.jmlSoal,it.availBank||it.jmlSoal):it.jmlSoal;
-          kpiQ.textContent=cnt;
-        }
-      }
-    }).catch(()=>{});
-  }
 }
 
 function cleanupSpecialVideoPlayer(){
@@ -4765,6 +5039,14 @@ function cleanupSpecialVideoPlayer(){
   _spVideoState=null;
 }
 
+function showVideoLockToast(st){
+  const nowMs=Date.now();
+  if(st&&nowMs-(st.lastToastAt||0)<3500)return;
+  if(st)st.lastToastAt=nowMs;
+  const curL=S.lang||'id';
+  toast(curL==='zh'?'视频已锁定 — 请完整观看视频，不可快进跳过。':curL==='en'?'Video is locked — please watch to the end without skipping ahead.':'Video dikunci — tonton video sampai selesai tanpa melompati durasi.');
+}
+
 function saveActiveSpecialVideoProgress(){
   if(!_spVideoState)return;
   const st=_spVideoState;
@@ -4772,21 +5054,66 @@ function saveActiveSpecialVideoProgress(){
     if(st.sourceType==='html5'&&st.videoEl){
       const el=st.videoEl;
       const cur=Number(el.currentTime)||0,dur=Number(el.duration)||st.duration||0;
-      const done=st.completed||Boolean(el.ended)||(dur>0&&(Math.max(st.maxWatched,cur)/dur>=0.95||Math.max(st.maxWatched,cur)>=dur-2));
-      saveVideoProgress(st.modId,st.videoLink,{lastTime:cur,maxWatched:Math.max(st.maxWatched,cur),duration:dur,completed:done});
+      const safeMax=(st.videoLock&&!st.completed)?(cur<=st.maxWatched+3?Math.max(st.maxWatched,cur):st.maxWatched):Math.max(st.maxWatched,cur);
+      const canEnd=!st.videoLock||dur<=5||safeMax>=dur*0.9||safeMax>=dur-3;
+      const done=st.completed||(Boolean(el.ended)&&canEnd)||(dur>0&&(safeMax/dur>=0.95||(dur>5&&safeMax>=dur-2)));
+      saveVideoProgress(st.modId,st.videoLink,{lastTime:(st.videoLock&&!st.completed&&cur>safeMax)?safeMax:cur,maxWatched:safeMax,duration:dur,completed:done});
     }else if(st.sourceType==='youtube'&&st.ytPlayer&&typeof st.ytPlayer.getCurrentTime==='function'){
       const cur=Number(st.ytPlayer.getCurrentTime())||0,dur=Number(st.ytPlayer.getDuration())||st.duration||0;
-      const done=st.completed||(dur>0&&(Math.max(st.maxWatched,cur)/dur>=0.95||Math.max(st.maxWatched,cur)>=dur-2));
-      saveVideoProgress(st.modId,st.videoLink,{lastTime:cur,maxWatched:Math.max(st.maxWatched,cur),duration:dur,completed:done});
+      const safeMax=(st.videoLock&&!st.completed)?(cur<=st.maxWatched+3?Math.max(st.maxWatched,cur):st.maxWatched):Math.max(st.maxWatched,cur);
+      const done=st.completed||(dur>0&&(safeMax/dur>=0.95||(dur>5&&safeMax>=dur-2)));
+      saveVideoProgress(st.modId,st.videoLink,{lastTime:(st.videoLock&&!st.completed&&cur>safeMax)?safeMax:cur,maxWatched:safeMax,duration:dur,completed:done});
     }else if(st.maxWatched>0||st.completed){
       saveVideoProgress(st.modId,st.videoLink,{lastTime:st.lastTime,maxWatched:st.maxWatched,duration:st.duration,progressPct:st.progressPct,completed:st.completed});
     }
   }catch(e){}
 }
 
+function renderSpecialStepperHtml(it,vpOverride){
+  const st=getSpecialStepState(it,vpOverride);
+  const vp=st.vp,qs=st.qs,tc=st.tc;
+  const steps=[];
+  if(tc.hasPre){
+    const preState=qs.preDone?'done':'active';
+    steps.push({
+      id:'sp-step-pre',
+      num:1,
+      state:preState,
+      title:'Pre Test',
+      sub:qs.preDone?`Selesai (${qs.preScore??'-'})`:'Tahap 1'
+    });
+  }
+  if(st.hasValidVideo&&tc.hasPost){
+    const vidState=st.needPreFirst?'locked':(vp.completed?'done':'active');
+    steps.push({
+      id:'sp-step-video',
+      num:steps.length+1,
+      state:vidState,
+      title:'Video',
+      sub:vp.completed?'Selesai ✓':(it.videoLock?`Wajib (${vp.progressPct}%)`:'Opsional')
+    });
+  }
+  if(tc.hasPost){
+    const postState=qs.passed?'done':((st.needPreFirst||st.needVideoLock)?'locked':'active');
+    steps.push({
+      id:'sp-step-post',
+      num:steps.length+1,
+      state:postState,
+      title:'Post Test',
+      sub:qs.passed?'Lulus ✓':(st.needPreFirst?'Terkunci':(st.needVideoLock?'Selesaikan Video':(qs.postAttemptCount>0?`Percobaan ${qs.postAttemptCount}x`:'Siap')))
+    });
+  }
+  return`<div class="sp-steps" id="sp-stepper">${steps.map(s=>`<div class="sp-step ${s.state}" id="${s.id}">
+    <span class="sp-step-num">${s.state==='done'?'✓':(s.state==='locked'?'<span class="mi" style="font-size:13px">lock</span>':s.num)}</span>
+    <span class="sp-step-lbl"><b>${e(s.title)}</b><small>${e(s.sub)}</small></span>
+  </div>`).join('')}</div>`;
+}
+
 function updateSpecialProgressUI(modId,prog){
   if(S.v!=='special'||!prog)return;
-  const bar=$('#sp-vid-bar'),pctTxt=$('#sp-vid-pct'),badge=$('#sp-vid-badge'),btn=$('#sp-start-btn'),meta=$('#sp-vid-meta');
+  const it=getSpecialModulesList().find(x=>up(x.idModul)===up(modId)||isModMatch(x.idModul,modId));
+  const stStep=it?getSpecialStepState(it,prog):null;
+  const bar=$('#sp-vid-bar'),pctTxt=$('#sp-vid-pct'),badge=$('#sp-vid-badge'),btn=$('#sp-start-btn'),meta=$('#sp-vid-meta'),lockNote=$('#sp-lock-note'),stepperWrap=$('#sp-stepper-wrap'),extLink=$('#sp-ext-link');
   if(bar){
     bar.style.width=prog.progressPct+'%';
     bar.style.background=prog.completed?'linear-gradient(90deg,var(--ok-bright),var(--ok))':'linear-gradient(90deg,var(--gold),var(--p))';
@@ -4800,14 +5127,46 @@ function updateSpecialProgressUI(modId,prog){
     meta.textContent=`${prog.progressPct}%`;
   }
   if(badge){
-    badge.className=`chip ${prog.completed?'ok':prog.progressPct>0?'wa':'gy'}`;
-    badge.textContent=prog.completed?'Video Selesai ✓':prog.progressPct>0?`Menonton (${prog.progressPct}%)`:'Belum Ditonton';
+    if(stStep?.needPreFirst){
+      badge.className='chip wa';
+      badge.textContent='Tahap 1: Pre Test';
+    }else if(prog.completed){
+      badge.className='chip ok';
+      badge.textContent='Video Selesai ✓';
+    }else if(it?.videoLock){
+      badge.className='chip wa';
+      badge.textContent=`Video Lock (${prog.progressPct}%)`;
+    }else{
+      badge.className=`chip ${prog.progressPct>0?'wa':'gy'}`;
+      badge.textContent=prog.progressPct>0?`Menonton (${prog.progressPct}%)`:'Video Bebas';
+    }
   }
-  if(btn){
-    const it=getSpecialModulesList().find(x=>up(x.idModul)===up(modId)||isModMatch(x.idModul,modId));
-    const hasAtt=(it?.quizStats?.attemptCount||0)>0;
-    btn.disabled=false;
-    btn.innerHTML=`<span class="mi">play_arrow</span> ${hasAtt?t('special_retake_quiz'):t('special_start_quiz')}`;
+  if(stepperWrap&&it){
+    stepperWrap.innerHTML=renderSpecialStepperHtml(it,prog);
+  }
+  if(lockNote&&it&&stStep){
+    if(stStep.needVideoLock){
+      lockNote.className='sp-lock-note';
+      lockNote.innerHTML=`<span class="mi" style="font-size:17px;flex:none">lock</span><span><b>Video Lock Aktif:</b> Selesaikan video pembelajaran sampai akhir untuk membuka tombol <b>Post Test</b>.</span>`;
+    }else if(it.videoLock&&prog.completed){
+      lockNote.className='sp-lock-note free';
+      lockNote.innerHTML=`<span class="mi" style="font-size:17px;flex:none">lock_open</span><span><b>Video Selesai!</b> Tombol Post Test kini terbuka dan siap dikerjakan.</span>`;
+    }
+  }
+  if(extLink&&it&&prog.completed){
+    extLink.style.display='flex';
+  }
+  if(btn&&it){
+    const wasDisabled=btn.disabled;
+    const spec=getSpecialStartButtonSpec(it,prog);
+    btn.disabled=spec.disabled;
+    btn.dataset.v=`${it.idModul}|${spec.jenisTes}`;
+    btn.innerHTML=`<span class="mi">${spec.icon}</span> ${e(spec.label)}`;
+    if(wasDisabled&&!spec.disabled&&prog.completed&&it.videoLock&&_spVideoState&&!_spVideoState._unlockedToastShown){
+      _spVideoState._unlockedToastShown=true;
+      const curL=S.lang||'id';
+      toast(curL==='zh'?'视频已看完！您现在可以开始后测。':curL==='en'?'Video completed! Post Test is now unlocked.':'Video selesai ditonton! Tombol Post Test kini terbuka.');
+    }
   }
 }
 
@@ -4877,15 +5236,19 @@ function unmuteSpecialVideo(){
 }
 function revealEmbedPlayer(){
   if(!_spVideoState)return;
+  const st=_spVideoState;
   const ov=$('#sp-embed-overlay');
   if(ov)ov.style.display='none';
   const frame=$('#sp-embed-frame');
   if(frame&&!frame.src&&frame.dataset.src)frame.src=frame.dataset.src;
-  if(!_spVideoState.timer)startIframeWatchTracker(_spVideoState.item,_spVideoState.targetSec||60);
+  if(st.sourceType==='youtube'&&st.ytPlayer&&!st.ytError&&st.videoLock&&!st.completed)return;
+  if(!st.timer)startIframeWatchTracker(st.item,st.targetSec||60);
 }
 
 function initSpecialVideoPlayer(it){
   cleanupSpecialVideoPlayer();
+  const stepSt=getSpecialStepState(it);
+  if(stepSt.needPreFirst)return;
   const src=it.videoSource;
   if(src.type==='none'||src.type==='invalid')return;
   const prog=getVideoProgress(it.idModul,it.videoLink);
@@ -4893,6 +5256,8 @@ function initSpecialVideoPlayer(it){
     modId:it.idModul,
     videoLink:it.videoLink,
     sourceType:src.type,
+    videoLock:Boolean(it.videoLock),
+    testMode:it.testConfig?.mode||'post_only',
     item:it,
     lastTime:prog.lastTime||0,
     maxWatched:prog.maxWatched||0,
@@ -4903,6 +5268,8 @@ function initSpecialVideoPlayer(it){
     timer:null,
     videoEl:null,
     ytPlayer:null,
+    ytError:false,
+    _unlockedToastShown:Boolean(prog.completed),
     targetSec:parseSpecialVideoDurationSec(it.raw?.Durasi_Video),
     lastSavedAt:0,
     lastToastAt:0
@@ -4930,18 +5297,39 @@ function initSpecialVideoPlayer(it){
     el.addEventListener('loadedmetadata',()=>{
       const dur=Number(el.duration)||0;
       if(dur>0)st.duration=dur;
-      if(!st.completed&&st.lastTime>1&&(!dur||st.lastTime<dur-2)){
-        try{el.currentTime=st.lastTime}catch(e){}
+      const resumeAt=st.videoLock?Math.min(st.lastTime,st.maxWatched):st.lastTime;
+      if(!st.completed&&resumeAt>1&&(!dur||resumeAt<dur-2)){
+        try{el.currentTime=resumeAt}catch(e){}
       }
-      const saved=saveVideoProgress(st.modId,st.videoLink,{lastTime:el.currentTime||st.lastTime,maxWatched:st.maxWatched,duration:st.duration,completed:st.completed});
+      const saved=saveVideoProgress(st.modId,st.videoLink,{lastTime:el.currentTime||resumeAt,maxWatched:st.maxWatched,duration:st.duration,completed:st.completed});
       updateSpecialProgressUI(st.modId,saved);
       if(el.paused)tryPlayHtml5();
     });
     el.addEventListener('volumechange',()=>{if(!el.muted&&el.volume>0)hideSpAutoplayMuteNotice()});
     el.addEventListener('play',()=>{st.playing=true;if(!el.muted)hideSpAutoplayMuteNotice()});
+    el.addEventListener('ratechange',()=>{
+      if(st.videoLock&&!st.completed&&el.playbackRate>1.25){
+        try{el.playbackRate=1}catch(e){}
+        showVideoLockToast(st);
+      }
+    });
+    el.addEventListener('seeking',()=>{
+      if(st.videoLock&&!st.completed){
+        const cur=Number(el.currentTime)||0;
+        if(cur>st.maxWatched+2){
+          try{el.currentTime=st.maxWatched}catch(e){}
+          showVideoLockToast(st);
+        }
+      }
+    });
     el.addEventListener('timeupdate',()=>{
       const cur=Number(el.currentTime)||0,dur=Number(el.duration)||st.duration||0;
       if(dur>0)st.duration=dur;
+      if(st.videoLock&&!st.completed&&cur>st.maxWatched+2.5){
+        try{el.currentTime=st.maxWatched}catch(e){}
+        showVideoLockToast(st);
+        return;
+      }
       st.lastTime=cur;
       st.maxWatched=Math.max(st.maxWatched,cur);
       const done=st.completed||(dur>0&&(st.maxWatched/dur>=0.95||(dur>5&&st.maxWatched>=dur-2)));
@@ -4955,13 +5343,21 @@ function initSpecialVideoPlayer(it){
     });
     el.addEventListener('pause',()=>{
       st.playing=false;
-      const saved=saveVideoProgress(st.modId,st.videoLink,{lastTime:el.currentTime||st.lastTime,maxWatched:st.maxWatched,duration:el.duration||st.duration,completed:st.completed});
+      const cur=Number(el.currentTime)||0;
+      const safeMax=(st.videoLock&&!st.completed)?(cur<=st.maxWatched+2.5?Math.max(st.maxWatched,cur):st.maxWatched):Math.max(st.maxWatched,cur);
+      st.maxWatched=safeMax;
+      const saved=saveVideoProgress(st.modId,st.videoLink,{lastTime:(st.videoLock&&!st.completed&&cur>safeMax)?safeMax:cur,maxWatched:safeMax,duration:el.duration||st.duration,completed:st.completed});
       updateSpecialProgressUI(st.modId,saved);
     });
     el.addEventListener('ended',()=>{
       st.playing=false;
-      st.completed=true;
       const dur=Number(el.duration)||st.duration||st.maxWatched;
+      if(st.videoLock&&!st.completed&&dur>5&&st.maxWatched<dur*0.9&&st.maxWatched<dur-3){
+        try{el.currentTime=st.maxWatched;el.play?.().catch?.(()=>{})}catch(e){}
+        showVideoLockToast(st);
+        return;
+      }
+      st.completed=true;
       st.maxWatched=dur;
       st.lastTime=dur;
       const saved=saveVideoProgress(st.modId,st.videoLink,{lastTime:dur,maxWatched:dur,duration:dur,completed:true});
@@ -4970,7 +5366,7 @@ function initSpecialVideoPlayer(it){
     el.addEventListener('error',()=>{
       const box=$('#sp-video-box');
       if(box){
-        box.innerHTML=`<div class="sp-vid-empty"><span class="mi" style="font-size:36px;color:var(--er)">error</span><b style="display:block;margin-top:6px;color:var(--ink)">Video gagal dimuat</b><p class="mut sm" style="margin-top:4px">Pastikan link video dapat diakses oleh perangkat ini.</p><a class="btn s tonal" href="${e(src.url)}" target="_blank" rel="noopener" style="margin-top:10px">Buka Link Video</a></div>`;
+        box.innerHTML=`<div class="sp-vid-empty"><span class="mi" style="font-size:36px;color:var(--er)">error</span><b style="display:block;margin-top:6px;color:var(--ink)">Video gagal dimuat</b><p class="mut sm" style="margin-top:4px">Pastikan link video dapat diakses oleh perangkat ini.</p><a class="btn s tonal" href="${e(src.url)}" target="_blank" rel="noopener" data-a="spRevealVideo" style="margin-top:10px">Buka Link Video</a></div>`;
       }
     });
     tryPlayHtml5();
@@ -5015,6 +5411,14 @@ function initSpecialVideoPlayer(it){
                   const cur=Number(p.getCurrentTime())||0;
                   const dur=Number(p.getDuration())||st.duration||0;
                   if(dur>0)st.duration=dur;
+                  if(st.videoLock&&!st.completed){
+                    try{if(typeof p.getPlaybackRate==='function'&&p.getPlaybackRate()>1.25){p.setPlaybackRate?.(1);showVideoLockToast(st)}}catch(e){}
+                    if(cur>st.maxWatched+3){
+                      try{p.seekTo?.(st.maxWatched,true)}catch(e){}
+                      showVideoLockToast(st);
+                      return;
+                    }
+                  }
                   st.lastTime=cur;
                   st.maxWatched=Math.max(st.maxWatched,cur);
                   const done=st.completed||(dur>0&&(st.maxWatched/dur>=0.95||(dur>5&&st.maxWatched>=dur-2)));
@@ -5031,12 +5435,23 @@ function initSpecialVideoPlayer(it){
               st.playing=false;
               const cur=Number(p.getCurrentTime?.()||st.lastTime)||0;
               const dur=Number(p.getDuration?.()||st.duration)||0;
-              const saved=saveVideoProgress(st.modId,st.videoLink,{lastTime:cur,maxWatched:Math.max(st.maxWatched,cur),duration:dur,completed:st.completed});
+              const safeMax=(st.videoLock&&!st.completed)?(cur<=st.maxWatched+3?Math.max(st.maxWatched,cur):st.maxWatched):Math.max(st.maxWatched,cur);
+              st.maxWatched=safeMax;
+              if(st.videoLock&&!st.completed&&cur>safeMax+3){
+                try{p.seekTo?.(safeMax,true)}catch(e){}
+                showVideoLockToast(st);
+              }
+              const saved=saveVideoProgress(st.modId,st.videoLink,{lastTime:(st.videoLock&&!st.completed&&cur>safeMax)?safeMax:cur,maxWatched:safeMax,duration:dur,completed:st.completed});
               updateSpecialProgressUI(st.modId,saved);
             }else if(state===YT.PlayerState.ENDED){
               st.playing=false;
-              st.completed=true;
               const dur=Number(p.getDuration?.()||st.duration||st.maxWatched)||0;
+              if(st.videoLock&&!st.completed&&dur>5&&st.maxWatched<dur*0.9&&st.maxWatched<dur-3){
+                try{p.seekTo?.(st.maxWatched,true);p.playVideo?.()}catch(e){}
+                showVideoLockToast(st);
+                return;
+              }
+              st.completed=true;
               st.maxWatched=dur;
               st.lastTime=dur;
               if(st.timer){clearInterval(st.timer);st.timer=null}
@@ -5046,6 +5461,7 @@ function initSpecialVideoPlayer(it){
           },
           onError:ev=>{
             if(S.v!=='special'||!_spVideoState||_spVideoState!==st)return;
+            st.ytError=true;
             hideSpAutoplayMuteNotice();
             const box=$('#sp-video-box');
             if(box){
@@ -5070,19 +5486,31 @@ function rSpecial(){
     $('#v-special').innerHTML=`<div class="card"><span class="chip wa">Info</span><h1 class="serif" style="margin-top:8px">${t('special_title')}</h1><p class="mut sm" style="margin-top:4px">${t('special_empty')}</p><button class="btn p s" data-a="go" data-v="home" style="margin-top:12px">${t('special_back')}</button></div>`;
     return;
   }
-  const vp=it.videoProgress;
-  const qs=it.quizStats;
+  const stStep=getSpecialStepState(it);
+  const vp=stStep.vp,qs=stStep.qs,tc=stStep.tc;
   const src=it.videoSource;
+  const btnSpec=getSpecialStartButtonSpec(it,vp);
   const qCntText=it.availBank!==null?Math.min(it.jmlSoal,it.availBank||it.jmlSoal):it.jmlSoal;
-  const pandText=String(it.panduan||'').trim()||'Simak video pembelajaran jika diperlukan, lalu tekan Mulai Quiz untuk mengerjakan.';
+  const defaultGuide=stStep.needPreFirst
+    ?`Kerjakan Pre Test terlebih dahulu untuk mengukur pemahaman awal, kemudian lanjutkan ke materi video${it.videoLock?' (wajib tonton sampai selesai)':''} dan Post Test.`
+    :(it.videoLock
+      ?'Tonton video pembelajaran hingga selesai (100%) untuk membuka tombol Post Test.'
+      :'Simak video pembelajaran jika diperlukan, atau langsung tekan Lanjut ke Post Test untuk mengerjakan.');
+  const pandText=String(it.panduan||'').trim()||defaultGuide;
   const pandHtml=e(pandText).replace(/(https?:\/\/[^\s<]+)/g,u=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--p);font-weight:700;text-decoration:underline">${u}</a>`);
 
   let videoAreaHtml='';
-  if(src.type==='none'){
+  if(stStep.needPreFirst){
+    videoAreaHtml=`<div class="sp-pre-gate">
+      <span class="mi" style="font-size:40px;color:var(--p)">quiz</span>
+      <b style="display:block;font-size:15px;color:var(--ink);margin-top:8px">Tahap 1: Kerjakan Pre Test Terlebih Dahulu</b>
+      <p class="mut sm" style="margin-top:5px;max-width:390px;margin-left:auto;margin-right:auto;line-height:1.5">Modul ini menggunakan alur <b>Pre Test &amp; Post Test</b>. Selesaikan Pre Test terlebih dahulu agar ${stStep.hasValidVideo?(it.videoLock?'Video Pembelajaran (wajib tuntas) dan Post Test':'Video Pembelajaran dan Post Test'):'Post Test'} dapat dibuka.</p>
+    </div>`;
+  }else if(src.type==='none'){
     videoAreaHtml=`<div class="sp-vid-empty">
       <span class="mi" style="font-size:34px;color:var(--wa)">videocam_off</span>
       <b style="display:block;font-size:14px;color:var(--ink);margin-top:6px">Video Belum Tersedia</b>
-      <p class="mut sm" style="margin-top:4px">Video belum ditautkan oleh Trainer / Admin L&amp;D.</p>
+      <p class="mut sm" style="margin-top:4px">Video belum ditautkan oleh Trainer / Admin L&amp;D. Anda dapat langsung melanjutkan tes.</p>
     </div>`;
   }else if(src.type==='invalid'){
     videoAreaHtml=`<div class="sp-vid-empty">
@@ -5104,23 +5532,40 @@ function rSpecial(){
         </div>
       </div>`;
     }else{
-      const embedSrc=buildAutoplayEmbedUrl(src,vp.completed?0:vp.lastTime);
+      const startSec=vp.completed?0:(it.videoLock?Math.min(vp.lastTime,vp.maxWatched):vp.lastTime);
+      const embedSrc=buildAutoplayEmbedUrl(src,startSec,{videoLock:it.videoLock&&!vp.completed});
       videoAreaHtml=`<div class="sp-vid-wrap"><iframe id="sp-yt-player" src="${e(embedSrc)}" title="${e(it.namaModul)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
     }
   }else{
-    const embedSrc=buildAutoplayEmbedUrl(src,vp.completed?0:vp.lastTime);
+    const embedSrc=buildAutoplayEmbedUrl(src,vp.completed?0:vp.lastTime,{videoLock:it.videoLock&&!vp.completed});
     videoAreaHtml=`<div class="sp-vid-wrap">
       <iframe id="sp-embed-frame" src="${e(embedSrc)}" title="${e(it.namaModul)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>`;
   }
 
+  const headBadgeCls=stStep.needPreFirst?'wa':(stStep.hasValidVideo?(vp.completed?'ok':(it.videoLock?'wa':(vp.progressPct>0?'wa':'gy'))):'ok');
+  const headBadgeTxt=stStep.needPreFirst?'Tahap 1: Pre Test':(stStep.hasValidVideo?(vp.completed?'Video Selesai ✓':(it.videoLock?`Video Lock (${vp.progressPct}%)`:(vp.progressPct>0?`Menonton (${vp.progressPct}%)`:'Video Bebas'))):'Siap Tes');
+  const lockNoticeHtml=(!stStep.needPreFirst&&stStep.hasValidVideo&&tc.hasPost)
+    ?(stStep.needVideoLock
+      ?`<div id="sp-lock-note" class="sp-lock-note"><span class="mi" style="font-size:17px;flex:none">lock</span><span><b>Video Lock Aktif:</b> Selesaikan video pembelajaran sampai akhir untuk membuka tombol <b>Post Test</b>.</span></div>`
+      :it.videoLock&&vp.completed
+      ?`<div id="sp-lock-note" class="sp-lock-note free"><span class="mi" style="font-size:17px;flex:none">lock_open</span><span><b>Video Selesai!</b> Tombol Post Test kini terbuka dan siap dikerjakan.</span></div>`
+      :`<div id="sp-lock-note" class="sp-lock-note free"><span class="mi" style="font-size:17px;flex:none">play_circle</span><span><b>Video Tidak Dikunci:</b> Anda dapat menonton materi atau langsung lanjut ke <b>Post Test</b>.</span></div>`)
+    :'';
+  const showExtLink=Boolean(!stStep.needPreFirst&&src.url&&(!stStep.needVideoLock||(location?.protocol||'')==='file:'));
+
   $('#v-special').innerHTML=`<div class="sp-head">
     <button type="button" class="btn s tonal" data-a="go" data-v="home"><span class="mi">arrow_back</span> ${t('special_back')}</button>
-    <span id="sp-vid-badge" class="chip ${vp.completed?'ok':vp.progressPct>0?'wa':'gy'}">${vp.completed?'Video Selesai ✓':vp.progressPct>0?`Menonton (${vp.progressPct}%)`:'Belum Ditonton'}</span>
+    <span id="sp-vid-badge" class="chip ${headBadgeCls}">${e(headBadgeTxt)}</span>
   </div>
 
   <div class="card" style="padding:15px;display:flex;flex-direction:column;gap:12px">
     <div>
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">
+        <span class="chip ${tc.mode==='pre_post'?'wa':'ok'}" style="font-size:10px">${e(tc.label)}</span>
+        ${stStep.hasValidVideo?`<span class="chip ${it.videoLock?(vp.completed?'ok':'wa'):'gy'}" style="font-size:10px"><span class="mi" style="font-size:12px">${it.videoLock?(vp.completed?'lock_open':'lock'):'play_circle'}</span> ${it.videoLock?'Video Lock: Wajib Selesai':'Video Lock: Tidak (Bebas)'}</span>`:''}
+        ${qs.preDone?`<span class="chip ok" style="font-size:10px">Pre Test: ${e(qs.preScore??'-')}</span>`:''}
+      </div>
       <h1 class="serif" style="font-size:18.5px;line-height:1.28;color:var(--ink)">${e(it.namaModul)}</h1>
       <div class="mut sm" style="margin-top:4px;display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center">
         <span>${e(it.trainerName)}</span>
@@ -5133,21 +5578,25 @@ function rSpecial(){
       </div>
     </div>
 
+    <div id="sp-stepper-wrap">${renderSpecialStepperHtml(it,vp)}</div>
+
     <div id="sp-video-box">${videoAreaHtml}</div>
     <div id="sp-unmute-note" style="display:none"><button type="button" class="btn s tonal w" data-a="spUnmute" style="justify-content:center;font-size:12px"><span class="mi">volume_off</span> Video diputar otomatis tanpa suara • Ketuk untuk aktifkan suara</button></div>
-    ${src.url?`<div class="row sp mut sm" style="font-size:11px;gap:8px;flex-wrap:wrap"><span>Video tidak tampil?</span><a href="${e(src.url)}" target="_blank" rel="noopener" data-a="spRevealVideo" style="color:var(--p);font-weight:700;text-decoration:underline">Buka sumber video di tab baru ↗</a></div>`:''}
+    ${!stStep.needPreFirst&&src.url?`<div id="sp-ext-link" class="row sp mut sm" style="font-size:11px;gap:8px;flex-wrap:wrap;display:${showExtLink?'flex':'none'}"><span>Video tidak tampil?</span><a href="${e(src.url)}" target="_blank" rel="noopener" data-a="spRevealVideo" style="color:var(--p);font-weight:700;text-decoration:underline">Buka sumber video di tab baru ↗</a></div>`:''}
 
-    <div>
+    ${!stStep.needPreFirst&&stStep.hasValidVideo?`<div>
       <div class="row sp" style="font-size:11.5px;font-weight:700;color:var(--slate)">
         <span>${t('special_video')}</span>
         <span id="sp-vid-meta" class="tnum" style="color:${vp.completed?'var(--ok)':'var(--p2)'}">${vp.duration>0?`${fmt(Math.min(Math.round(vp.duration),Math.round(vp.lastTime||0)))} / ${fmt(Math.round(vp.duration))} • `:''}<b id="sp-vid-pct">${vp.progressPct}%</b></span>
       </div>
       <div class="bar" style="margin-top:6px;height:6px"><i id="sp-vid-bar" style="width:${vp.progressPct}%;background:${vp.completed?'linear-gradient(90deg,var(--ok-bright),var(--ok))':'linear-gradient(90deg,var(--gold),var(--p))'}"></i></div>
-    </div>
+    </div>`:''}
+
+    ${lockNoticeHtml}
 
     <div class="err" id="sp-err"></div>
-    <button type="button" class="btn p w" id="sp-start-btn" data-a="startSpecialQuiz" data-v="${e(it.idModul)}">
-      <span class="mi">play_arrow</span> ${qs.attemptCount>0?t('special_retake_quiz'):t('special_start_quiz')}
+    <button type="button" class="btn p w" id="sp-start-btn" data-a="startSpecialQuiz" data-v="${e(it.idModul)}|${e(btnSpec.jenisTes)}" ${btnSpec.disabled?'disabled':''}>
+      <span class="mi">${btnSpec.icon}</span> ${e(btnSpec.label)}
     </button>
   </div>
 
@@ -5165,12 +5614,16 @@ function rSpecial(){
     </summary>
     <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
       ${qs.attempts.map((a,idx)=>{
-        const aOk=up(a.status_lulus)==='LULUS';
+        const aPre=isPreTestRow(a);
+        const aOk=!aPre&&up(a.status_lulus)==='LULUS';
         const attNum=(a.source==='server'&&a.attempt_count>1)?`(${a.attempt_count}x)`:`#${a.source==='local'&&a.attempt_count?a.attempt_count:(qs.attempts.length-idx)}`;
+        const statusCls=aPre?'wa':(aOk?'ok':'er');
+        const statusTxt=aPre?'SELESAI':(a.status_lulus||'BELUM LULUS');
         return`<div class="sp-attempt-row">
           <div class="g" style="min-width:0">
             <div class="row" style="gap:6px;flex-wrap:wrap">
-              <span class="chip ${aOk?'ok':'er'}" style="font-size:10px">${e(a.status_lulus||'BELUM LULUS')}</span>
+              <span class="chip ${aPre?'wa':'ok'}" style="font-size:10px">${e(a.jenis_tes||'Post Test')}</span>
+              <span class="chip ${statusCls}" style="font-size:10px">${e(statusTxt)}</span>
               <span class="chip gy" style="font-size:10px">Percobaan ${e(attNum)}</span>
               ${a.benar!==undefined&&a.terjawab?`<span class="mut sm" style="font-size:11px">Benar ${e(a.benar)} (${e(a.terjawab)})</span>`:''}
             </div>
@@ -5178,7 +5631,7 @@ function rSpecial(){
           </div>
           <div style="text-align:right;flex:none;display:flex;align-items:center;gap:8px">
             <div>
-              <b class="tnum" style="font-size:18px;font-weight:800;color:${aOk?'var(--ok)':'var(--er)'}">${e(a.skor)}</b>
+              <b class="tnum" style="font-size:18px;font-weight:800;color:${aPre?'var(--wa)':(aOk?'var(--ok)':'var(--er)')}">${e(a.skor)}</b>
               <span class="mut sm" style="font-size:10px;display:block">/ 100</span>
             </div>
             ${aOk?`<button type="button" class="btn s tonal" data-a="cert" data-v="${e(a.no_sertifikat||('CERT/MGR/'+it.idModul))}|${e(it.namaModul)}|${e(a.skor)}|${e(String(a.tanggal).split(' ')[0])}"><span class="mi" style="font-size:15px;color:var(--p)">workspace_premium</span></button>`:''}
@@ -5191,60 +5644,56 @@ function rSpecial(){
   initSpecialVideoPlayer(it);
 }
 
-async function loadSpecialQuestionsFallback(modId,limitSoal){
-  let all=[];
-  try{
-    const r=await g({action:'read_sheet',sheet:CFG.SOAL});
-    if(r?.status==='success'&&Array.isArray(r.data)&&r.data.length)all=r.data;
-  }catch(e){}
-  if(!all.length){
-    try{all=await fetchSheetGvizJsonp(CFG.SOAL)}catch(e){}
-  }
-  const seen=new Set();
-  let mqs=(all||[]).filter(q=>q&&(up(q.ID_Modul)===up(modId)||isModMatch(q.ID_Modul,modId))).filter(q=>{
-    const sid=String(q.ID_Soal||'').trim();
-    if(!sid)return true;
-    if(seen.has(sid))return false;
-    seen.add(sid);
-    return true;
-  });
-  mqs.sort((a,b)=>(parseInt(a.No_Urut,10)||0)-(parseInt(b.No_Urut,10)||0));
-  for(let i=mqs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[mqs[i],mqs[j]]=[mqs[j],mqs[i]]}
-  const lim=parseInt(limitSoal,10);
-  if(!isNaN(lim)&&lim>0)mqs=mqs.slice(0,lim);
-  return stripKunci(mqs);
-}
-
-async function startSpecialQuiz(modId){
+async function startSpecialQuiz(rawVal){
   const validUser=S.emp&&key(S.emp)&&String(key(S.emp)).trim().length>=3&&S.emp.Nama_Lengkap;
   if(!validUser){toast('Silakan masuk dengan NIK / ID Karyawan lengkap terlebih dahulu.');go('login');return}
-  const it=getSpecialModulesList().find(x=>up(x.idModul)===up(modId||S.specialModId)||isModMatch(x.idModul,modId||S.specialModId));
+  const parts=String(rawVal||'').split('|');
+  const modId=parts[0]||S.specialModId;
+  const reqJenis=parts[1]||'';
+  const it=getSpecialModulesList().find(x=>up(x.idModul)===up(modId)||isModMatch(x.idModul,modId));
   if(!it){showErr('#sp-err','Modul Pembelajaran Khusus tidak ditemukan atau tidak berstatus Active.');return}
   saveActiveSpecialVideoProgress();
-  if(S.ex&&!confirm('Ada sesi quiz/ujian lain yang sedang berlangsung. Mulai quiz baru untuk modul ini?'))return;
+  const latestVp=getVideoProgress(it.idModul,it.videoLink);
+  const stStep=getSpecialStepState(it,latestVp);
+  let targetJenisTes=stStep.nextJenisTes;
+  if(reqJenis){
+    const wantPre=/^pre/i.test(reqJenis.trim());
+    if(wantPre&&!it.testConfig.hasPre){
+      showErr('#sp-err','Modul ini hanya menyediakan Post Test.');return;
+    }
+    if(wantPre&&it.testConfig.mode==='pre_post'&&stStep.qs.preDone){
+      showErr('#sp-err','Pre Test sudah selesai dikerjakan. Silakan lanjutkan ke Post Test.');return;
+    }
+    if(!wantPre&&stStep.needPreFirst){
+      showErr('#sp-err','Silakan kerjakan Pre Test terlebih dahulu sebelum melanjutkan ke Post Test.');return;
+    }
+    targetJenisTes=wantPre?'Pre Test':'Post Test';
+  }
+  if(targetJenisTes==='Post Test'&&it.videoLock&&it.hasValidVideo&&!latestVp.completed){
+    showErr('#sp-err','Video pembelajaran dikunci (Video Lock). Tonton video sampai selesai terlebih dahulu sebelum melanjutkan ke Post Test.');
+    updateSpecialProgressUI(it.idModul,latestVp);
+    return;
+  }
+  if(S.ex&&!confirm('Ada sesi quiz/ujian lain yang sedang berlangsung. Mulai tes baru untuk modul ini?'))return;
   $('#sp-err')?.classList.remove('on');
   const btn=$('#sp-start-btn');
-  if(btn){btn.disabled=true;btn.textContent='Memuat soal quiz…'}
+  if(btn){btn.disabled=true;btn.textContent=`Memuat soal ${targetJenisTes}…`}
   try{
     let qs=[];
     let srvMod=it.mod||{};
     let srvSes=null;
-    const gq=await g({action:'get_special_questions',id_modul:it.idModul,jml_soal:it.jmlSoal,id_karyawan:key(S.emp),tz_off:-new Date().getTimezoneOffset()},1).catch(()=>null);
+    const gq=await g({action:'get_questions',mode:'khusus',pin:'KHUSUS',id_modul:it.idModul,jml_soal:it.jmlSoal,id_karyawan:key(S.emp),jenis_tes:targetJenisTes,test_type:it.testConfig.raw,tz_off:-new Date().getTimezoneOffset()},1).catch(()=>null);
     if(gq&&gq.status==='success'&&Array.isArray(gq.questions)&&gq.questions.length){
       qs=stripKunci(gq.questions).map((q,i)=>({...q,No_Tampil:i+1}));
       if(gq.module)srvMod=gq.module;
       if(gq.session)srvSes=gq.session;
     }else{
-      if(gq&&gq.status==='error'&&/tidak ditemukan|tidak berstatus Active/i.test(String(gq.message||''))){
-        throw new Error(gq.message);
-      }
-      const fbQs=await loadSpecialQuestionsFallback(it.idModul,it.jmlSoal);
-      if(fbQs&&fbQs.length)qs=fbQs.map((q,i)=>({...q,No_Tampil:i+1}));
+      throw new Error(gq?.message||`Gagal memuat soal ${targetJenisTes} untuk modul "${it.namaModul}" (${it.idModul}) dari server.`);
     }
     if(!qs.length){
-      throw new Error(`Belum ada soal quiz untuk modul "${it.namaModul}" (${it.idModul}) di Sheet Bank_Soal.`);
+      throw new Error(`Belum ada soal untuk modul "${it.namaModul}" (${it.idModul}) di Sheet Bank_Soal.`);
     }
-    const dur=parseFloat(srvSes?.Durasi_Menit||srvMod?.Durasi_Default||it.durasi)||30;
+    const dur=parseFloat(gq.durasi_menit||srvSes?.Durasi_Menit||srvMod?.Durasi_Default||it.durasi)||30;
     const rawPg=srvMod?.Passing_Grade??srvMod?.passing_grade??srvSes?.Passing_Grade??it.passingGrade;
     const pg=parseFloat(String(rawPg??'').replace(',','.').trim())||it.passingGrade||75;
     const trObj=findTrainer(it.trainerName);
@@ -5259,19 +5708,27 @@ async function startSpecialQuiz(modId){
       Jml_Soal:qs.length,
       Passing_Grade:pg,
       Batch_Sesi:'Modul Khusus',
+      Jenis_Tes:targetJenisTes,
+      Test_Type:it.testConfig.raw,
+      Video_Lock:it.videoLock?'yes':'no',
       Trainer:it.trainerName,
       mode:'khusus'
     };
     const uid='#MGR-'+new Date().getFullYear()+'-'+Math.floor(100000+Math.random()*900000);
     cleanupSpecialVideoPlayer();
+    S.pendingFb=null;savePendingFb();
     S.ex={
       uid,
       nik:key(S.emp),
       pin:'KHUSUS',
       mode:'khusus',
-      jenis_tes:'Modul Khusus',
+      jenis_tes:targetJenisTes,
+      special_test_type:it.testConfig.raw,
+      special_video_lock:it.videoLock,
+      session_token:gq.session_token||'',
+      server_start:gq.start_time||Date.now(),
       ses,
-      tr:{nama:it.trainerName,specialist:trObj?.Specialist||'',jenis_tes:'Modul Khusus',mulai:nowHm,selesai:nowHm},
+      tr:{nama:it.trainerName,specialist:trObj?.Specialist||'',jenis_tes:targetJenisTes,mulai:nowHm,selesai:nowHm},
       qs,
       i:0,
       ans:{},
@@ -5285,10 +5742,11 @@ async function startSpecialQuiz(modId){
     tick.id=setInterval(tick,1000);
     go('exam');
   }catch(err){
-    showErr('#sp-err',err?.message||'Gagal memuat soal quiz. Silakan coba lagi.');
+    showErr('#sp-err',err?.message||`Gagal memuat soal ${targetJenisTes}. Silakan coba lagi.`);
     if(btn){
-      btn.disabled=false;
-      btn.innerHTML=`<span class="mi">play_arrow</span> ${(it.quizStats?.attemptCount||0)>0?t('special_retake_quiz'):t('special_start_quiz')}`;
+      const spec=getSpecialStartButtonSpec(it,latestVp);
+      btn.disabled=spec.disabled;
+      btn.innerHTML=`<span class="mi">${spec.icon}</span> ${e(spec.label)}`;
     }
   }
 }
@@ -5930,26 +6388,6 @@ async function resolveSessionFallback(pin,reqMod,tglFromErr,startHint){
   }
   return cands[0]||null;
 }
-async function loadQuestionsFallback(ses){
-  let all=[];
-  try{
-    const r=await g({action:'read_sheet',sheet:CFG.SOAL});
-    if(r?.status==='success'&&Array.isArray(r.data)&&r.data.length)all=r.data;
-  }catch(e){}
-  if(!all.length){
-    try{
-      all=await fetchSheetGvizJsonp(CFG.SOAL);
-    }catch(e){}
-  }
-  let mqs=all.filter(q=>up(q.ID_Modul)===up(ses.ID_Modul));
-  mqs.sort((a,b)=>(parseInt(a.No_Urut,10)||0)-(parseInt(b.No_Urut,10)||0));
-  if(up(ses.Acak_Soal)==='YA'){
-    for(let i=mqs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[mqs[i],mqs[j]]=[mqs[j],mqs[i]]}
-  }
-  const lim=parseInt(ses.Jml_Soal,10);
-  if(!isNaN(lim)&&lim>0)mqs=mqs.slice(0,lim);
-  return stripKunci(mqs);
-}
 async function verify(){
   const validUser=S.emp&&key(S.emp)&&String(key(S.emp)).trim().length>=3&&S.emp.Nama_Lengkap;
   if(!validUser){showErr('#pe','Sesi peserta tidak valid. Silakan masuk ulang.');go('login');return}
@@ -5961,45 +6399,35 @@ async function verify(){
     const pinRows=await getPinRowsFor(pin).catch(()=>[]);
     const todayRow=pickPinSession(pinRows.filter(r=>isLivePin(r)&&dayDiff(r.Tanggal)===0),S.pend.id||'','');
     const reqMod=S.pend.id||(todayRow?.ID_Modul||'');
-    const vr=await g({action:'verify_pin',pin,id_modul:reqMod,tanggal:todayRow?ymd(todayRow.Tanggal):todayYmd(),tz_off:tzOff},1);
-    let found=vr?.status==='success'?vr.session:null;
-    // Server (versi lama) bisa mengembalikan baris PIN dari tanggal lain — utamakan sesi milik HARI INI
-    if(found&&todayRow&&dayDiff(found.Tanggal)!==0&&(!S.pend.id||up(todayRow.ID_Modul)===up(S.pend.id)))found=todayRow;
-    if(!found){
-      let errMsg=String(vr?.message||'');
-      // Server mencocokkan PIN yang sama milik tanggal/pelatihan lain → pakai baris Jadwal_PIN hari ini bila jendelanya terbuka
-      if(todayRow&&(!S.pend.id||up(todayRow.ID_Modul)===up(S.pend.id))&&(up(todayRow.Status)==='AKTIF'||isLocalWindowOpen(todayRow))){
-        found=todayRow;
-      }
-      const dm=errMsg.match(/dijadwalkan untuk tanggal\s+([^\s(]+)\s+\(hari ini:\s*([0-9-]+)\)/i);
-      const tm=errMsg.match(/Jadwal akses dibuka pukul\s+([0-9.:]+)/i);
-      if(found){
-        /* sudah ketemu sesi hari ini */
-      }else if(dm&&dayDiff(dm[1])===0){
-        found=await resolveSessionFallback(pin,S.pend.id||'',dm[1]);
-      }else if(tm){
-        const openM=parseHmMins(tm[1]),nowD=new Date(),curM=nowD.getHours()*60+nowD.getMinutes();
-        if(openM!==null&&curM>=openM){
-          let cand=await resolveSessionFallback(pin,S.pend.id||'','',tm[1]);
-          if(!cand){
-            try{const ir=await g({action:'init'},1);if(ir?.status==='success'&&ir.data?.sesi){S.sesi=ir.data.sesi;cand=await resolveSessionFallback(pin,S.pend.id||'','',tm[1]);}}catch{}
-          }
-          if(!cand&&S.pend.id){
-            const modObj=S.modul.find(x=>up(x.ID_Modul)===up(S.pend.id))||{};
-            cand={ID_Modul:S.pend.id,Nama_Modul:mText(modObj,'Nama_Modul')||S.pend.id,Tanggal:nowTs().split(' ')[0],Jam_Mulai:tm[1],Kode_PIN:pin};
-          }
-          if(cand&&isLocalWindowOpen(cand,tm[1]))found=cand;
+    const prefDate=ymd(todayRow?.Tanggal)||todayYmd();
+    const prefDate=ymd(todayRow?.Tanggal)||todayYmd();
+    const r=await g({action:'verify_pin',pin,id_modul:reqMod,tanggal:prefDate,tz_off:tzOff});
+    let ses=(r&&r.status==='success'&&r.session)?r.session:null;
+    if(ses&&todayRow&&ymd(ses.Tanggal)&&ymd(ses.Tanggal)!==todayYmd()&&isLocalWindowOpen(todayRow,todayRow.Jam_Mulai)){
+      ses=todayRow;
+    }
+    if(!ses){
+      const msg=String(r?.message||'');
+      const mDate=msg.match(/tanggal\s+([0-9\/.-]+)/i);
+      const mStart=msg.match(/pukul\s+(\d{1,2}[:.]\d{2})/i);
+      const isWindowErr=/belum dimulai|dibuka pukul|dijadwalkan untuk tanggal|sudah tidak aktif|berakhir pukul/i.test(msg);
+      if(isWindowErr){
+        const fb=todayRow||await resolveSessionFallback(pin,reqMod,mDate?.[1]||'',mStart?.[1]||'');
+        if(fb&&isLivePin(fb)&&(dayDiff(fb.Tanggal)===0||up(fb.Status)==='AKTIF')&&isLocalWindowOpen(fb,mStart?.[1]||'')){
+          ses=fb;
         }
       }
-      if(!found&&dm&&pinRows.length&&!pinRows.some(r=>isLivePin(r)&&dayDiff(r.Tanggal)===0)){
-        const jadwal=pinRows.filter(isLivePin).map(r=>`${ymd(r.Tanggal)||r.Tanggal||'-'} (${mText(r,'Nama_Modul')||r.ID_Modul||'-'})`);
-        if(jadwal.length)errMsg=`Kode PIN "${pin}" tidak dijadwalkan untuk hari ini (${todayYmd()}). Jadwal PIN ini: ${jadwal.join(', ')}.`;
-      }
-      if(!found)throw new Error(errMsg||'Gagal memverifikasi PIN.');
+      if(!ses)throw new Error(msg||'Kode PIN tidak valid atau sesi belum aktif.');
     }
-    S.pend.pin=pin;S.pend.ses=found;S.pend.pinRows=pinRows.length?pinRows:[found];$('#o-pin').classList.remove('on');brief();
-  }catch(x){showErr('#pe',x.message||'Gagal memverifikasi PIN.')}
-  b.disabled=false;b.innerHTML=t('pin_verify')+' '+mi('arrow_forward');
+    S.pend={...(S.pend||{}),id:ses.ID_Modul||reqMod,pin,ses,pinRows:pinRows.length?pinRows:[ses],jenisTes:''};
+    $('#o-pin').classList.remove('on');
+    brief();
+  }catch(x){
+    showErr('#pe',x?.message||'Gagal memverifikasi Kode PIN. Periksa koneksi Anda.');
+  }finally{
+    b.disabled=false;
+    b.innerHTML=`${t('pin_verify')} <span class="mi">arrow_forward</span>`;
+  }
 }
 const tSlots=[];for(let h=6;h<=22;h++){const hh=String(h).padStart(2,'0');tSlots.push(hh+':00');if(h<22)tSlots.push(hh+':30')}
 function getPinAttemptLimit(ses,jenis){
@@ -6152,37 +6580,25 @@ async function start(){
     let qs=[];
     const gq=await g({action:'get_questions',pin:S.pend.pin,id_modul:ses.ID_Modul,tanggal:ymd(ses.Tanggal)||todayYmd(),id_karyawan:key(S.emp),jenis_tes:jenisTes,tz_off:-new Date().getTimezoneOffset()}).catch(()=>null);
     const gqMsg=String(gq?.message||'');
-    const localDateOk=!ses.Tanggal||dayDiff(ses.Tanggal)===0||up(ses.Status)==='AKTIF';
-    let quotaFallback=false;
-    if(/Batas pengerjaan/i.test(gqMsg)){
-      // Server bisa saja menghitung pemakaian PIN yang sama di tanggal/pelatihan lain → sinkron ulang riwayat & cek per tanggal sesi
-      try{await syncCustomHis(S.emp)}catch{}
-      const usedNow=countPinUserAttempts(ses,jenisTes);
-      if(maxAttempt>0&&usedNow>=maxAttempt)throw new Error(gqMsg);
-      quotaFallback=localDateOk;
-      if(!quotaFallback)throw new Error(gqMsg);
-    }
-    const canFallback=quotaFallback
-      ||(gqMsg.includes('dijadwalkan untuk tanggal')&&localDateOk)
-      ||(/terdaftar untuk modul/i.test(gqMsg)&&localDateOk&&isLocalWindowOpen(ses))
-      ||(/Jadwal akses dibuka pukul/i.test(gqMsg)&&localDateOk&&isLocalWindowOpen(ses));
     if(gq&&gq.status==='success'&&Array.isArray(gq.questions)&&gq.questions.length){
       qs=stripKunci(gq.questions).map((q,i)=>({...q,No_Tampil:i+1}));
-    }else if(canFallback){
-      const fbQs=await loadQuestionsFallback(ses);
-      if(fbQs&&fbQs.length)qs=fbQs.map((q,i)=>({...q,No_Tampil:i+1}));
-      else throw new Error(gqMsg||'Gagal memuat soal. Periksa koneksi lalu coba lagi.');
     }else{
+      if(/Batas pengerjaan/i.test(gqMsg)){
+        try{await syncCustomHis(S.emp)}catch{}
+      }
       throw new Error(gqMsg||'Gagal memuat soal. Periksa koneksi lalu coba lagi.');
     }
     if(!qs.length)throw new Error('Belum ada soal untuk modul '+ses.ID_Modul+' di Sheet '+CFG.SOAL+'.');
-    const dur=parseFloat(ses.Durasi_Menit||m.Durasi_Default)||30;
+    const srvSes=gq.session||ses;
+    const dur=parseFloat(gq.durasi_menit||srvSes?.Durasi_Menit||ses.Durasi_Menit||m.Durasi_Default)||30;
     const uid='#MGR-'+new Date().getFullYear()+'-'+Math.floor(100000+Math.random()*900000);
-    S.ex={uid,nik:key(S.emp),pin:S.pend.pin,jenis_tes:jenisTes,ses,tr:{nama:trName,specialist:trSpec,jenis_tes:jenisTes,mulai:jm,selesai:js},qs,i:0,ans:{},fl:{},fb:{e1:'',e2:''},tabs:0,end:Date.now()+dur*60000};
+    S.pendingFb=null;savePendingFb();
+    S.ex={uid,nik:key(S.emp),pin:S.pend.pin,jenis_tes:jenisTes,session_token:gq.session_token||'',server_start:gq.start_time||Date.now(),ses,tr:{nama:trName,specialist:trSpec,jenis_tes:jenisTes,mulai:jm,selesai:js},qs,i:0,ans:{},fl:{},fb:{e1:'',e2:''},tabs:0,end:Date.now()+dur*60000};
     save();tick.id=setInterval(tick,1000);go('exam');
   }catch(x){showErr('#be',x.message);b.disabled=false;b.innerHTML=t('btn_start_exam')+' '+mi('play_arrow')}
 }
 const save=()=>{try{localStorage.setItem('mgr_exam',JSON.stringify(S.ex))}catch{}};
+const savePendingFb=()=>{try{if(S.pendingFb)localStorage.setItem('mgr_pending_fb_ui',JSON.stringify(S.pendingFb));else localStorage.removeItem('mgr_pending_fb_ui')}catch{}};
 const isPreTest=x=>/^pre(?:\b|[\s_-]*test)/i.test(String(x?.jenis_tes||x?.tr?.jenis_tes||'').trim());
 const isSpecialExam=x=>Boolean(x&&(x.mode==='khusus'||up(x.pin)==='KHUSUS'||up(x.ses?.Kode_PIN)==='KHUSUS'));
 const shouldSkipFeedback=x=>isPreTest(x)||isSpecialExam(x);
@@ -6196,17 +6612,32 @@ function tick(){
   if(t){t.lastChild.textContent=fmt(s);t.className='tm'+(s<=60?' er':s<=300?' wa':'')}
   if(s===300||s===60)toast(s===300?'Sisa waktu 5 menit.':'Sisa waktu 1 menit!');
   if(s<=0){
-    clearInterval(tick.id);S.ex.timeUp=true;save();
-    if(shouldSkipFeedback(S.ex)){toast('Waktu habis — jawaban dikirim otomatis.');go('review');submit()}
-    else if(isFbDone(S.ex.fb)){toast('Waktu habis — jawaban dikirim otomatis.');go('feedback');submit()}
-    else{toast('Waktu ujian habis — silakan isi Training Feedback sebelum mengirim.');go('feedback')}
+    clearInterval(tick.id);
+    S.ex.timeUp=true;
+    S.ex._autoSubmitTried=true;
+    save();
+    const curL=S.lang||'id';
+    toast(curL==='zh'?'时间到 — 正在自动提交答案。':curL==='en'?'Time is up — submitting answers automatically.':'Waktu habis — jawaban dikirim otomatis.');
+    if(S.v==='exam'){go('review')}
+    else if(S.v==='review'){rReview()}
+    submit(true);
   }
 }
 
 /* ---------- exam ---------- */
 function rExam(){
   const x=S.ex;if(!x)return;
-  if(left()<=0){x.timeUp=true;save();if(shouldSkipFeedback(x)){go('review');submit()}else{go('feedback')}return}
+  if(left()<=0){
+    clearInterval(tick.id);
+    x.timeUp=true;
+    x._autoSubmitTried=true;
+    save();
+    const curL=S.lang||'id';
+    toast(curL==='zh'?'时间到 — 正在自动提交答案。':curL==='en'?'Time is up — submitting answers automatically.':'Waktu habis — jawaban dikirim otomatis.');
+    go('review');
+    submit(true);
+    return;
+  }
   if(!tick.id||!S.tk){S.tk=1;clearInterval(tick.id);tick.id=setInterval(tick,1000)}
   const q=x.qs[x.i],n=x.qs.length,a=Object.keys(x.ans).length,L=['A','B','C','D'];
   const foto=okUrl(q.Foto_Kasus_URL),vid=okUrl(q.Video_Kasus_URL);
@@ -6344,22 +6775,23 @@ function rReview(){
     </div>
   </div>`:''}
 
-  ${shouldSkipFeedback(x)?`<div class="err" id="fe-rev"></div><button class="btn p w" id="sb-rev" data-a="submit">${mi('send')} ${isSpecialExam(x)?(curL==='zh'?'提交测验答案':curL==='en'?'Submit Quiz Answers':'Kirim Jawaban Quiz'):(curL==='zh'?'提交前测答案':curL==='en'?'Submit Pre-Test Answers':'Kirim Jawaban Pre Test')}</button>`:`<button class="btn p w" data-a="go" data-v="feedback">${t('to_feedback_btn')} ${mi('arrow_forward')}</button>`}
+  ${(shouldSkipFeedback(x)||x.timeUp)?`<div class="err" id="fe-rev"></div><button class="btn p w" id="sb-rev" data-a="submit">${mi('send')} ${isPreTest(x)?(curL==='zh'?'提交前测答案':curL==='en'?'Submit Pre-Test Answers':'Kirim Jawaban Pre Test'):isSpecialExam(x)?(curL==='zh'?'提交后测答案':curL==='en'?'Submit Post-Test Answers':'Kirim Jawaban Post Test'):(curL==='zh'?'立即提交答案':curL==='en'?'Submit Exam Answers':'Kirim Jawaban Ujian')}</button>`:`<button class="btn p w" data-a="go" data-v="feedback">${t('to_feedback_btn')} ${mi('arrow_forward')}</button>`}
   ${!x.timeUp?`<button class="btn tonal w" data-a="go" data-v="exam">${mi('arrow_back')} ${t('back_to_exam')}</button>`:''}`;
 }
 
 function syncFbText(){
-  if(!S.ex)return;
-  S.ex.fb=S.ex.fb||{};
+  const ctx=S.ex||S.pendingFb;
+  if(!ctx)return;
+  ctx.fb=ctx.fb||{};
   if($('#fb-e1')){
-    S.ex.fb.e1=$('#fb-e1').value;
-    if($('#fb-c1'))$('#fb-c1').textContent=S.ex.fb.e1.length;
+    ctx.fb.e1=$('#fb-e1').value;
+    if($('#fb-c1'))$('#fb-c1').textContent=ctx.fb.e1.length;
   }
   if($('#fb-e2')){
-    S.ex.fb.e2=$('#fb-e2').value;
-    if($('#fb-c2'))$('#fb-c2').textContent=S.ex.fb.e2.length;
+    ctx.fb.e2=$('#fb-e2').value;
+    if($('#fb-c2'))$('#fb-c2').textContent=ctx.fb.e2.length;
   }
-  const fb=S.ex.fb;
+  const fb=ctx.fb;
   const ratedCnt=FB_QS.filter(([k])=>fb[k]>=1&&fb[k]<=5).length+(cleanInp(fb.e1,500)?1:0)+(cleanInp(fb.e2,500)?1:0);
   const bdg=$('#fb-cnt-badge'),bar=$('#fb-bar-fill');
   if(bdg){
@@ -6368,11 +6800,12 @@ function syncFbText(){
     bdg.className=`chip ${ratedCnt===12?'ok':''}`;
   }
   if(bar)bar.style.width=`${Math.round(ratedCnt/12*100)}%`;
-  save();
+  if(S.ex)save();else savePendingFb();
 }
 
 function rFeedback(){
-  const x=S.ex;if(!x)return;
+  const x=S.ex||S.pendingFb;if(!x)return;
+  const isPostExamFb=!S.ex&&Boolean(S.pendingFb);
   x.fb=x.fb||{e1:'',e2:''};
   const fb=x.fb,tr=x.tr||{};
   const ratedCnt=FB_QS.filter(([k])=>fb[k]>=1&&fb[k]<=5).length+(cleanInp(fb.e1,500)?1:0)+(cleanInp(fb.e2,500)?1:0);
@@ -6398,12 +6831,22 @@ function rFeedback(){
     <div class="row" style="gap:12px;margin-top:10px;align-items:center">
       <div class="ava amb-ava" style="width:48px;height:48px;border-radius:16px"><img src="${AMB1_URI}" alt="Feedback Ambassador"></div>
       <div class="g">
-        <h1 class="serif ell" style="color:var(--ink);font-size:20px;font-weight:700">${e(mText(x.ses,'Nama_Modul'))}</h1>
-        <p class="sm ell" style="color:var(--slate);margin-top:2px">${e([x.jenis_tes||tr.jenis_tes||'', tr.nama||''] .filter(Boolean).join(' • '))}</p>
+        <h1 class="serif ell" style="color:var(--ink);font-size:20px;font-weight:700">${e(mText(x.ses,'Nama_Modul')||x.nama_modul||x.id_modul)}</h1>
+        <p class="sm ell" style="color:var(--slate);margin-top:2px">${e([x.jenis_tes||tr.jenis_tes||'', tr.nama||x.nama_trainer||''].filter(Boolean).join(' • '))}</p>
       </div>
     </div>
     <div class="comp-bar" style="margin-top:14px"><div id="fb-bar-fill" class="comp-bar-fill" style="width:${Math.round(ratedCnt/12*100)}%"></div></div>
   </div>
+
+  ${isPostExamFb?`<div class="card" style="background:var(--okb);color:var(--ok);padding:13px 15px">
+    <div class="row" style="gap:10px;align-items:flex-start">
+      <span class="mi fill" style="font-size:22px;flex:none">check_circle</span>
+      <div class="g">
+        <b style="display:block;font-size:13.5px">${curL==='zh'?'考试答案已成功保存！':curL==='en'?'Exam Answers Saved!':'Jawaban Ujian Berhasil Disimpan!'}</b>
+        <p class="sm" style="margin-top:2px;color:var(--ink)">${curL==='zh'?'时间到，系统已自动保存您的答案。请继续填写以下培训反馈（将单独发送），然后查看成绩。':curL==='en'?'Time expired and your answers are safely saved on the server. Please complete the training feedback below (sent separately) to view your result.':'Waktu habis dan jawaban Anda sudah aman tersimpan di server. Silakan lengkapi Training Feedback berikut (dikirim terpisah) lalu lihat hasil ujian Anda.'}</p>
+      </div>
+    </div>
+  </div>`:''}
 
   <div class="card-low" style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
     <span class="sm" style="font-weight:700;color:var(--ink)">${mi('info')} Skala Penilaian:</span>
@@ -6446,34 +6889,96 @@ function rFeedback(){
     </div>
   </div>
   <div class="err" id="fe"></div>
-  <button class="btn p w" id="sb" data-a="submit">${mi('send')} ${t('fb_submit')}</button>
-  ${!x.timeUp?`<button class="btn tonal w" data-a="go" data-v="review">${mi('arrow_back')} ${t('back_to_exam')}</button>`:''}`;
+  <button class="btn p w" id="sb" data-a="submit">${mi('send')} ${isPostExamFb?(curL==='zh'?'提交培训反馈并查看成绩':curL==='en'?'Submit Feedback & View Result':'Kirim Training Feedback & Lihat Hasil'):t('fb_submit')}</button>
+  ${isPostExamFb?`<button class="btn tonal w" data-a="skipToResult">${mi('assessment')} ${curL==='zh'?'稍后填写，先查看成绩':curL==='en'?'Skip for Now & View Result':'Lewati Sementara & Lihat Hasil'}</button>`:(!x.timeUp?`<button class="btn tonal w" data-a="go" data-v="review">${mi('arrow_back')} ${t('back_to_exam')}</button>`:'')}`;
 }
-async function submit(){
-  if(S.busy||!S.ex)return;
+function validateFeedbackForm(fb,curL){
+  const missQ=FB_QS.find(([k])=>!(fb[k]>=1&&fb[k]<=5));
+  if(missQ){
+    if(S.v!=='feedback')go('feedback');
+    const idx=FB_QS.indexOf(missQ)+1;
+    const qLabel=FB_QS_I18N[curL]?.[idx-1]?.[0]||missQ[1];
+    const msg=curL==='zh'?`请在第 ${idx} 题评分 (★ 1–5)：${qLabel}`:curL==='en'?`Please select a star rating (1–5) for #${idx}: ${qLabel}.`:`Mohon pilih skala bintang (1–5) pada nomor ${idx}: ${missQ[1]}.`;
+    showErr('#fe',msg);
+    $('#fb-box-'+missQ[0])?.scrollIntoView({behavior:'smooth',block:'center'});
+    return false;
+  }
+  const e1=cleanInp(fb.e1,500),e2=cleanInp(fb.e2,500);
+  if(!e1||!e2){
+    if(S.v!=='feedback')go('feedback');
+    const msg=curL==='zh'?'请先填写完整的培训反馈问答。':curL==='en'?'Please fill in both feedback essay questions before submitting.':'Mohon isi kedua pertanyaan essay feedback pelatihan terlebih dahulu.';
+    showErr('#fe',msg);
+    (!e1?$('#fb-e1'):$('#fb-e2'))?.focus();
+    return false;
+  }
+  return true;
+}
+function buildFbPayloadData(fb,jenisTes){
+  const e1=cleanInp(fb?.e1,500),e2=cleanInp(fb?.e2,500);
+  const fbData={e1,e2,Perlu_Ditingkatkan:e1,Sudah_Bagus:e2,Jenis_Tes:jenisTes};
+  FB_QS.forEach(([k,,,col])=>{fbData[k]=fb[k];fbData[col]=fb[k]});
+  return fbData;
+}
+async function submitFeedbackOnly(){
+  if(S.busy||!S.pendingFb)return;
+  syncFbText();
+  const pf=S.pendingFb,fb=pf.fb||{},curL=S.lang||'id';
+  if(!validateFeedbackForm(fb,curL))return;
+  const validUser=S.emp&&key(S.emp)&&String(key(S.emp)).trim().length>=3&&S.emp.Nama_Lengkap;
+  if(!validUser){showErr('#fe','Data akun peserta tidak lengkap.');return}
+  S.busy=true;
+  const b=$('#sb');
+  if(b){b.disabled=true;b.textContent=curL==='zh'?'正在提交反馈…':curL==='en'?'Submitting feedback…':'Mengirim feedback…'}
+  $('#fe')?.classList.remove('on');
+  const fbData=buildFbPayloadData(fb,pf.jenis_tes||'Post Test');
+  const fbPayload={
+    action:'submit_feedback',
+    id_ujian:cleanInp(pf.id_ujian||'',40),
+    kode_pin:cleanInp(pf.kode_pin||'',20),
+    jenis_tes:cleanInp(pf.jenis_tes||'Post Test',30),
+    Jenis_Tes:cleanInp(pf.jenis_tes||'Post Test',30),
+    id_karyawan:cleanInp(pf.id_karyawan||key(S.emp),50),
+    nama_karyawan:cleanInp(pf.nama_karyawan||S.emp.Nama_Lengkap,100),
+    company:cleanInp(pf.company||empCo(S.emp),100),
+    departemen:cleanInp(pf.departemen||empDp(S.emp),100),
+    jabatan:cleanInp(pf.jabatan||empJb(S.emp),100),
+    position_title:cleanInp(pf.jabatan||empJb(S.emp),100),
+    level:cleanInp(pf.level||empLvl(S.emp),50),
+    id_modul:cleanInp(pf.id_modul||'',50),
+    nama_modul:cleanInp(pf.nama_modul||pf.id_modul||'',120),
+    nama_trainer:cleanInp(pf.nama_trainer||'',100),
+    specialist:cleanInp(pf.specialist||'',100),
+    feedback:fbData
+  };
+  try{
+    const rf=await po(fbPayload,3);
+    if(!rf||rf.status!=='success')throw new Error(rf?.message||'Gagal mengirim feedback.');
+    localStorage.removeItem('mgr_pending_fb');
+    toast(curL==='zh'?'培训反馈已提交！':curL==='en'?'Training feedback submitted!':'Training Feedback berhasil dikirim!');
+  }catch(err){
+    try{localStorage.setItem('mgr_pending_fb',JSON.stringify(fbPayload))}catch{}
+    toast(curL==='zh'?'反馈已暂存本地，将在联网后自动上传。':curL==='en'?'Feedback saved locally and will sync automatically.':'Feedback disimpan di perangkat & akan otomatis dikirim ulang saat koneksi stabil.');
+  }
+  const res=pf.res,mod=pf.mod||pf.ses;
+  S.pendingFb=null;savePendingFb();
+  S.busy=false;
+  if(res)showResult(res,mod);else go('home');
+}
+async function submit(forceAuto){
+  if(S.busy)return;
+  if(!S.ex){
+    if(S.pendingFb)return submitFeedbackOnly();
+    return;
+  }
   syncFbText();
   const x=S.ex,fb=x.fb||{},skipFb=shouldSkipFeedback(x);
+  const isTimeUp=Boolean(forceAuto===true||x.timeUp||left()<=0);
+  if(isTimeUp&&!x.timeUp){x.timeUp=true;save()}
+  const fbReady=isFbDone(fb);
   const curL=S.lang||'id';
   const errSel=(S.v==='review'&&$('#fe-rev'))?'#fe-rev':'#fe';
-  if(!skipFb){
-    const missQ=FB_QS.find(([k])=>!(fb[k]>=1&&fb[k]<=5));
-    if(missQ){
-      if(S.v!=='feedback')go('feedback');
-      const idx=FB_QS.indexOf(missQ)+1;
-      const qLabel=FB_QS_I18N[curL]?.[idx-1]?.[0]||missQ[1];
-      const msg=curL==='zh'?`请在第 ${idx} 题评分 (★ 1–5)：${qLabel}`:curL==='en'?`Please select a star rating (1–5) for #${idx}: ${qLabel}.`:`Mohon pilih skala bintang (1–5) pada nomor ${idx}: ${missQ[1]}.`;
-      showErr('#fe',msg);
-      $('#fb-box-'+missQ[0])?.scrollIntoView({behavior:'smooth',block:'center'});
-      return;
-    }
-    const e1=cleanInp(fb.e1,500),e2=cleanInp(fb.e2,500);
-    if(!e1||!e2){
-      if(S.v!=='feedback')go('feedback');
-      const msg=curL==='zh'?'请先填写完整的培训反馈问答。':curL==='en'?'Please fill in both feedback essay questions before submitting.':'Mohon isi kedua pertanyaan essay feedback pelatihan terlebih dahulu.';
-      showErr('#fe',msg);
-      (!e1?$('#fb-e1'):$('#fb-e2'))?.focus();
-      return;
-    }
+  if(!skipFb&&!isTimeUp){
+    if(!validateFeedbackForm(fb,curL))return;
   }
   const validUser=S.emp&&key(S.emp)&&String(key(S.emp)).trim().length>=3&&S.emp.Nama_Lengkap;
   if(!validUser){showErr(errSel,'Data akun peserta tidak lengkap. Ujian tidak dapat dikirim tanpa NIK valid.');return}
@@ -6483,21 +6988,22 @@ async function submit(){
   const tr=x.tr||{};
   const trSpec=tr.specialist||(tr.nama?findTrainer(tr.nama)?.Specialist:'')||'';
   const jenisTes=cleanInp(x.jenis_tes||tr.jenis_tes||'Post Test',30);
-  const payload={action:'submit_exam',id_ujian:cleanInp(x.uid||'',40),kode_pin:cleanInp(x.pin,20),jenis_tes:jenisTes,Jenis_Tes:jenisTes,id_karyawan:cleanInp(x.nik,50),nama_karyawan:cleanInp(S.emp.Nama_Lengkap,100),company:cleanInp(empCo(S.emp),100),nama_company:cleanInp(empCo(S.emp),100),departemen:cleanInp(empDp(S.emp),100),jabatan:cleanInp(empJb(S.emp),100),position_title:cleanInp(empJb(S.emp),100),level:cleanInp(empLvl(S.emp),50),id_modul:cleanInp(x.ses.ID_Modul,50),nama_trainer:cleanInp(tr.nama||'',100),trainer_name:cleanInp(tr.nama||'',100),specialist:cleanInp(trSpec,100),specialist_trainer:cleanInp(trSpec,100),jam_mulai_training:cleanInp(tr.mulai||'',10),jam_berakhir_training:cleanInp(tr.selesai||'',10),tanggal_sesi:cleanInp(ymd(x.ses?.Tanggal)||'',12),tanggal_training:todayYmd(),sisa_waktu:fmt(left()),jawaban:x.ans};
+  const payload={action:'submit_exam',id_ujian:cleanInp(x.uid||'',40),session_token:cleanInp(x.session_token||'',80),kode_pin:cleanInp(x.pin,20),jenis_tes:jenisTes,Jenis_Tes:jenisTes,id_karyawan:cleanInp(x.nik,50),nama_karyawan:cleanInp(S.emp.Nama_Lengkap,100),company:cleanInp(empCo(S.emp),100),nama_company:cleanInp(empCo(S.emp),100),departemen:cleanInp(empDp(S.emp),100),jabatan:cleanInp(empJb(S.emp),100),position_title:cleanInp(empJb(S.emp),100),level:cleanInp(empLvl(S.emp),50),id_modul:cleanInp(x.ses.ID_Modul,50),nama_trainer:cleanInp(tr.nama||'',100),trainer_name:cleanInp(tr.nama||'',100),specialist:cleanInp(trSpec,100),specialist_trainer:cleanInp(trSpec,100),jam_mulai_training:cleanInp(tr.mulai||'',10),jam_berakhir_training:cleanInp(tr.selesai||'',10),tanggal_sesi:cleanInp(ymd(x.ses?.Tanggal)||'',12),tanggal_training:todayYmd(),sisa_waktu:fmt(left()),jawaban:x.ans};
   if(isSpecialExam(x)){
     payload.mode='khusus';
     payload.source='jadwal_khusus';
     payload.jml_soal=x.ses?.Jml_Soal||x.qs?.length||20;
   }
-  if(!skipFb){
-    const e1=cleanInp(fb.e1,500),e2=cleanInp(fb.e2,500);
-    const fbData={e1,e2,Perlu_Ditingkatkan:e1,Sudah_Bagus:e2,Jenis_Tes:jenisTes};
-    FB_QS.forEach(([k,,,col])=>{fbData[k]=fb[k];fbData[col]=fb[k]});
-    payload.feedback=fbData;
+  if(!skipFb&&fbReady){
+    payload.feedback=buildFbPayloadData(fb,jenisTes);
   }
   try{
     const j=await po(payload,3);
-    if(j.status!=='success')throw new Error(j.message);
+    if(j.status!=='success'){
+      const err=new Error(j.message||'Gagal mengirim jawaban ujian.');
+      if(j.rejected||j.time_exceeded){err.rejected=true;err.time_exceeded=Boolean(j.time_exceeded)}
+      throw err;
+    }
     localStorage.removeItem('mgr_pending_sub');
     const res={Jenis_Tes:jenisTes,ID_Modul:x.ses?.ID_Modul||'',Kode_PIN:x.pin||'',Tanggal_Training:payload.tanggal_training,Nama_Trainer:tr.nama||'',Trainer_Name:tr.nama||'',Specialist:trSpec,Specialist_Trainer:trSpec,Jam_Mulai_Training:tr.mulai||'',Jam_Berakhir_Training:tr.selesai||'',...j.result};
     if(isSpecialExam(x)){
@@ -6511,13 +7017,52 @@ async function submit(){
     if(Array.isArray(S.trainerHasil)){const thIdx=S.trainerHasil.findIndex(h=>h.ID_Ujian===res.ID_Ujian);if(thIdx>=0)S.trainerHasil[thIdx]=res;else S.trainerHasil.push(res)}
     saveCache();
     clearInterval(tick.id);const mod=x.ses;S.ex=null;S.tk=0;localStorage.removeItem('mgr_exam');
-    showResult(res,mod);refresh();
+    if(!skipFb&&!fbReady){
+      S.lastRes={r:res,ses:mod};
+      S.pendingFb={
+        id_ujian:res.ID_Ujian||payload.id_ujian||'',
+        kode_pin:res.Kode_PIN||x.pin||'',
+        jenis_tes:jenisTes,
+        id_karyawan:payload.id_karyawan,
+        nama_karyawan:payload.nama_karyawan,
+        company:payload.company,
+        departemen:payload.departemen,
+        jabatan:payload.jabatan,
+        level:payload.level,
+        id_modul:res.ID_Modul||payload.id_modul||'',
+        nama_modul:res.Nama_Modul_Sertifikat||mText(mod,'Nama_Modul')||mod?.Nama_Modul||payload.id_modul||'',
+        nama_trainer:tr.nama||'',
+        specialist:trSpec||'',
+        ses:mod,
+        mod:mod,
+        tr:x.tr||{},
+        fb:fb||{e1:'',e2:''},
+        res:res
+      };
+      savePendingFb();
+      S.busy=false;
+      toast(curL==='zh'?'答案已保存！请继续填写培训反馈。':curL==='en'?'Answers saved! Please complete Training Feedback.':'Jawaban ujian tersimpan! Silakan lengkapi Training Feedback (dikirim terpisah).');
+      refresh();
+      go('feedback');
+      return;
+    }else{
+      S.pendingFb=null;savePendingFb();
+      showResult(res,mod);refresh();
+    }
   }catch(er){
+    if(er&&(er.rejected||er.time_exceeded)){
+      localStorage.removeItem('mgr_pending_sub');
+      clearInterval(tick.id);S.ex=null;S.tk=0;localStorage.removeItem('mgr_exam');
+      showErr(errSel,er.message||'Pengiriman ujian ditolak oleh server.');
+      if(b){b.disabled=false;b.dataset.a='go';b.dataset.v='home';b.innerHTML=mi('home')+' '+t('back_home')}
+      S.busy=false;
+      return;
+    }
     try{localStorage.setItem('mgr_pending_sub',JSON.stringify(payload))}catch{}
     const isOldGasSpecial=isSpecialExam(x)&&/tidak terdaftar di Jadwal_PIN/i.test(String(er?.message||''));
     const tip=isOldGasSpecial
       ?' — Backend Code.gs belum di-deploy dengan dukungan Modul Pembelajaran Khusus. Silakan deploy ulang Code.gs terbaru lalu ketuk Kirim Ulang.'
-      :skipFb
+      :(skipFb||!fbReady)
       ?(curL==='zh'?' — 您的答案已锁定保存在本地设备，请点击重试。':curL==='en'?' — Your answers are locked locally. Tap retry to resubmit.':' — Jawaban Anda sudah dikunci di perangkat. Ketuk Kirim Ulang.')
       :(curL==='zh'?' — 您的答案与反馈已锁定保存在本地设备，请点击重试。':curL==='en'?' — Your answers & feedback are locked locally. Tap retry to resubmit.':' — Jawaban & Feedback Anda sudah dikunci di perangkat. Ketuk Kirim Ulang.');
     showErr(errSel,(er.message||(curL==='zh'?'网络连接不稳定':curL==='en'?'Connection unstable':'Koneksi tidak stabil'))+tip);
@@ -6535,12 +7080,33 @@ function showResult(r,ses){
   const curL=S.lang||'id';
   const modTitle=mText(ses,'Nama_Modul')||r.Nama_Modul_Sertifikat||ses?.Nama_Modul||'';
   const jTes=r.Jenis_Tes||r.Tipe_Tes||'';
+  const isPre=isPreTestRow(r)||/^pre(?:\b|[\s_-]*test)/i.test(String(jTes||'').trim());
+  const spIt=isSp?getSpecialModulesList().find(x=>up(x.idModul)===up(r.ID_Modul)||isModMatch(x.idModul,r.ID_Modul)):null;
+  const spPreNextPost=Boolean(isSp&&isPre&&spIt?.testConfig?.hasPost);
   const pgVal=r._passingGrade||ses?.Passing_Grade||findSpecialCatalogMatch(r.ID_Modul)?.Passing_Grade||'';
   const attCnt=parseInt(r.Attempt_Count,10)||1;
+  const topStatusCls=isPre?'wa':(dispOk?'ok':'er');
+  const topStatusTxt=isPre?(curL==='zh'?'前测已完成 ✓':curL==='en'?'Pre-Test Completed ✓':'Pre Test Selesai ✓'):(dispOk?t('passed'):t('not_passed'));
+  const heroTitle=isPre?(curL==='zh'?'前测已完成':curL==='en'?'Pre-Test Completed':'Pre Test Berhasil Diselesaikan'):(dispOk?t('result_pass'):t('result_fail'));
+  const scoreColor=isPre?'var(--wa)':(dispOk?'var(--ok)':'var(--er)');
+  const preNextHint=spPreNextPost
+    ?(spIt.hasValidVideo
+      ?(spIt.videoLock
+        ?'Tahap selanjutnya: tonton video pembelajaran sampai selesai untuk membuka Post Test.'
+        :'Tahap selanjutnya: simak video pembelajaran atau langsung lanjut ke Post Test.')
+      :'Tahap selanjutnya: lanjutkan mengerjakan Post Test.')
+    :'';
+  const primaryActionHtml=spPreNextPost
+    ?`<button class="btn p w" data-a="openSpecialMod" data-v="${e(r.ID_Modul)}"><span class="mi">arrow_forward</span> ${spIt.hasValidVideo?(curL==='zh'?'前往观看视频与后测':curL==='en'?'Continue to Video & Post Test':'Lanjut ke Video & Post Test'):(curL==='zh'?'前往后测':curL==='en'?'Continue to Post Test':'Lanjut ke Post Test')}</button>`
+    :(ok&&!isPre)
+    ?`<button class="btn p w" data-a="cert" data-v="${e(r.No_Sertifikat)}|${e(r.Nama_Modul_Sertifikat||modTitle)}|${sc}|${e(String(r.Timestamp_Submit).split(' ')[0])}"><span class="mi">workspace_premium</span> ${t('view_cert')}</button>`
+    :isSp
+    ?(isPre?'':`<button class="btn p w" data-a="openSpecialMod" data-v="${e(r.ID_Modul)}"><span class="mi">refresh</span> ${t('special_retake_quiz')}</button>`)
+    :`<button class="btn p w" data-a="pin" data-v="${e(r.ID_Modul)}"><span class="mi">refresh</span> ${isPre?(curL==='zh'?'输入PIN码进行后测':curL==='en'?'Proceed to Post Test (Enter PIN)':'Lanjut Post Test (Masukkan PIN)'):t('retest')}</button>`;
   $('#v-result').innerHTML=`<div class="hero-dark" style="padding:20px 18px">
     <div class="row sp" style="gap:8px;flex-wrap:wrap">
       <div class="row" style="gap:6px">
-        <span class="chip ${dispOk?'ok':'er'}">${dispOk?t('passed'):t('not_passed')}</span>
+        <span class="chip ${topStatusCls}">${topStatusTxt}</span>
         ${jTes?`<span class="chip gold">${e(jTes)}</span>`:''}
         ${attCnt>1?`<span class="chip gy">Percobaan ${attCnt}x</span>`:''}
       </div>
@@ -6554,22 +7120,32 @@ function showResult(r,ses){
       </div>
     </div>
     <div style="margin:14px 0 12px;padding:15px 16px;border-radius:18px;background:rgba(255,255,255,.92);box-shadow:inset 0 1px 0 #ffffff,var(--sh);display:flex;align-items:center;justify-content:space-between;gap:12px">
-      <div class="ava amb-ava" style="width:52px;height:52px;border-radius:16px;flex:none"><img src="${dispOk?AMB2_URI:AMB1_URI}" alt="Hasil Asesmen"></div>
+      <div class="ava amb-ava" style="width:52px;height:52px;border-radius:16px;flex:none"><img src="${(dispOk||isPre)?AMB2_URI:AMB1_URI}" alt="Hasil Asesmen"></div>
       <div class="g">
-        <span class="sm" style="color:var(--slate);text-transform:uppercase;letter-spacing:.06em;font-weight:700;display:block">${t('final_score')}</span>
-        <h1 class="serif" style="color:var(--ink);font-size:20px;font-weight:700;margin-top:3px">${dispOk?t('result_pass'):t('result_fail')}</h1>
+        <span class="sm" style="color:var(--slate);text-transform:uppercase;letter-spacing:.06em;font-weight:700;display:block">${isPre?'Skor Awal (Pre Test)':t('final_score')}</span>
+        <h1 class="serif" style="color:var(--ink);font-size:20px;font-weight:700;margin-top:3px">${heroTitle}</h1>
       </div>
       <div style="text-align:right;flex:none">
-        <b class="tnum" style="font-size:38px;font-weight:800;line-height:1;color:${dispOk?'var(--ok)':'var(--er)'}">${dispSc}</b>
+        <b class="tnum" style="font-size:38px;font-weight:800;line-height:1;color:${scoreColor}">${dispSc}</b>
         <span style="display:block;font-size:11px;color:var(--slate);font-weight:700">/ 100</span>
       </div>
     </div>
-    <p class="sm" style="color:var(--p2);font-weight:700">${e(modTitle)}${pgVal?` • Passing Grade ${e(pgVal)}`:''}</p>
+    <p class="sm" style="color:var(--p2);font-weight:700">${e(modTitle)}${pgVal&&!isPre?` • Passing Grade ${e(pgVal)}`:''}</p>
     ${r.Nama_Trainer?`<p class="sm" style="color:var(--slate);margin-top:3px">${t('trainer')}: <b>${e(r.Nama_Trainer)}</b>${r.Jam_Mulai_Training&&r.Jam_Mulai_Training!=='-'?` • ${e(r.Jam_Mulai_Training)}–${e(r.Jam_Berakhir_Training||'-')}`:''}</p>`:''}
+    ${preNextHint?`<p class="sm" style="color:var(--ok);font-weight:700;margin-top:6px">${e(preNextHint)}</p>`:''}
     ${r._statusNote?`<p class="sm" style="color:var(--slate);margin-top:4px">${e(r._statusNote)}</p>`:''}
     <div style="margin-top:14px">${kp([curAtt?curAtt.Benar:r.Benar,curL==='zh'?'答对':curL==='en'?'Correct':'Benar'],[curAtt?curAtt.Terjawab:r.Terjawab,t('answered')],[r.Sisa_Waktu,t('time_left')],[dispSc,t('score')])}</div>
   </div>
-  ${ok?`<button class="btn p w" data-a="cert" data-v="${e(r.No_Sertifikat)}|${e(r.Nama_Modul_Sertifikat||modTitle)}|${sc}|${e(String(r.Timestamp_Submit).split(' ')[0])}"><span class="mi">workspace_premium</span> ${t('view_cert')}</button>`:(isSp?`<button class="btn p w" data-a="openSpecialMod" data-v="${e(r.ID_Modul)}"><span class="mi">refresh</span> ${t('special_retake_quiz')}</button>`:`<button class="btn p w" data-a="pin" data-v="${e(r.ID_Modul)}"><span class="mi">refresh</span> ${t('retest')}</button>`)}
+  ${S.pendingFb&&S.pendingFb.id_ujian===r.ID_Ujian?`<div class="card" style="background:linear-gradient(135deg,#fffdf8 0%,var(--pf) 100%);padding:14px 16px">
+    <div class="row sp" style="gap:10px;flex-wrap:wrap">
+      <div class="g">
+        <b style="display:block;font-size:13.5px;color:var(--ink)">${curL==='zh'?'培训反馈尚未提交':curL==='en'?'Training Feedback Pending':'Training Feedback Belum Terkirim'}</b>
+        <span class="mut sm" style="font-size:11.5px">${curL==='zh'?'请补充填写对本次培训及讲师的评价（单独提交）。':curL==='en'?'Please submit your training & trainer evaluation separately.':'Jawaban Anda sudah tersimpan. Lengkapi feedback pelatihan secara terpisah.'}</span>
+      </div>
+      <button type="button" class="btn p s" data-a="go" data-v="feedback">${mi('rate_review')} ${curL==='zh'?'填写反馈':curL==='en'?'Fill Feedback':'Isi Feedback'}</button>
+    </div>
+  </div>`:''}
+  ${primaryActionHtml}
   <div class="grid-2">
     <button class="btn tonal w" data-a="go" data-v="profile"><span class="mi">history</span> ${t('history_matrix')}</button>
     <button class="btn tonal w" data-a="go" data-v="home"><span class="mi">home</span> ${t('back_home')}</button>
@@ -6666,7 +7242,7 @@ function getBestHisList(rows){
     const inf=normTrainingInfo(raw);
     return up((inf.core||inf.fullClean||m)+(inf.digits?('#'+inf.digits):''));
   };
-  const rank=h=>(up(h.Status_Lulus)==='HANYA ABSEN'||up(h.Kode_PIN)==='ABSEN')?0:(isRealHis(h)?1:2);
+  const rank=h=>(up(h.Status_Lulus)==='HANYA ABSEN'||up(h.Kode_PIN)==='ABSEN')?0:(isPreTestRow(h)?1:(isRealHis(h)?2:3));
   (rows||[]).forEach(h=>{
     const modK=canonMod(h.ID_Modul||h.Nama_Modul_Sertifikat);
     const tglK=ymd(h.Tanggal_Training||h.Tanggal||String(h.Timestamp_Submit||'').split(' ')[0]);
@@ -6735,10 +7311,11 @@ function renderRiwayatListHtml(){
 
   return list.map(h=>{
     const isReal=isRealHis(h);
-    const ok=!isReal&&up(h.Status_Lulus)==='LULUS',isAbsen=up(h.Status_Lulus)==='HANYA ABSEN';
+    const isPreRow=!isReal&&isPreTestRow(h);
+    const ok=!isReal&&!isPreRow&&up(h.Status_Lulus)==='LULUS',isAbsen=up(h.Status_Lulus)==='HANYA ABSEN';
     const sc=isReal?100:Math.min(100,Math.max(0,parseFloat(h.Skor_Akhir)||0));
-    const chipCl=(ok||isReal)?'ok':isAbsen?'wa':'er';
-    const chipTxt=isReal?(curL==='zh'?'培训记录':curL==='en'?'Realized':'Realisasi'):ok?t('passed'):isAbsen?(curL==='zh'?'仅签到':curL==='en'?'Attendance Only':'Hanya Absen'):t('not_passed');
+    const chipCl=(ok||isReal)?'ok':(isAbsen||isPreRow)?'wa':'er';
+    const chipTxt=isReal?(curL==='zh'?'培训记录':curL==='en'?'Realized':'Realisasi'):isPreRow?(curL==='zh'?'前测完成':curL==='en'?'Pre-Test Done':'Pre Test Selesai'):ok?t('passed'):isAbsen?(curL==='zh'?'仅签到':curL==='en'?'Attendance Only':'Hanya Absen'):t('not_passed');
     const tsParts=parseTsParts(h.Timestamp_Submit);
     const tglParts=parseTsParts(h.Tanggal_Training||h.Tanggal);
     const tgl=(tglParts.date&&tglParts.date!=='-'?tglParts.date:tsParts.date)||'-';
@@ -6749,15 +7326,15 @@ function renderRiwayatListHtml(){
     const isSpMod=up(h.Kode_PIN)==='KHUSUS'||/modul\s*khusus/i.test(String(jTes));
     const hasActiveSp=!ok&&!isReal&&getSpecialModulesList().some(x=>up(x.idModul)===up(h.ID_Modul)||isModMatch(x.idModul,h.ID_Modul));
     const td=!ok&&!isReal&&hasToday(h.ID_Modul);
-    const tileCl=(ok||isReal)?'ok':isAbsen?'wa':'er';
-    const footLabel=isReal?'REALISASI TRAINING':ok?e(h.No_Sertifikat||'SIMS Verified'):isAbsen?'Presensi Training Tercatat':'Perlu Pengulangan Asesmen';
+    const tileCl=(ok||isReal)?'ok':(isAbsen||isPreRow)?'wa':'er';
+    const footLabel=isReal?'REALISASI TRAINING':ok?e(h.No_Sertifikat||'SIMS Verified'):isPreRow?'Lanjutkan ke Post Test':isAbsen?'Presensi Training Tercatat':'Perlu Pengulangan Asesmen';
 
-    return `<div class="mod-card his-card ${(ok||isReal)?'st-done':isAbsen?'st-req':'st-opt'}">
+    return `<div class="mod-card his-card ${(ok||isReal)?'st-done':(isAbsen||isPreRow)?'st-req':'st-opt'}">
       <div class="mod-card-body">
         <div class="his-head">
           <div class="g" style="min-width:0">
             <div class="row" style="gap:5px;flex-wrap:wrap">
-              <span class="chip ${chipCl}"><span class="mi ${ok||isReal?'fill':''}" style="font-size:13px">${ok||isReal?'check_circle':isAbsen?'how_to_reg':'pending'}</span> ${e(chipTxt)}</span>
+              <span class="chip ${chipCl}"><span class="mi ${ok||isReal?'fill':''}" style="font-size:13px">${ok||isReal?'check_circle':isAbsen?'how_to_reg':isPreRow?'quiz':'pending'}</span> ${e(chipTxt)}</span>
               ${jTes&&!isReal?`<span class="chip ${up(jTes).includes('PRE')?'wa':up(jTes).includes('POST')?'ok':'gy'}">${e(jTes)}</span>`:''}
               ${attCnt>1?`<span class="chip gold">${attCnt}x</span>`:''}
             </div>
@@ -6766,10 +7343,10 @@ function renderRiwayatListHtml(){
           <div class="score-tile ${tileCl}">
             ${isReal
               ?`<b style="color:var(--ok);font-size:17px">${mi('verified')}</b><small style="color:var(--ok)">DONE</small>`
-              :`<b style="color:${ok?'var(--ok)':isAbsen?'var(--p)':'var(--er)'}">${e(h.Skor_Akhir??0)}</b><small>/ 100</small>`}
+              :`<b style="color:${ok?'var(--ok)':(isAbsen||isPreRow)?'var(--p)':'var(--er)'}">${e(h.Skor_Akhir??0)}</b><small>/ 100</small>`}
           </div>
         </div>
-        <div class="bar" style="margin-top:11px;height:5px"><i style="width:${sc}%;background:${(ok||isReal)?'linear-gradient(90deg,var(--ok-bright),var(--ok))':isAbsen?'linear-gradient(90deg,var(--gold),var(--p))':'var(--er)'}"></i></div>
+        <div class="bar" style="margin-top:11px;height:5px"><i style="width:${sc}%;background:${(ok||isReal)?'linear-gradient(90deg,var(--ok-bright),var(--ok))':(isAbsen||isPreRow)?'linear-gradient(90deg,var(--gold),var(--p))':'var(--er)'}"></i></div>
         <div class="his-meta-well">
           <div class="his-meta-row">
             <span class="his-meta-item"><span class="mi">calendar_today</span><span class="tnum">${e(tgl)}</span></span>
@@ -6780,9 +7357,9 @@ function renderRiwayatListHtml(){
           </div>
         </div>
       </div>
-      ${(ok||isReal||td||hasActiveSp||isAbsen)?`<div class="mod-card-foot">
+      ${(ok||isReal||td||hasActiveSp||isAbsen||isPreRow)?`<div class="mod-card-foot">
         <span class="mut sm mono ell" style="font-size:11px;max-width:58%">${footLabel}</span>
-        ${(ok||isReal)?`<button class="btn p s" data-a="cert" data-v="${e(h.No_Sertifikat||('REALISASI/'+(h.ID_Karyawan||key(S.emp)||'MGR')))}|${e(h.Nama_Modul_Sertifikat||h.ID_Modul)}|${e(isReal?'Realisasi':h.Skor_Akhir)}|${e(tgl)}" style="flex:none"><span class="mi" style="font-size:15px">workspace_premium</span> ${t('kpi_cert')}</button>`:hasActiveSp&&isSpMod?`<button class="btn tonal s" data-a="openSpecialMod" data-v="${e(h.ID_Modul)}" style="flex:none">${t('special_retake_quiz')}</button>`:td?`<button class="btn tonal s" data-a="pin" data-v="${e(h.ID_Modul)}" style="flex:none">${t('retest')}</button>`:''}
+        ${(ok||isReal)?`<button class="btn p s" data-a="cert" data-v="${e(h.No_Sertifikat||('REALISASI/'+(h.ID_Karyawan||key(S.emp)||'MGR')))}|${e(h.Nama_Modul_Sertifikat||h.ID_Modul)}|${e(isReal?'Realisasi':h.Skor_Akhir)}|${e(tgl)}" style="flex:none"><span class="mi" style="font-size:15px">workspace_premium</span> ${t('kpi_cert')}</button>`:hasActiveSp&&isSpMod?`<button class="btn tonal s" data-a="openSpecialMod" data-v="${e(h.ID_Modul)}" style="flex:none">${isPreRow?t('special_continue_post','Lanjut Post Test'):t('special_retake_quiz')}</button>`:td?`<button class="btn tonal s" data-a="pin" data-v="${e(h.ID_Modul)}" style="flex:none">${t('retest')}</button>`:''}
       </div>`:''}
     </div>`;
   }).join('');
@@ -7003,60 +7580,269 @@ function tts(){
 }
 /* ---------- NFC Reader & Verification Module ---------- */
 let nfcAbort = null;
+let nfcSensorActive = false;
+let nfcScanBusy = false;
+let lastNfcScanSig = '';
+let lastNfcScanAt = 0;
 let currentNfcData = null;
 let currentNfcTab = 'all';
 let nfcMode = 'assess'; // 'assess' atau 'login'
 let currentUnlinkedNfc = null;
 
+function isTouchMobileDevice(){
+  try{
+    if(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+  }catch{}
+  return /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent||'');
+}
+
+function getNfcEnvInfo(){
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints||0) > 1);
+  const isAndroid = /Android/i.test(ua);
+  const isInApp = /(; wv\)|\bwv\b|FBAN|FBAV|Instagram|Line\/|WhatsApp|Telegram|TikTok|MicroMessenger|BytedanceWebview)/i.test(ua);
+  const isSecure = typeof window.isSecureContext === 'boolean'
+    ? window.isSecureContext
+    : (/^https:/i.test(location?.protocol||'') || /^(localhost|127\.0\.0\.1)$/i.test(location?.hostname||''));
+  const hasWebNfc = 'NDEFReader' in window;
+  const isMobile = isIOS || isAndroid || isTouchMobileDevice();
+  return { isIOS, isAndroid, isInApp, isSecure, hasWebNfc, isMobile, protocol: location?.protocol || '' };
+}
+
 function parseNfcUid(raw){
   const s = String(raw || '').trim();
-  const cleanHex = s.replace(/[^0-9a-fA-F]/g, '');
-  const isPureDigits = /^\d+$/.test(s) && !s.includes(':');
-  if(isPureDigits) return { primaryDec: s, altDec: '', hex: '', isHex: false };
+  if(!s) return { primaryDec: '', altDec: '', hex: '', isHex: false, allKeys: [] };
+
+  const isPureDigits = /^\d+$/.test(s);
+  if(isPureDigits){
+    const noZero = s.replace(/^0+/, '') || s;
+    const pad10 = s.length < 10 ? s.padStart(10, '0') : '';
+    const allKeys = [...new Set([s, noZero, pad10].filter(Boolean))];
+    return { primaryDec: s, altDec: (noZero !== s ? noZero : pad10), hex: '', isHex: false, allKeys };
+  }
+
+  // Hanya konversi hex jika benar-benar format hex UID (bukan NIK seperti MCC-260156 atau PGP260062)
+  const onlyHexChars = /^[0-9a-fA-F:\-\s]+$/.test(s);
+  const cleanHex = onlyHexChars ? s.replace(/[^0-9a-fA-F]/g, '') : '';
+  const looksLikeHexUid = onlyHexChars
+    && (s.includes(':') || /[a-fA-F]/.test(cleanHex))
+    && cleanHex.length >= 8
+    && cleanHex.length <= 20
+    && cleanHex.length % 2 === 0;
+
+  if(!looksLikeHexUid){
+    return { primaryDec: s, altDec: '', hex: '', isHex: false, isEmpId: true, allKeys: [s] };
+  }
 
   let primaryDec = '';
   let altDec = '';
+  const extraKeys = [s, cleanHex.toUpperCase(), cleanHex.toLowerCase()];
   try {
-    // 1. Big Endian (e.g. 77931061 -> 2006126689)
+    const bytes = cleanHex.match(/.{1,2}/g) || [];
+    // 1. Big Endian
     altDec = BigInt('0x' + cleanHex).toString(10);
-    // 2. Reverse Byte Little Endian (Standard 10-digit USB reader: 61 10 93 77 -> 1628476279)
-    const bytes = cleanHex.match(/.{1,2}/g);
-    if (bytes && bytes.length >= 2) {
+    // 2. Reverse Byte Little Endian (standar 10-digit USB NFC Reader: 61:10:93:77 -> 1628476279)
+    if(bytes.length >= 2){
       primaryDec = BigInt('0x' + bytes.slice().reverse().join('')).toString(10);
+    }
+    if(primaryDec){
+      extraKeys.push(primaryDec);
+      if(primaryDec.length < 10) extraKeys.push(primaryDec.padStart(10, '0'));
+    }
+    if(altDec){
+      extraKeys.push(altDec);
+      if(altDec.length < 10) extraKeys.push(altDec.padStart(10, '0'));
+    }
+    // Fallback untuk kartu 7-byte (NTAG/Ultralight/DESFire) bila sebelumnya didaftarkan lewat USB reader 4-byte
+    if(bytes.length === 7){
+      const first4 = bytes.slice(0, 4);
+      const le4 = BigInt('0x' + first4.slice().reverse().join('')).toString(10);
+      const be4 = BigInt('0x' + first4.join('')).toString(10);
+      [le4, be4].forEach(v=>{
+        if(v){
+          extraKeys.push(v);
+          if(v.length < 10) extraKeys.push(v.padStart(10, '0'));
+        }
+      });
     }
   } catch(e) {}
 
+  const pDec = primaryDec || altDec || s;
+  const aDec = (altDec && altDec !== pDec) ? altDec : '';
+  const allKeys = [...new Set([pDec, aDec, ...extraKeys].filter(Boolean))];
   return {
-    primaryDec: primaryDec || altDec || s,
-    altDec: (altDec && altDec !== primaryDec) ? altDec : '',
+    primaryDec: pDec,
+    altDec: aDec,
     hex: s,
-    isHex: true
+    cleanHex: cleanHex.toUpperCase(),
+    isHex: true,
+    allKeys
   };
+}
+
+function extractNdefPayloads(message){
+  const out = [];
+  if(!message || !Array.isArray(message.records) && !(message.records && typeof message.records[Symbol.iterator] === 'function')) return out;
+  for(const rec of message.records){
+    try{
+      if(!rec || !rec.data) continue;
+      const enc = rec.encoding || 'utf-8';
+      const dec = new TextDecoder(enc);
+      const txt = String(dec.decode(rec.data) || '').trim();
+      if(!txt) continue;
+      if(rec.recordType === 'url' || rec.recordType === 'absolute-url' || /^https?:\/\//i.test(txt)){
+        try{
+          const u = new URL(txt);
+          const pVal = u.searchParams.get('nfc') || u.searchParams.get('nfc_uid') || u.searchParams.get('uid') || u.searchParams.get('nik') || u.searchParams.get('id');
+          if(pVal && pVal.trim()) out.push(pVal.trim());
+        }catch{}
+      } else {
+        // Ambil teks NDEF (misal NIK atau UID yang ditulis di kartu)
+        const cleaned = txt.replace(/^[\x00-\x1F]+/, '').trim();
+        if(cleaned && cleaned.length >= 3 && cleaned.length <= 80 && !/\s{2,}/.test(cleaned)){
+          out.push(cleaned);
+        }
+      }
+    }catch{}
+  }
+  return [...new Set(out)];
+}
+
+function updateNfcSensorUI(state, customMsg){
+  const chip = $('#nfc-sensor-chip');
+  const pulse = $('#nfc-pulse-btn');
+  const statusTxt = $('#nfc-status-txt');
+  const guideTxt = $('#nfc-guide-txt');
+  const actWrap = $('#nfc-sensor-actions');
+  const actBtn = $('#nfc-btn-sensor');
+  const envNote = $('#nfc-env-note');
+  const env = getNfcEnvInfo();
+  const curL = S.lang || 'id';
+  const isLogMode = nfcMode === 'login';
+
+  if(pulse){
+    pulse.classList.remove('live','warn');
+    if(state === 'scanning') pulse.classList.add('live');
+    else if(state === 'error' || state === 'unsupported' || state === 'insecure') pulse.classList.add('warn');
+  }
+  if(envNote){
+    envNote.style.display = 'none';
+    envNote.className = 'nfc-env-note';
+    envNote.innerHTML = '';
+  }
+
+  if(state === 'scanning'){
+    if(chip){ chip.className = 'chip ok'; chip.textContent = curL==='zh'?'手机 NFC 已开启':curL==='en'?'Phone NFC Active':'Sensor NFC HP Aktif'; }
+    if(statusTxt) statusTxt.textContent = isLogMode
+      ? (curL==='zh'?'请将员工卡贴近手机背面登录…':curL==='en'?'Tap NFC Card on Phone Back to Sign In…':'Tempelkan Kartu NFC di Belakang HP…')
+      : (curL==='zh'?'传感器已就绪 — 请贴近卡片':curL==='en'?'NFC Ready — Tap Card on Back of Phone':'Siap Membaca — Tempelkan Kartu NFC');
+    if(guideTxt) guideTxt.textContent = curL==='zh'
+      ? '请将员工卡贴紧并保持在手机背面（摄像头附近/中部）1–2 秒。'
+      : curL==='en'
+      ? 'Hold the employee ID card steady against the back of your phone (near camera/center) for 1–2 seconds.'
+      : 'Tempelkan & tahan kartu ID karyawan 1–2 detik di bodi belakang HP (area tengah / dekat kamera).';
+    if(actWrap) actWrap.style.display = 'none';
+    return;
+  }
+
+  if(state === 'need_tap'){
+    if(chip){ chip.className = 'chip wa'; chip.textContent = 'Ketuk untuk Aktifkan NFC HP'; }
+    if(statusTxt) statusTxt.textContent = 'Aktifkan Sensor NFC Ponsel';
+    if(guideTxt) guideTxt.textContent = customMsg || 'Ketuk tombol di bawah untuk memberi izin & mengaktifkan pembacaan NFC di browser HP Anda.';
+    if(actWrap) actWrap.style.display = 'block';
+    if(actBtn) actBtn.innerHTML = '<span class="mi">nfc</span> Aktifkan Sensor NFC HP';
+    return;
+  }
+
+  if(state === 'error'){
+    if(chip){ chip.className = 'chip wa'; chip.textContent = 'Sensor NFC Belum Aktif'; }
+    if(statusTxt) statusTxt.textContent = 'NFC Belum Siap — Coba Aktifkan';
+    if(guideTxt) guideTxt.textContent = customMsg || 'Pastikan NFC HP sudah dinyalakan (ON) di Pengaturan Cepat dan izin NFC Chrome diizinkan.';
+    if(actWrap) actWrap.style.display = 'block';
+    if(actBtn) actBtn.innerHTML = '<span class="mi">refresh</span> Coba Aktifkan NFC Lagi';
+    return;
+  }
+
+  // Unsupported / desktop / non-HTTPS / iOS / WebView diagnostics
+  if(actWrap) actWrap.style.display = 'none';
+  if(!env.isSecure && env.isMobile){
+    if(chip){ chip.className = 'chip wa'; chip.textContent = 'Butuh Koneksi HTTPS'; }
+    if(statusTxt) statusTxt.textContent = 'Web NFC HP Memerlukan HTTPS';
+    if(guideTxt) guideTxt.textContent = 'Browser HP memblokir akses sensor NFC pada alamat lokal (file:// atau http://).';
+    if(envNote){
+      envNote.style.display = 'block';
+      envNote.innerHTML = `<b>Cara agar NFC HP bisa membaca:</b>Buka portal ini melalui alamat <b>https://</b> (bukan <code>${e(env.protocol || 'http:')}</code> / file lokal) menggunakan <b>Google Chrome di Android</b>, lalu aktifkan fitur NFC di pengaturan HP. Untuk sementara, ketik NIK secara manual di bawah.`;
+    }
+    return;
+  }
+  if(env.isIOS){
+    if(chip){ chip.className = 'chip gy'; chip.textContent = 'iOS • Input Manual'; }
+    if(statusTxt) statusTxt.textContent = 'Browser iPhone/iPad Belum Mendukung Web NFC';
+    if(guideTxt) guideTxt.textContent = 'Safari & Chrome di iOS belum mendukung scan NFC langsung di dalam halaman web.';
+    if(envNote){
+      envNote.style.display = 'block';
+      envNote.className = 'nfc-env-note info';
+      envNote.innerHTML = '<b>Tips untuk iPhone / iPad:</b>Gunakan <b>Android (Google Chrome)</b> untuk scan kartu langsung, atau ketik NIK manual di kolom bawah. (Kartu berformat NDEF URL <code>?nfc=UID</code> tetap bisa ditempel langsung di iPhone untuk membuka portal otomatis.)';
+    }
+    return;
+  }
+  if(env.isAndroid && env.isInApp){
+    if(chip){ chip.className = 'chip wa'; chip.textContent = 'Buka di Google Chrome'; }
+    if(statusTxt) statusTxt.textContent = 'Buka Link Ini di Google Chrome';
+    if(guideTxt) guideTxt.textContent = 'Browser bawaan aplikasi (WhatsApp / Telegram / WebView) membatasi sensor NFC HP.';
+    if(envNote){
+      envNote.style.display = 'block';
+      envNote.innerHTML = '<b>Langkah cepat:</b>Ketuk ikon menu <b>⋮</b> di pojok kanan atas → pilih <b>Buka di Chrome</b> (Open in Chrome), lalu aktifkan NFC di pengaturan HP.';
+    }
+    return;
+  }
+  if(env.isAndroid && !env.hasWebNfc){
+    if(chip){ chip.className = 'chip wa'; chip.textContent = 'Gunakan Chrome Android'; }
+    if(statusTxt) statusTxt.textContent = 'Browser Ini Belum Mendukung Web NFC';
+    if(guideTxt) guideTxt.textContent = 'Buka halaman ini dengan <b>Google Chrome</b> (Android) versi terbaru via <b>HTTPS</b> agar sensor NFC HP aktif.';
+    if(envNote){
+      envNote.style.display = 'block';
+      envNote.innerHTML = '<b>Persyaratan Scan NFC di Smartphone:</b>1) Gunakan <b>Google Chrome</b> di Android (bukan Firefox / Samsung Internet / Mi Browser).<br>2) Akses lewat alamat <b>https://</b>.<br>3) Aktifkan <b>NFC</b> di Pengaturan HP Anda.';
+    }
+    return;
+  }
+
+  // Desktop / USB NFC Reader fallback
+  if(chip){ chip.className = 'chip'; chip.textContent = 'USB NFC Reader / Manual'; }
+  if(statusTxt) statusTxt.textContent = isLogMode
+    ? 'Menunggu Tempelan Kartu NFC untuk Login...'
+    : 'Menunggu Tempelan Kartu NFC (USB / Manual)';
+  if(guideTxt) guideTxt.textContent = 'Tempelkan kartu pada USB NFC Reader komputer ini, atau masukkan NIK / UID kartu secara manual di bawah.';
 }
 
 function triggerNfcHaptic(){
   try{if(navigator.vibrate)navigator.vibrate([40,30,40])}catch{}
 }
 
-function openNfcModal(mode='assess'){
+function openNfcModal(mode='assess', opts=null){
   nfcMode = mode;
-  resetNfcScan();
+  const skipAutoStart = Boolean(opts && opts.skipScan);
+  resetNfcScan({ skipRestart: true });
   $('#o-nfc')?.classList.add('on');
-  setTimeout(()=>{
-    const wedge=$('#nfc-wedge-input');
-    if(wedge){wedge.value='';afocus(wedge)}
-  },80);
-  startWebNfc();
+  if(!isTouchMobileDevice()){
+    setTimeout(()=>{
+      const wedge=$('#nfc-wedge-input');
+      if(wedge){wedge.value='';afocus(wedge)}
+    },80);
+  }
+  if(!skipAutoStart) startWebNfc(true);
 }
 
 function closeNfcModal(){
   stopWebNfc();
+  nfcScanBusy = false;
   $('#o-nfc')?.classList.remove('on');
 }
 
-function resetNfcScan(){
+function resetNfcScan(opts=null){
   currentNfcData = null;
   currentNfcTab = 'all';
+  nfcScanBusy = false;
   $('#nfc-view-scan').style.display='block';
   $('#nfc-view-loading').style.display='none';
   $('#nfc-view-unlinked').style.display='none';
@@ -7089,18 +7875,18 @@ function resetNfcScan(){
       (curL==='zh'?'即时查验员工胜任力达标状态（已完成与未完成模块）。':curL==='en'?'Instant employee competency verification (DONE & NOT YET modules).':'Cek status kompetensi (DONE & NOT YET) secara instan via kartu ID.');
   }
 
-  if('NDEFReader' in window){
-    $('#nfc-status-txt').textContent = isLogMode ?
-      (curL==='zh'?'等待刷卡登录…':curL==='en'?'Waiting for NFC Card to Sign In…':'Siap Membaca Kartu untuk Login…') :
-      'Sensor NFC HP Aktif';
-    $('#nfc-guide-txt').textContent='Dekatkan kartu ID karyawan ke bodi belakang ponsel Anda.';
+  const env = getNfcEnvInfo();
+  if(env.hasWebNfc && env.isSecure){
+    updateNfcSensorUI(nfcSensorActive ? 'scanning' : 'need_tap');
+    if(!(opts && opts.skipRestart) && !nfcSensorActive){
+      startWebNfc(true);
+    }
   } else {
-    $('#nfc-status-txt').textContent = isLogMode ?
-      'Menunggu Tempelan Kartu NFC untuk Login...' :
-      'Menunggu Tempelan Kartu NFC (USB / Manual)';
-    $('#nfc-guide-txt').textContent='Tempelkan kartu pada USB NFC Reader komputer ini, atau masukkan NIK / UID kartu secara manual.';
+    updateNfcSensorUI(env.isSecure ? 'unsupported' : 'insecure');
   }
-  setTimeout(()=>afocus($('#nfc-wedge-input')),50);
+  if(!isTouchMobileDevice()){
+    setTimeout(()=>afocus($('#nfc-wedge-input')),50);
+  }
 }
 
 function showNfcErr(msg){
@@ -7110,82 +7896,163 @@ function showNfcErr(msg){
   b.textContent=msg;
 }
 
-async function startWebNfc(){
-  if(!('NDEFReader' in window))return;
+async function startWebNfc(fromUserGesture=false){
+  const env = getNfcEnvInfo();
+  if(!env.hasWebNfc || !env.isSecure){
+    updateNfcSensorUI(env.isSecure ? 'unsupported' : 'insecure');
+    return false;
+  }
+  $('#nfc-err-box')?.classList.remove('on');
   try{
     if(nfcAbort){try{nfcAbort.abort()}catch{}}
-    nfcAbort=new AbortController();
-    const ndef=new NDEFReader();
-    await ndef.scan({signal:nfcAbort.signal});
-    ndef.onreading=(ev)=>{
-      const serial=ev.serialNumber;
-      if(serial){
-        triggerNfcHaptic();
-        handleNfcScanned(serial);
+    nfcAbort = new AbortController();
+    nfcSensorActive = false;
+    const ndef = new NDEFReader();
+
+    // Pasang handler SEBELUM memanggil scan() sesuai spesifikasi Web NFC
+    ndef.onreading = (ev)=>{
+      const modalOpen = $('#o-nfc')?.classList.contains('on');
+      if(!modalOpen && S.v !== 'login') return;
+      const serial = String(ev.serialNumber || '').trim();
+      const ndefTexts = extractNdefPayloads(ev.message);
+      const primary = serial || ndefTexts[0] || '';
+      if(!primary){
+        showNfcErr('Kartu terdeteksi, tetapi UID & data NDEF kosong. Coba tempelkan kartu lain atau ketik NIK manual.');
+        return;
       }
+      const nowMs = Date.now();
+      const sig = up(primary);
+      if(nfcScanBusy || (sig === lastNfcScanSig && nowMs - lastNfcScanAt < 2200)) return;
+      lastNfcScanSig = sig;
+      lastNfcScanAt = nowMs;
+      triggerNfcHaptic();
+      const extras = ndefTexts.filter(x => up(x) !== sig);
+      handleNfcScanned(primary, extras);
     };
-    ndef.onreadingerror=()=>{
-      showNfcErr('Kartu tidak terbaca dengan sempurna. Silakan tempelkan ulang.');
+    ndef.onreadingerror = ()=>{
+      triggerNfcHaptic();
+      showNfcErr('Kartu terdeteksi namun gagal terbaca. Tahan kartu 1–2 detik lebih dekat ke sensor NFC belakang HP. Jika tetap gagal, kartu mungkin bertipe MIFARE Classic non-NDEF (tidak didukung Web NFC Chrome) — gunakan USB NFC Reader atau ketik NIK manual.');
     };
+
+    await ndef.scan({ signal: nfcAbort.signal });
+    nfcSensorActive = true;
+    updateNfcSensorUI('scanning');
+    return true;
   }catch(err){
-    if(err.name!=='AbortError'){
-      $('#nfc-guide-txt').textContent='Izin NFC belum aktif di browser. Anda dapat menggunakan USB Reader atau ketik manual.';
+    nfcSensorActive = false;
+    if(err && err.name === 'AbortError') return false;
+    const ename = String(err?.name || '');
+    const emsg = String(err?.message || '');
+    if(ename === 'NotAllowedError'){
+      if(!fromUserGesture){
+        updateNfcSensorUI('need_tap', 'Ketuk tombol "Aktifkan Sensor NFC HP" di bawah agar Chrome membuka sensor NFC.');
+      } else {
+        updateNfcSensorUI('error', 'Izin NFC belum diberikan di Chrome. Ketuk ikon pengaturan/gembok di sebelah kiri URL address bar → Izin → NFC → Izinkan, lalu ketuk tombol di bawah.');
+      }
+    } else if(ename === 'NotSupportedError' || ename === 'NotReadableError'){
+      updateNfcSensorUI('error', 'Sensor NFC HP dalam keadaan mati (OFF) atau perangkat tidak memiliki chip NFC. Nyalakan NFC di Pengaturan Cepat (Quick Settings) HP Anda, lalu ketuk Coba Lagi.');
+    } else if(ename === 'SecurityError'){
+      updateNfcSensorUI('insecure');
+    } else {
+      updateNfcSensorUI('error', 'Sensor NFC HP gagal diaktifkan' + (emsg ? ` (${emsg})` : '') + '. Pastikan NFC HP aktif & dibuka di Google Chrome (HTTPS).');
     }
+    return false;
   }
 }
 
 function stopWebNfc(){
+  nfcSensorActive = false;
   if(nfcAbort){try{nfcAbort.abort()}catch{}nfcAbort=null}
 }
 
-async function directNfcLogin(rawKey){
-  const q=String(rawKey||'').trim();
-  if(!q)return;
-  triggerNfcHaptic();
-  
-  const parsed = parseNfcUid(q);
-  const displayVal = parsed.isHex ? `${parsed.primaryDec} (${parsed.hex})` : parsed.primaryDec;
-  if($('#li'))$('#li').value = parsed.primaryDec;
-  
-  const lb=$('#lb');
-  if(lb){lb.disabled=true;lb.textContent=S.lang==='zh'?'正在通过NFC登录…':S.lang==='en'?'Signing in via NFC…':'Masuk via NFC…'}
-  
-  toast('Membaca kartu NFC ['+(parsed.primaryDec||q)+']...');
-  
-  // Gunakan primaryDec jika hex sudah terkonversi & kirim alt_keys sekaligus (1 round-trip ke GAS baru; tetap kompatibel fallback GAS lama)
-  const altKeys = [...new Set([q, parsed.primaryDec, parsed.altDec].filter(Boolean))];
-  const primaryQuery = parsed.primaryDec || q;
-  let ok = await login(primaryQuery, true, true, altKeys);
-  if(!ok && parsed.altDec && parsed.altDec !== primaryQuery){
-    ok = await login(parsed.altDec, true, true, altKeys);
-  }
-  if(!ok && q !== primaryQuery){
-    ok = await login(q, true, true, altKeys);
-  }
+function checkUrlNfcParam(){
+  try{
+    const sp = new URLSearchParams(location.search || '');
+    const nfcParam = String(sp.get('nfc') || sp.get('nfc_uid') || sp.get('uid') || '').trim();
+    if(!nfcParam || nfcParam.length < 3) return;
+    if(history && typeof history.replaceState === 'function'){
+      sp.delete('nfc'); sp.delete('nfc_uid'); sp.delete('uid');
+      const qs = sp.toString();
+      const nextUrl = location.pathname + (qs ? '?' + qs : '') + (location.hash || '');
+      history.replaceState(null, '', nextUrl);
+    }
+    if(!S.emp){
+      directNfcLogin(nfcParam);
+    } else {
+      openNfcModal('assess', { skipScan: true });
+      handleNfcScanned(nfcParam);
+    }
+  }catch{}
+}
 
-  if(lb){lb.disabled=false;lb.textContent=t('login_btn')}
-  
-  if(ok){
-    closeNfcModal();
-    go('home');
-    const firstNm=(S.emp?.Nama_Lengkap||key(S.emp)).split(' ')[0];
-    toast(`Selamat datang, ${firstNm}! Berhasil masuk via NFC.`);
-  } else {
-    openNfcModal('login');
-    showNfcUnlinked(q);
+async function directNfcLogin(rawKey, extraKeys=[]){
+  const q=String(rawKey||'').trim();
+  if(!q || nfcScanBusy)return;
+  nfcScanBusy = true;
+  triggerNfcHaptic();
+
+  try{
+    const parsed = parseNfcUid(q);
+    if($('#li'))$('#li').value = parsed.primaryDec;
+
+    const lb=$('#lb');
+    if(lb){lb.disabled=true;lb.textContent=S.lang==='zh'?'正在通过NFC登录…':S.lang==='en'?'Signing in via NFC…':'Masuk via NFC…'}
+
+    if($('#o-nfc')?.classList.contains('on')){
+      $('#nfc-view-scan').style.display='none';
+      $('#nfc-view-unlinked').style.display='none';
+      $('#nfc-view-result').style.display='none';
+      $('#nfc-view-loading').style.display='block';
+      $('#nfc-load-msg').textContent=`Membaca kartu [${parsed.primaryDec||q}]... Memverifikasi akun...`;
+    }
+
+    toast('Membaca kartu NFC ['+(parsed.primaryDec||q)+']...');
+
+    // Gabungkan semua variasi format UID (Little Endian, Big Endian, 10-digit zero-padded, hex, & payload NDEF)
+    const extraParsed = (Array.isArray(extraKeys)?extraKeys:[]).flatMap(k=>parseNfcUid(k).allKeys);
+    const altKeys = [...new Set([...parsed.allKeys, ...extraParsed].filter(Boolean))];
+    const primaryQuery = parsed.primaryDec || q;
+    let ok = await login(primaryQuery, true, true, altKeys);
+    if(!ok && parsed.altDec && parsed.altDec !== primaryQuery){
+      ok = await login(parsed.altDec, true, true, altKeys);
+    }
+    if(!ok && extraKeys.length){
+      for(const ek of extraKeys){
+        ok = await login(ek, true, true, altKeys);
+        if(ok) break;
+      }
+    }
+    if(!ok && q !== primaryQuery){
+      ok = await login(q, true, true, altKeys);
+    }
+
+    if(lb){lb.disabled=false;lb.textContent=t('login_btn')}
+
+    if(ok){
+      closeNfcModal();
+      go('home');
+      const firstNm=(S.emp?.Nama_Lengkap||key(S.emp)).split(' ')[0];
+      toast(`Selamat datang, ${firstNm}! Berhasil masuk via NFC.`);
+    } else {
+      openNfcModal('login', { skipScan: true });
+      showNfcUnlinked(q);
+    }
+  } finally {
+    nfcScanBusy = false;
   }
 }
 
-async function handleNfcScanned(rawKey){
+async function handleNfcScanned(rawKey, extraKeys=[]){
   const q=String(rawKey||'').trim();
-  if(!q)return;
+  if(!q || nfcScanBusy)return;
 
   // Jika sedang dalam mode login karyawan, langsung login!
   if(nfcMode==='login'){
-    await directNfcLogin(q);
+    await directNfcLogin(q, extraKeys);
     return;
   }
-  
+
+  nfcScanBusy = true;
   const parsed = parseNfcUid(q);
   const displayVal = parsed.primaryDec || q;
 
@@ -7198,11 +8065,12 @@ async function handleNfcScanned(rawKey){
   $('#nfc-btn-login-as').style.display='none';
 
   try{
-    const altKeys = [...new Set([q, parsed.primaryDec, parsed.altDec].filter(Boolean))];
+    const extraParsed = (Array.isArray(extraKeys)?extraKeys:[]).flatMap(k=>parseNfcUid(k).allKeys);
+    const altKeys = [...new Set([...parsed.allKeys, ...extraParsed].filter(Boolean))];
     const primaryQuery = parsed.primaryDec || q;
     let res = await g({action:'get_profile',nfc_uid:primaryQuery,id_karyawan:primaryQuery,alt_keys:altKeys.join(',')});
     if(!res || res.status !== 'success'){
-      const fb = await resolveEmpBySheetFallback(parsed.primaryDec || q);
+      const fb = await resolveEmpBySheetFallback(primaryQuery, altKeys);
       if(fb && fb.status === 'success') res = fb;
     }
     if(res && res.status === 'success' && res.data && res.data.profil){
@@ -7226,6 +8094,8 @@ async function handleNfcScanned(rawKey){
     $('#nfc-view-loading').style.display='none';
     $('#nfc-view-scan').style.display='block';
     showNfcErr('Koneksi bermasalah saat mengambil data dari server. Coba lagi.');
+  } finally {
+    nfcScanBusy = false;
   }
 }
 
@@ -7541,7 +8411,7 @@ document.addEventListener('keydown',ev=>{
   const modalOpen=$('#o-nfc')?.classList.contains('on');
   const isLogin=S.v==='login';
   if(!modalOpen&&!isLogin)return;
-  if(ev.target&&['TEXTAREA'].includes(ev.target.tagName))return;
+  if(ev.target && ['INPUT','TEXTAREA'].includes(ev.target.tagName) && ev.target.id !== 'nfc-wedge-input') return;
 
   const now=Date.now();
   if(ev.key==='Enter'){
@@ -7573,13 +8443,14 @@ const A={
   openNfcLogin:()=>openNfcModal('login'),
   openNfc:()=>openNfcModal('assess'),
   closeNfc:()=>closeNfcModal(),
+  nfcStartSensor:()=>startWebNfc(true),
   nfcResetScan:()=>resetNfcScan(),
   nfcCheckManual:()=>handleNfcManualCheck(),
   nfcTab:v=>setNfcTab(v),
   nfcLoginAs:()=>nfcLoginAs(),
   nfcSaveLink:()=>saveNfcLink(),
   nfcOpenRegWithCard:()=>openRegWithNfcCard(),
-  go:v=>go(v),sync:async()=>{await boot(true)},logout:()=>{if(S.ex&&!confirm('Ada ujian yang belum selesai. Tetap ganti akun?'))return;saveActiveSpecialVideoProgress();cleanupSpecialVideoPlayer();localStorage.removeItem('mgr_nik');localStorage.removeItem('mgr_custom_emp');localStorage.removeItem('mgr_tr_hasil');S.emp=null;S.mat=[];S.his=[];S.hisSim=[];S.realisasi=[];S.specialModId='';S.isTrainer=false;S.trainerInfo=null;S.trainerPins=[];S.trainerHasil=[];S._trDashLoadedFor='';S._trDashTs=0;S._trPinFormOpen=false;S.trShowAll=false;S.homeExtraOpen=false;S.trFilterMod='RUNNING';S.trFilterSt='ALL';S.trFilterTes='ALL';S.trSearch='';S.simJn='';S.simMat='';S.simMatOther='';S.simTime='';S.matSearch='';S.hisSearch='';S.hisFlt='all';S.modSearch='';saveCache();$('#un').textContent=t('masuk');$('#li').value='';if($('#ls'))$('#ls').innerHTML='';if($('#lreg'))$('#lreg').style.display='none';if($('#bt-oreg'))$('#bt-oreg').style.display='';const tag=$('#rg-id-tag');if(tag)tag.style.display='none';$('#le')?.classList.remove('on');go('login')},
+  go:v=>go(v),sync:async()=>{await boot(true)},logout:()=>{if(S.ex&&!confirm('Ada ujian yang belum selesai. Tetap ganti akun?'))return;saveActiveSpecialVideoProgress();cleanupSpecialVideoPlayer();localStorage.removeItem('mgr_nik');localStorage.removeItem('mgr_custom_emp');localStorage.removeItem('mgr_tr_hasil');S.emp=null;S.pendingFb=null;savePendingFb();S.mat=[];S.his=[];S.hisSim=[];S.realisasi=[];S.specialModId='';S.isTrainer=false;S.trainerInfo=null;S.trainerPins=[];S.trainerHasil=[];S._trDashLoadedFor='';S._trDashTs=0;S._trPinFormOpen=false;S.trShowAll=false;S.homeExtraOpen=false;S.trFilterMod='RUNNING';S.trFilterSt='ALL';S.trFilterTes='ALL';S.trSearch='';S.simJn='';S.simMat='';S.simMatOther='';S.simTime='';S.matSearch='';S.hisSearch='';S.hisFlt='all';S.modSearch='';saveCache();$('#un').textContent=t('masuk');$('#li').value='';if($('#ls'))$('#ls').innerHTML='';if($('#lreg'))$('#lreg').style.display='none';if($('#bt-oreg'))$('#bt-oreg').style.display='';const tag=$('#rg-id-tag');if(tag)tag.style.display='none';$('#le')?.classList.remove('on');go('login')},
   openSpecialMod:v=>openSpecialMod(v),
   spRevealVideo:()=>revealEmbedPlayer(),
   spUnmute:()=>unmuteSpecialVideo(),
@@ -7600,8 +8471,8 @@ const A={
   sddPick:v=>{const [id,...rest]=v.split('|'),val=rest.join('|'),inp=$('#'+id);if(inp)inp.value=val;if(id==='rg-jb')inferLevelFromPosition(val);if(id==='sim-jn')S.simJn=val;if(id==='bt-tr'||id==='absen-tr')updateTrainerSpecUI(id,val);document.querySelector(`[data-sdd="${id}"]`)?.classList.remove('open');$('#re-reg')?.classList.remove('on');$('#be')?.classList.remove('on');$('#se-sim')?.classList.remove('on');$('#ae-absen')?.classList.remove('on');if(id==='sim-jn'&&S.v==='sim')rSim()},
   pickSimMat:v=>{saveSimInputs();S.simMat=v;$('#se-sim')?.classList.remove('on');rSim();if(v==='Lainnya')setTimeout(()=>afocus($('#sim-mat-other')),50)},
   pickSimTime:v=>{saveSimInputs();S.simTime=v;if($('#sim-time'))$('#sim-time').value=v;$('#se-sim')?.classList.remove('on');rSim()},
-  lv:v=>{S.lv=v;rModules()},pt:v=>{S.pt=v;rProfile();updNav('profile')},mf:v=>{S.mf=v;rProfile()},hisFlt:v=>{S.hisFlt=v;rProfile()},clrMat:()=>{S.matSearch='';const inp=$('#mat-search');if(inp){inp.value='';inp.focus()}const w=$('#mat-list-wrap');if(w)w.innerHTML=renderMatriksListHtml()},clrHis:()=>{S.hisSearch='';const inp=$('#his-search');if(inp){inp.value='';inp.focus()}const w=$('#his-list-wrap');if(w)w.innerHTML=renderRiwayatListHtml()},resetProfFlt:()=>{if(S.pt==='mat'){S.mf='all';S.matSearch=''}else{S.hisFlt='all';S.hisSearch=''}rProfile()},cert,printCert:()=>{document.body.classList.toggle('printing-cert',Boolean($('#o-cert')?.classList.contains('on')));window.print()},ans,submit,tts,lang:v=>setLang(v),
-  rateFb:v=>{if(!S.ex)return;syncFbText();const [k,n]=String(v||'').split('|');S.ex.fb=S.ex.fb||{};S.ex.fb[k]=parseInt(n,10)||0;save();const st=$('#main').scrollTop;rFeedback();$('#main').scrollTop=st},
+  lv:v=>{S.lv=v;rModules()},pt:v=>{S.pt=v;rProfile();updNav('profile')},mf:v=>{S.mf=v;rProfile()},hisFlt:v=>{S.hisFlt=v;rProfile()},clrMat:()=>{S.matSearch='';const inp=$('#mat-search');if(inp){inp.value='';inp.focus()}const w=$('#mat-list-wrap');if(w)w.innerHTML=renderMatriksListHtml()},clrHis:()=>{S.hisSearch='';const inp=$('#his-search');if(inp){inp.value='';inp.focus()}const w=$('#his-list-wrap');if(w)w.innerHTML=renderRiwayatListHtml()},resetProfFlt:()=>{if(S.pt==='mat'){S.mf='all';S.matSearch=''}else{S.hisFlt='all';S.hisSearch=''}rProfile()},cert,printCert:()=>{document.body.classList.toggle('printing-cert',Boolean($('#o-cert')?.classList.contains('on')));window.print()},ans,submit,skipToResult:()=>{if(S.pendingFb?.res)showResult(S.pendingFb.res,S.pendingFb.mod||S.pendingFb.ses);else go('home')},tts,lang:v=>setLang(v),
+  rateFb:v=>{const ctx=S.ex||S.pendingFb;if(!ctx)return;syncFbText();const [k,n]=String(v||'').split('|');ctx.fb=ctx.fb||{};ctx.fb[k]=parseInt(n,10)||0;if(S.ex)save();else savePendingFb();const st=$('#main').scrollTop;rFeedback();$('#main').scrollTop=st},
   hint:()=>{const h=$('#hint');h.style.display=h.style.display==='none'?'block':'none'},
   prev:()=>{S.ex.i--;save();rExam()},flag:()=>{const q=S.ex.qs[S.ex.i];S.ex.fl[q.ID_Soal]=!S.ex.fl[q.ID_Soal];save();rExam()},
   next:()=>{const x=S.ex;if(x.i<x.qs.length-1){x.i++;save();rExam();$('#main').scrollTop=0}else go('review')},
@@ -7676,6 +8547,11 @@ $('#lf').addEventListener('submit',async ev=>{
 $('#li').addEventListener('input',rLogin);
 $('#pi').addEventListener('keydown',ev=>ev.key==='Enter'&&verify());
 document.addEventListener('keydown',ev=>{
+  if(ev.target.id==='nfc-manual-id'&&ev.key==='Enter'){
+    ev.preventDefault();
+    handleNfcManualCheck();
+    return;
+  }
   if(ev.target.id==='nfc-link-nik'&&ev.key==='Enter'){
     ev.preventDefault();
     saveNfcLink();
@@ -7689,7 +8565,7 @@ document.addEventListener('keydown',ev=>{
   }
   if(S.v!=='exam'||!S.ex||/INPUT|TEXTAREA/.test(ev.target.tagName))return;const k=ev.key.toUpperCase();if('ABCD'.includes(k)&&k.length===1)ans(k);if(ev.key==='ArrowRight')A.next();if(ev.key==='ArrowLeft'&&S.ex.i)A.prev();
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.v==='special')saveActiveSpecialVideoProgress();if(document.hidden&&S.ex&&S.v==='exam'){S.ex.tabs++;save()}else if(!document.hidden&&S.ex&&S.v==='exam'&&S.ex.tabs)toast('Anda meninggalkan halaman ujian ('+S.ex.tabs+'×). Tetap fokus pada soal.')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.v==='special')saveActiveSpecialVideoProgress();if(!document.hidden&&$('#o-nfc')?.classList.contains('on')&&$('#nfc-view-scan')?.style.display!=='none'&&!nfcSensorActive){const env=getNfcEnvInfo();if(env.hasWebNfc&&env.isSecure)startWebNfc(false)}if(document.hidden&&S.ex&&S.v==='exam'){S.ex.tabs++;save()}else if(!document.hidden&&S.ex&&S.v==='exam'&&S.ex.tabs)toast('Anda meninggalkan halaman ujian ('+S.ex.tabs+'×). Tetap fokus pada soal.')});
 addEventListener('pagehide',()=>{if(S.v==='special')saveActiveSpecialVideoProgress()});
 addEventListener('beforeunload',ev=>{if(S.v==='special')saveActiveSpecialVideoProgress();if(S.ex&&['exam','review','feedback'].includes(S.v)){ev.preventDefault();ev.returnValue=''}});
 addEventListener('beforeprint',()=>{document.body.classList.toggle('printing-cert',Boolean($('#o-cert')?.classList.contains('on')))});
