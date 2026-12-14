@@ -1522,6 +1522,13 @@ img,video,canvas{max-width:100%}
 @media(min-width:680px){
   .prof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 }
+.prof-grid.mat-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+@media(min-width:680px){
+  .prof-grid.mat-grid{gap:10px}
+}
 .prof-empty{
   grid-column:1 / -1;
   text-align:center;
@@ -1538,12 +1545,17 @@ img,video,canvas{max-width:100%}
   justify-content:space-between;
   height:100%;
 }
+.mat-card{border-radius:15px}
+.mat-card::before{left:5px;top:10px;bottom:10px;width:3px}
+.mat-card .mod-card-body{padding:10px 11px 8px 15px}
+.mat-card .mod-card-foot{padding:7px 11px 7px 15px;gap:6px}
 .mat-head,.his-head{
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
   gap:10px;
 }
+.mat-card .mat-head{align-items:center;gap:5px}
 .mat-meta-line{
   display:inline-flex;
   align-items:center;
@@ -1561,6 +1573,22 @@ img,video,canvas{max-width:100%}
   color:var(--ink);
   margin-top:9px;
 }
+.mat-card .mat-title{
+  font-size:13px;
+  line-height:1.32;
+  margin-top:6px;
+  overflow-wrap:break-word;
+}
+.mat-sub-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 6px;
+  margin-top:5px;
+  font-size:10px;
+  font-weight:600;
+  color:var(--slate);
+}
 .code-pill{
   font-family:'Plus Jakarta Sans',-apple-system,sans-serif;
   font-variant-numeric:tabular-nums;
@@ -1577,6 +1605,16 @@ img,video,canvas{max-width:100%}
   text-overflow:ellipsis;
   white-space:nowrap;
 }
+.mat-card .code-pill{
+  font-size:9.5px;
+  padding:2px 7px;
+  max-width:110px;
+}
+.mat-card .chip{
+  font-size:9.5px;
+  padding:2px 7px;
+  gap:3px;
+}
 .mat-hint-pill{
   display:inline-flex;
   align-items:center;
@@ -1587,12 +1625,19 @@ img,video,canvas{max-width:100%}
   font-size:11px;
   font-weight:700;
 }
+.mat-card .mat-hint-pill{
+  margin-top:0;
+  padding:2px 6px;
+  font-size:9.5px;
+  gap:3px;
+}
 .mat-score-box{
   display:flex;
   align-items:center;
   gap:8px;
   min-width:0;
 }
+.mat-card .mat-score-box{gap:6px}
 .mat-score-num{
   width:34px;
   height:34px;
@@ -1606,6 +1651,68 @@ img,video,canvas{max-width:100%}
   font-weight:800;
   font-variant-numeric:tabular-nums;
   flex:none;
+}
+.mat-card .mat-score-num{
+  width:26px;
+  height:26px;
+  border-radius:8px;
+  font-size:11px;
+}
+.mat-card .mat-score-lbl{
+  display:block;
+  font-size:11px;
+  color:var(--ok);
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.mat-card .mat-score-dt{
+  display:block;
+  font-size:10px;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.mat-card .mat-wait-txt{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:10.5px;
+  font-weight:600;
+  line-height:1.25;
+  min-width:0;
+}
+.mat-card .mat-foot-btn{
+  min-height:26px;
+  padding:0 9px;
+  font-size:10.5px;
+  border-radius:9px;
+  gap:4px;
+  flex:none;
+}
+@media(max-width:600px){
+  .prof-grid.mat-grid{gap:7px}
+  .mat-card{border-radius:13px}
+  .mat-card::before{left:4px;top:8px;bottom:8px;width:2.5px}
+  .mat-card .mod-card-body{padding:8px 8px 7px 11px}
+  .mat-card .mod-card-foot{padding:6px 8px 6px 11px;gap:5px;flex-direction:column;align-items:stretch}
+  .mat-card .chip{font-size:8.5px!important;padding:2px 5.5px!important}
+  .mat-card .chip .mi{font-size:11px!important}
+  .mat-card .code-pill{font-size:8.5px;padding:2px 5.5px;max-width:68px}
+  .mat-card .mat-title{font-size:11.5px;line-height:1.28;margin-top:5px}
+  .mat-card .mat-sub-row{font-size:9px;margin-top:4px;gap:3px 4px}
+  .mat-card .mat-hint-pill{font-size:8.5px;padding:1.5px 5px}
+  .mat-card .mat-hint-pill .mi{font-size:11px!important}
+  .mat-card .mat-score-num{width:22px;height:22px;border-radius:7px;font-size:10px}
+  .mat-card .mat-score-num .mi{font-size:13px!important}
+  .mat-card .mat-score-lbl{font-size:10px}
+  .mat-card .mat-score-dt{font-size:9px}
+  .mat-card .mat-wait-txt{font-size:9.5px}
+  .mat-card .mat-wait-txt .mi{font-size:13px!important}
+  .mat-card .mat-foot-btn{width:100%;justify-content:center;min-height:25px;padding:0 6px;font-size:10px;border-radius:8px}
+  .mat-card .mat-foot-btn .mi{font-size:13px!important}
 }
 
 .score-tile{
@@ -4484,12 +4591,12 @@ function rHome(){
     ${renderSpecialHomeSectionHtml()}
   </div>
 
-  ${(()=>{const mq=getMotivQuote(0);return`<div class="card-low" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-    <div class="row" style="gap:10px;flex:1;min-width:0">
-      <div class="ava amb-ava" style="width:40px;height:40px;border-radius:13px;flex:none"><img src="${AMB2_URI}" alt="Learning Ambassador"></div>
-      <div style="min-width:0;flex:1"><b style="font-size:12.5px;display:block;color:var(--ink);line-height:1.35">${e(mq.title)}</b><span class="mut sm" style="font-size:11px;display:block;margin-top:2px;line-height:1.38">${e(mq.sub)}</span></div>
+  ${(()=>{const mq=getMotivQuote(0);return`<div class="card-low" style="padding:7px 10px;border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <div class="row" style="gap:8px;flex:1;min-width:0">
+      <div class="ava amb-ava" style="width:28px;height:28px;border-radius:9px;flex:none"><img src="${AMB2_URI}" alt="Learning Ambassador"></div>
+      <div style="min-width:0;flex:1"><b style="font-size:10.5px;display:block;color:var(--ink);line-height:1.25">${e(mq.title)}</b><span class="mut sm" style="font-size:9.5px;display:block;margin-top:1px;line-height:1.25">${e(mq.sub)}</span></div>
     </div>
-    <button class="btn s tonal" data-a="logout" style="flex:none"><span class="mi" style="font-size:16px">swap_horiz</span> ${curL==='zh'?'切换账户':curL==='en'?'Switch Account':'Ganti Akun'}</button>
+    <button class="btn s tonal" data-a="logout" style="flex:none;min-height:26px;padding:0 9px;font-size:10px;border-radius:9px;gap:4px"><span class="mi" style="font-size:13px">swap_horiz</span> ${curL==='zh'?'切换账户':curL==='en'?'Switch Account':'Ganti Akun'}</button>
   </div>`;})()}`;
   if(!S._specialLoaded){loadJadwalKhusus(false).catch(()=>{})}
 }
@@ -6400,7 +6507,6 @@ async function verify(){
     const todayRow=pickPinSession(pinRows.filter(r=>isLivePin(r)&&dayDiff(r.Tanggal)===0),S.pend.id||'','');
     const reqMod=S.pend.id||(todayRow?.ID_Modul||'');
     const prefDate=ymd(todayRow?.Tanggal)||todayYmd();
-    const prefDate=ymd(todayRow?.Tanggal)||todayYmd();
     const r=await g({action:'verify_pin',pin,id_modul:reqMod,tanggal:prefDate,tz_off:tzOff});
     let ses=(r&&r.status==='success'&&r.session)?r.session:null;
     if(ses&&todayRow&&ymd(ses.Tanggal)&&ymd(ses.Tanggal)!==todayYmd()&&isLocalWindowOpen(todayRow,todayRow.Jam_Mulai)){
@@ -7200,31 +7306,34 @@ function renderMatriksListHtml(){
     const scoreClean=String(x.Skor||'').trim();
     const tglTxt=x.Tgl_Selesai||'-';
 
+    const hintPillHtml=isRealDone
+      ?`<span class="mat-hint-pill" style="background:var(--okb);color:var(--ok)"><span class="mi fill" style="font-size:12px">verified</span> Realisasi</span>`
+      :(!d&&td)
+      ?`<span class="mat-hint-pill" style="background:var(--pf);color:var(--p2)"><span class="mi" style="font-size:12px">event_available</span> ${curL==='zh'?'今日开放':curL==='en'?'Today':'Hari ini'}</span>`
+      :(!d&&x.Absen_Hadir)
+      ?`<span class="mat-hint-pill" style="background:var(--sf2);color:var(--ink)"><span class="mi" style="font-size:12px;color:var(--p)">how_to_reg</span> ${curL==='zh'?'已签到':'Hadir'}</span>`
+      :'';
+
     return `<div class="mod-card mat-card ${cls}">
       <div class="mod-card-body">
         <div class="mat-head">
-          <div class="mat-meta-line">
-            <span class="chip ${d?'ok':'wa'}"><span class="mi ${d?'fill':''}" style="font-size:13px">${d?'check_circle':'schedule'}</span> ${d?'DONE':'NOT YET'}</span>
-            ${subMeta?`<span>${e(subMeta)}</span>`:''}
-          </div>
+          <span class="chip ${d?'ok':'wa'}"><span class="mi ${d?'fill':''}" style="font-size:12px">${d?'check_circle':'schedule'}</span> ${d?'DONE':'NOT YET'}</span>
           <span class="code-pill" title="${e(codeTxt)}">${e(codeTxt)}</span>
         </div>
-        <b class="mat-title">${e(x.Nama_Kompetensi)}</b>
-        ${isRealDone?`<span class="mat-hint-pill" style="background:var(--okb);color:var(--ok)"><span class="mi fill" style="font-size:14px">verified</span> Realisasi Training</span>`
-          :(!d&&td)?`<span class="mat-hint-pill" style="background:var(--pf);color:var(--p2)"><span class="mi" style="font-size:14px">event_available</span> ${curL==='zh'?'今日开放考核':curL==='en'?'Open for assessment today':'Jadwal terbuka hari ini'}</span>`
-          :(!d&&x.Absen_Hadir)?`<span class="mat-hint-pill" style="background:var(--sf2);color:var(--ink)"><span class="mi" style="font-size:14px;color:var(--p)">how_to_reg</span> ${curL==='zh'?'已签到':'Hadir Absen'}</span>`:''}
+        <b class="mat-title" title="${e(x.Nama_Kompetensi)}">${e(x.Nama_Kompetensi)}</b>
+        ${(subMeta||hintPillHtml)?`<div class="mat-sub-row">${subMeta?`<span>${e(subMeta)}</span>`:''}${hintPillHtml}</div>`:''}
       </div>
       <div class="mod-card-foot">
         ${d?`<div class="mat-score-box">
             <span class="mat-score-num">${isRealDone?mi('task_alt'):e(scoreClean||'✓')}</span>
             <div style="min-width:0">
-              <b style="display:block;font-size:12.5px;color:var(--ok);line-height:1.25">${isRealDone?'Realisasi Lulus':(scoreClean?`${t('score')} ${e(scoreClean)}`:'Kompeten')}</b>
-              <span class="mut sm" style="display:block;font-size:11px">${e(tglTxt)}</span>
+              <b class="mat-score-lbl">${isRealDone?'Realisasi':(scoreClean?`${t('score')} ${e(scoreClean)}`:'Kompeten')}</b>
+              <span class="mut sm mat-score-dt">${e(tglTxt)}</span>
             </div>
           </div>
-          <button class="btn s" data-a="cert" data-v="${e(x.cert||(isRealDone?'REALISASI/':'CERT/MGR/')+x.Kode_Kompetensi)}|${e(x.Nama_Kompetensi)}|${e(isRealDone?'Realisasi':x.Skor)}|${e(x.Tgl_Selesai)}" style="flex:none"><span class="mi" style="font-size:15px;color:var(--p)">workspace_premium</span> ${t('kpi_cert')}</button>`
-        :`<span class="mut sm" style="display:inline-flex;align-items:center;gap:5px;font-weight:600"><span class="mi" style="font-size:15px;color:${td?'var(--p)':'var(--slate)'}">${td?'play_circle':'schedule'}</span> ${td?(curL==='zh'?'可立即开始':curL==='en'?'Ready today':'Siap asesmen hari ini'):(curL==='zh'?'等待安排培训':curL==='en'?'Awaiting schedule':'Menunggu Jadwal')}</span>
-          ${td?`<button class="btn p s" data-a="pin" data-v="${e(x.ID_Modul)}" style="flex:none">${t('start_btn')} <span class="mi" style="font-size:15px">arrow_forward</span></button>`:''}`}
+          <button class="btn s mat-foot-btn" data-a="cert" data-v="${e(x.cert||(isRealDone?'REALISASI/':'CERT/MGR/')+x.Kode_Kompetensi)}|${e(x.Nama_Kompetensi)}|${e(isRealDone?'Realisasi':x.Skor)}|${e(x.Tgl_Selesai)}"><span class="mi" style="font-size:14px;color:var(--p)">workspace_premium</span> ${t('kpi_cert')}</button>`
+        :`<span class="mut sm mat-wait-txt"><span class="mi" style="font-size:14px;color:${td?'var(--p)':'var(--slate)'}">${td?'play_circle':'schedule'}</span> <span>${td?(curL==='zh'?'今日可考':curL==='en'?'Ready today':'Siap hari ini'):(curL==='zh'?'待安排':curL==='en'?'Awaiting':'Menunggu')}</span></span>
+          ${td?`<button class="btn p s mat-foot-btn" data-a="pin" data-v="${e(x.ID_Modul)}">${t('start_btn')} <span class="mi" style="font-size:14px">arrow_forward</span></button>`:''}`}
       </div>
     </div>`;
   }).join('');
@@ -7506,7 +7615,7 @@ function rProfile(){
       <span id="mat-res-meta"></span>
       <button type="button" class="btn s tonal" id="mat-flt-reset" data-a="resetProfFlt" style="min-height:30px;padding:0 11px;font-size:11.5px;display:${fltActive?'inline-flex':'none'}"><span class="mi" style="font-size:14px">restart_alt</span> Reset Filter</button>
     </div>
-    <div id="mat-list-wrap" class="prof-grid">${listHtml}</div>`
+    <div id="mat-list-wrap" class="prof-grid mat-grid">${listHtml}</div>`
     :`<div class="prof-toolbar">
       <div class="search-wrap">
         <span class="mi search-ico">search</span>
@@ -7520,9 +7629,9 @@ function rProfile(){
       <button type="button" class="btn s tonal" id="his-flt-reset" data-a="resetProfFlt" style="min-height:30px;padding:0 11px;font-size:11.5px;display:${fltActive?'inline-flex':'none'}"><span class="mi" style="font-size:14px">restart_alt</span> Reset Filter</button>
     </div>
     <div id="his-list-wrap" class="prof-grid">${listHtml}</div>`}
-  ${(()=>{const mq=getMotivQuote(1);return`<div class="card-low" style="padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-    <div class="row" style="gap:9px;flex:1;min-width:0"><span class="mi fill" style="color:var(--gold);font-size:19px;flex:none">auto_awesome</span><span class="mut sm" style="font-size:12px;font-weight:700;color:var(--ink)">${e(mq.title)}</span></div>
-    <button class="btn s tonal" data-a="logout" style="flex:none"><span class="mi" style="font-size:15px">swap_horiz</span> ${curL==='zh'?'切换账户':curL==='en'?'Switch Account':'Ganti Akun'}</button>
+  ${(()=>{const mq=getMotivQuote(1);return`<div class="card-low" style="padding:7px 10px;border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <div class="row" style="gap:7px;flex:1;min-width:0"><span class="mi fill" style="color:var(--gold);font-size:15px;flex:none">auto_awesome</span><span class="mut sm" style="font-size:10.5px;font-weight:700;color:var(--ink);line-height:1.25">${e(mq.title)}</span></div>
+    <button class="btn s tonal" data-a="logout" style="flex:none;min-height:26px;padding:0 9px;font-size:10px;border-radius:9px;gap:4px"><span class="mi" style="font-size:13px">swap_horiz</span> ${curL==='zh'?'切换账户':curL==='en'?'Switch Account':'Ganti Akun'}</button>
   </div>`;})()}`;
 
   if(isMat){const m=$('#mat-res-meta');if(m)renderMatriksListHtml();}else{const h=$('#his-res-meta');if(h)renderRiwayatListHtml();}

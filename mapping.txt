@@ -56,3 +56,10 @@ SHEET_TRAINING_FEEDBACK = Training_Feedback
 SHEET_JADWAL_IMPORT = Jadwal_Import
 # Kolom Jadwal_Import: ID_Jadwal, START, END, Duration_Day, Duration_Hour, Start Hour, AGENDA, PIC, ROOM, BATCH, Kuota, Sisa Kuota, STATUS, Deskripsi_Pelatihan
 # Endpoint POST (action: submit_absen): Digunakan untuk mencatat presensi/kehadiran training langsung tanpa test/asesmen maupun Khusus Induksi ke Sheet Hasil_Asesmen (Nilai default: 75, Status_Lulus: "Hanya Absen", Kode_PIN: "ABSEN", Jenis_Tes: "Tanpa Test (Absen)" atau "Induksi (Tanpa Test)", nama training/induksi disimpan pada ID_Modul & Nama_Modul_Sertifikat).
+SHEET_REALISASI_TRAINING = REALISASI TRAINING
+# Kolom REALISASI TRAINING: employeeId, employeeName, competencyTrainingTopic, trainingDate
+# Mode: Read-only di portal peserta (menandai Matriks Kompetensi JSxCOMP & verifikasi NFC sebagai DONE serta tampil di tab Riwayat tanpa mengubah nilai rata-rata ujian), dikelola CRUD/Import di Admin Portal (admin.html).
+
+SHEET_JADWAL_KHUSUS = Jadwal_Khusus
+# Kolom Jadwal_Khusus: ID_Modul, Video_Link, Status, Panduan, Trainer_Name
+# Relasi: ID_Modul berelasi dengan Katalog_Modul (Nama_Modul, Durasi_Default, Jml_Soal_Default, Passing_Grade, Tingkat, Badge_Kategori, Ikon_UI, Penyelenggara). Modul berstatus "Active" tampil di Beranda sebagai Modul Pembelajaran Khusus; peserta wajib menonton video hingga selesai sebelum mengerjakan quiz menggunakan sistem Bank_Soal & Hasil_Asesmen existing (Kode_PIN: "KHUSUS", Jenis_Tes: "Modul Khusus").
